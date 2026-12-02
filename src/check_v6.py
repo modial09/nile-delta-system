@@ -13,6 +13,17 @@ Usage: .venv/bin/python src/check_v6.py
 Writes its verdicts to the console; the run is captured into
 docs/foundation_rebuild/CheckV6_Independent_Verification.md by the
 verification pass.
+
+Repair note, December 2026. As first shipped, this routine imported
+allocation_model_v5, a module that is not part of this repository, so
+it could not run from the repository at all. The one place it used
+that module was the 2022 cost table. The repair below reads those
+2022 costs from data/external/ministry_cost_bulletin_2019_2022.csv,
+the ministry bulletin file the model's own cost table cites, which
+is a path the build did not use and keeps the check independent.
+Checks 1 and 2 also read the farm costs workbook held with the
+project's source files outside the repository; that dependency is
+stated here rather than hidden.
 """
 
 import json
@@ -24,7 +35,6 @@ import pandas as pd
 import pulp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import allocation_model_v5 as m5
 import allocation_model as m
 
 BASE = m.BASE_DIR
@@ -59,15 +69,37 @@ wheat_cost = arc["2024/25"] / 0.42
 verdict("Wheat cost on the ARC bridge", close(wheat_cost, m.COST_2025["Wheat"], 1e-6),
         f"ARC 2024/25 {arc['2024/25']:,.0f} per feddan gives {wheat_cost:,.2f} per hectare; "
         f"model carries {m.COST_2025['Wheat']:,.2f}")
+bulletin = pd.read_csv(EXT / "ministry_cost_bulletin_2019_2022.csv")
+
+
+def bulletin_cost(crop, season, year):
+    row = bulletin[(bulletin["crop"] == crop) & (bulletin["season"] == season)
+                   & (bulletin["season_year"] == year)]
+    return float(row["total_cost_including_rent_per_hectare_egp"].iloc[0])
+
+
+# The 2022 bulletin values, read from the bulletin file. Winter
+# potatoes carry the summer cost, the model's stated gap, so the
+# summer row is the check value for both potato seasons in winter
+# and summer dress.
+COST_2022_CHECK = {
+    "Sugar beet": bulletin_cost("sugar_beet", "winter", "2021/2022"),
+    "Rice": bulletin_cost("rice", "summer", "2022"),
+    "Maize_summer": bulletin_cost("maize", "summer", "2022"),
+    "Maize_nili": bulletin_cost("maize", "nili", "2022"),
+    "Potatoes_summer": bulletin_cost("potatoes", "summer", "2022"),
+    "Potatoes_nili": bulletin_cost("potatoes", "nili", "2022"),
+    "Potatoes_winter": bulletin_cost("potatoes", "summer", "2022"),
+}
 bad = []
 for c in m.ALL_CROPS:
     if c == "Wheat":
         continue
-    expect = m5.COST_2022[c] * factor if c != "Berseem" else (9792.0 / 0.42) * factor
+    expect = COST_2022_CHECK[c] * factor if c != "Berseem" else (9792.0 / 0.42) * factor
     if not close(expect, m.COST_2025[c], 1e-4):
         bad.append(c)
 verdict("All other crop costs on the CPI bridge", not bad,
-        "every non wheat cost equals its 2022 value times the workbook factor"
+        "every non wheat cost equals its ministry bulletin 2022 value times the workbook factor"
         if not bad else f"mismatch on {bad}")
 
 # 2. Scenario rule recomputed from the inflow series file.

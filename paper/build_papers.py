@@ -15,6 +15,7 @@ h2 { font-size: 12pt; margin-top: 0.8cm; text-align: left; }
 h3 { font-size: 12pt; margin-top: 0.6cm; font-style: italic; }
 table { border-collapse: collapse; width: 100%%; margin: 0.4cm 0; font-size: 10pt; }
 th, td { border: 0.5pt solid #888; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+tr { break-inside: avoid; }
 th { background: #eeeeee; }
 p { margin: 0.22cm 0; text-align: justify; }
 li { margin: 0.1cm 0; }
@@ -32,6 +33,7 @@ h2 { font-size: 12.5pt; margin-top: 0.8cm; border-bottom: 0.5pt solid #999; padd
 h3 { font-size: 12pt; margin-top: 0.6cm; }
 table { border-collapse: collapse; width: 100%%; margin: 0.4cm 0; font-size: 10pt; }
 th, td { border: 0.5pt solid #888; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+tr { break-inside: avoid; }
 th { background: #eeeeee; }
 p { margin: 0.22cm 0; text-align: justify; }
 li { margin: 0.1cm 0; }
@@ -48,6 +50,7 @@ h2 { font-size: 12.5pt; margin-top: 0.5cm; border-bottom: 0.5pt solid #999; padd
 h3 { font-size: 11.5pt; margin-top: 0.6cm; }
 table { border-collapse: collapse; width: 100%%; margin: 0.35cm 0; font-size: 9pt; }
 th, td { border: 0.5pt solid #888; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+tr { break-inside: avoid; }
 th { background: #eeeeee; }
 p { margin: 0.17cm 0; text-align: justify; }
 li { margin: 0.1cm 0; }
@@ -64,6 +67,7 @@ h2 { font-size: 12.5pt; margin-top: 0.45cm; border-bottom: 0.5pt solid #999; pad
 h3 { font-size: 11.5pt; margin-top: 0.6cm; }
 table { border-collapse: collapse; width: 100%%; margin: 0.3cm 0; font-size: 9pt; }
 th, td { border: 0.5pt solid #888; padding: 2.5pt 5pt; text-align: left; vertical-align: top; }
+tr { break-inside: avoid; }
 th { background: #eeeeee; }
 p { margin: 0.16cm 0; text-align: justify; }
 li { margin: 0.1cm 0; }
