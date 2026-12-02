@@ -6,6 +6,7 @@ h2 { font-size: 12.5pt; margin-top: 0.5cm; border-bottom: 0.5pt solid #999; padd
 h3 { font-size: 11.5pt; margin-top: 0.6cm; }
 table { border-collapse: collapse; width: 100%; margin: 0.35cm 0; font-size: 9pt; }
 th, td { border: 0.5pt solid #888; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+tr { break-inside: avoid; }
 th { background: #eeeeee; }
 p { margin: 0.17cm 0; text-align: justify; }
 li { margin: 0.1cm 0; }
@@ -18,7 +19,8 @@ pre { font-family: "DejaVu Sans Mono", monospace; font-size: 9.5pt; margin: 0.3c
 <p>Then spring comes, and the argument meets a man with a harvest in front of him. He has two buyers. The state collection point pays the announced price and pays fast, inside 48 hours. The trader stands at his gate and pays cash on the spot. What the state does not collect from him and from thousands like him, it buys later, by ship, at world prices, in a hurry. The August 2024 tender went out looking for 3.8 million tonnes and came back with 280,000.</p>
 <p>My project asks a plain question about that number. What does each price actually buy?</p>
 <h2>What I built first, and why it was not enough</h2>
-<p>The first model, version 6, priced a promise about land. It moves cropping across eight governorates and nine crops, winter planting chosen before the water year is known, summer planting adapting once it is. It said what a wheat guarantee costs: a ceiling of 27.83 percent of the wheat Egypt eats, and 28.9 billion pounds to hold 25 percent in every scenario.</p>
+<p>The first model, version 6, priced a promise about land. It is a two stage stochastic programme, and stochastic is the honest word for its shape: I plant in November, the water year is known later, and the model has to decide in that order, one winter plan that must work in every water year, with the summer plan free to adapt once the year shows itself. It moves cropping across eight governorates and nine crops.</p>
+<p>I need to show one comparison first, because none of the costs makes sense without it. With no promise imposed at all, the model grows no wheat: margin alone puts the winter land into other crops, and the plan earns 221.7 billion pounds growing none of the grain the country most needs. The pattern Egypt actually plants grows 22.42 percent cover, because farmers plant for more than margin, yet even that pattern cannot promise 25 percent in every scenario. The cost figures are measured against that no promise plan. The model said what a wheat guarantee costs: a ceiling of 27.83 percent of the wheat Egypt eats, and 28.9 billion pounds of farm income given up to hold 25 percent in every scenario.</p>
 <p>But a plan grows wheat; it does not deliver one tonne to a silo. Between the field and the silo stands the farmer choice, and the choice answers to the announcement. Version 7 prices the announcement itself.</p>
 <h2>The delivery answer, and why it is a line fitted to the record</h2>
 <p>I took the public record of eight seasons, 2019 to 2026: the announced price, the tonnes the state bought and the tonnes grown. The share that reached the state runs from 0.373 in 2019 to 0.480 in 2026.</p>

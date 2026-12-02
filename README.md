@@ -1,37 +1,59 @@
 # Nile Delta wheat study
 
-I am Mohamed Diallo. This repository holds my applied project for graduate study in business analytics. I study wheat in the Nile Delta with two linked models. The first allocates land and water across eight governorates when the season inflow is still uncertain, and asks what it costs to hold wheat production at a promised share of national consumption in every state the model represents. The second treats the state procurement price as a choice and estimates how much wheat farmers deliver to the state at each candidate price, and what the buying programme then costs.
+I am Mohamed Diallo. This repository holds my applied project for graduate study in business analytics: a study of the wheat promise in the Nile Delta, built on a two stage stochastic programme.
+
+## The study in brief
+
+Egypt consumes about 20.6 million tonnes of wheat a year and grows roughly half of it at home. The subsidised baladi loaf makes wheat the one promise the Egyptian state cannot break, and two decisions decide how much of that promise is kept at home. The first is a promise about land: what share of national wheat consumption should the Delta be required to grow, in a bad water year as well as a good one? The second is a price: what should the state announce, each autumn, as the price it will pay farmers for the coming harvest? This study prices both decisions, and reports the weak results with the strong ones.
+
+## The method: a two stage stochastic programme
+
+The core model is a two stage stochastic linear programme over eight Delta governorates, three planting seasons and nine crops, and the stochastic structure is the point of the work. Winter planting is fixed in November, before anyone knows the season's water, so the programme decides in the same order as the farmer and the ministry do. In the first stage it chooses one winter planting plan that must serve every scenario. In the second stage, once a water state is known, summer planting and water allocation adapt to it. A scenario combines three things: a Lake Nasser storage state, an inflow year type, and a price and yield layer. One stated release rule turns the storage state and the inflow type into a water budget. That gives 27 scenarios, each with a stated planning weight.
+
+The objective is to maximise expected farm margin, revenue minus cost across all scenarios. A wheat guarantee is a floor on production in every scenario at once. The baseline is the same programme with no guarantee imposed. The cost of a guarantee at any level is the expected margin given up against that baseline. The baseline earns an expected margin of 221.7 billion pounds and grows no wheat at all, because margin alone puts the winter land into other crops. Against it, a guarantee of 15 percent cover costs 11.5 billion pounds, 20 percent costs 19.5 billion, and 25 percent costs 28.9 billion, or 31.5 billion priced on the worst quarter of scenarios. The ceiling under the planting caps is 27.83 percent cover; a guarantee of 30 percent cannot be held.
+
+The second model treats the state procurement price as a decision variable. A delivery response fitted on the public record of eight seasons estimates how much of the crop each candidate price brings to state collection points, and a financial layer counts each price in full: the bill, the import cost of the shortfall against the target of 5.0 million tonnes, and the carrying cost. At the announced price of 2,650 pounds per ardeb, the state buys 4.357 million tonnes at a total programme cost of 97.4 billion pounds and misses the target by 642,721 tonnes.
 
 ## What is in the folders
 
 - `src/` holds the model code, described below.
 - `data/external/` holds the input tables, all from public sources.
-- `data/processed/` holds files the runs produce, plus the forecast table the allocation model reads.
+- `data/processed/` holds the files the runs produce: the results files, the saved plans and the Monte Carlo samples, plus the forecast table the allocation model reads.
 - `notebooks/` holds a first look at the data.
 - `paper/` holds the written documents and the script that builds them.
 
 ## The code
 
 - `forecasting.py` forecasts next season prices and yields from the historical series, scores itself with rolling backtests, and writes the forecast table.
-- `allocation_model.py` builds the allocation model, a two stage stochastic linear programme in PuLP. Winter planting is chosen before the inflow state is known, later planting adjusts, and a wheat floor can be imposed in every scenario so its cost in expected farm margin can be read level by level.
+- `allocation_model.py` builds the allocation model, the two stage stochastic linear programme in PuLP described above. Its modes solve the headline world (`main`), the capped frontier that produces the baseline and the guarantee ladder (`caps`), the distributionally robust variant (`dro`), and scaled and user supply variants.
 - `procurement_model.py` adds the delivery response and the price grid on top of the allocation model.
-- `methods.py` runs the Monte Carlo replay, the ten year backtest and the break even sensitivity for the allocation results.
-- `procurement_methods.py` runs the same kind of testing for the price results.
+- `methods.py` runs the Monte Carlo replay, the ten year backtest and the break even sensitivity for the allocation results, in the modes `mc`, `backtest` and `breakeven`.
+- `procurement_methods.py` runs the same kind of testing for the price results, in the modes `mc`, `breakeven` and `sensitivity`.
 - `user_template.py` reads an optional input template, so a reader can supply district figures of their own and rerun with them. With no template supplied, the model runs on the data in `data/external/`.
 - `check_v6.py` and `check_v7.py` are the checking routines the papers describe. They reread the saved results and test the headline numbers by separate routes.
 - `data_loading.py` and `routing_model.py` are earlier working files I keep for reference.
 
 ## How to run
 
-Install the packages in `requirements.txt`, then from the project root:
+Install the packages in `requirements.txt` in the environment at `.venv`, then from the project root run, in this order:
 
 ```
-python src/forecasting.py
-python src/allocation_model.py
-python src/procurement_model.py
+.venv/bin/python src/forecasting.py
+.venv/bin/python src/allocation_model.py main
+.venv/bin/python src/allocation_model.py caps
+.venv/bin/python src/allocation_model.py dro
+.venv/bin/python src/methods.py mc
+.venv/bin/python src/methods.py backtest
+.venv/bin/python src/methods.py breakeven
+.venv/bin/python src/procurement_model.py grid
+.venv/bin/python src/procurement_methods.py mc
+.venv/bin/python src/procurement_methods.py breakeven
+.venv/bin/python src/procurement_methods.py sensitivity
+.venv/bin/python src/check_v6.py
+.venv/bin/python src/check_v7.py
 ```
 
-Results are written to `data/processed/`. The methods and check scripts run the same way, after the models.
+The order matters. The caps run saves the plans the methods scripts replay, the grid run writes the results file the procurement methods read, and the check scripts read the results files the model and methods runs write. Results are written to `data/processed/`.
 
 ## Data
 

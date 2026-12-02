@@ -12,7 +12,9 @@ My project asks a plain question about that number. What does each price actuall
 
 ## What I built first, and why it was not enough
 
-The first model, version 6, priced a promise about land. It moves cropping across eight governorates and nine crops, winter planting chosen before the water year is known, summer planting adapting once it is. It said what a wheat guarantee costs: a ceiling of 27.83 percent of the wheat Egypt eats, and 28.9 billion pounds to hold 25 percent in every scenario.
+The first model, version 6, priced a promise about land. It is a two stage stochastic programme, and stochastic is the honest word for its shape: I plant in November, the water year is known later, and the model has to decide in that order, one winter plan that must work in every water year, with the summer plan free to adapt once the year shows itself. It moves cropping across eight governorates and nine crops.
+
+I need to show one comparison first, because none of the costs makes sense without it. With no promise imposed at all, the model grows no wheat: margin alone puts the winter land into other crops, and the plan earns 221.7 billion pounds growing none of the grain the country most needs. The pattern Egypt actually plants grows 22.42 percent cover, because farmers plant for more than margin, yet even that pattern cannot promise 25 percent in every scenario. The cost figures are measured against that no promise plan. The model said what a wheat guarantee costs: a ceiling of 27.83 percent of the wheat Egypt eats, and 28.9 billion pounds of farm income given up to hold 25 percent in every scenario.
 
 But a plan grows wheat; it does not deliver one tonne to a silo. Between the field and the silo stands the farmer choice, and the choice answers to the announcement. Version 7 prices the announcement itself.
 
