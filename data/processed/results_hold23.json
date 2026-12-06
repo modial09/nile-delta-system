@@ -1,0 +1,157 @@
+{
+ "cover": 0.23,
+ "floor_t": 4738000.0,
+ "months_of_stock": 2.7600000000000002,
+ "solve": {
+  "status_0": "Optimal",
+  "status_23": "Optimal",
+  "base_margin_pounds": 221699177649.90744,
+  "base_margin_saved_pounds": 221699177649.90744,
+  "base_margin_diff_pounds": 0.0,
+  "expected_margin_pounds": 196667908671.03134,
+  "guarantee_cost_pounds": 25031268978.8761,
+  "guarantee_cost_billion": 25.0312689788761,
+  "cvar_pounds": 167751208373.6565,
+  "cvar_cost_pounds": 27894416824.180878,
+  "wheat_min_scenarios_t": 4737999.989417179,
+  "wheat_expected_t": 4782577.760007164,
+  "planted_ha": {
+   "Wheat": 689340.7798,
+   "Sugar beet": 0.0,
+   "Potatoes_winter": 169440.138,
+   "Berseem": 402652.5763,
+   "Rice": 0.0,
+   "Maize_summer": 46091.56948,
+   "Potatoes_summer": 249812.1456,
+   "Maize_nili": 61983.771152999994,
+   "Potatoes_nili": 164751.321205
+  }
+ },
+ "backtest": {
+  "years": {
+   "2015": {
+    "plan_capacity_t": 4566155.3,
+    "plan_holds": false,
+    "plan_delivery_wheat_t": 4566155.312891004,
+    "plan_margin": 134146325506.06769,
+    "carried_prices": {}
+   },
+   "2016": {
+    "plan_capacity_t": 4593308.8,
+    "plan_holds": false,
+    "plan_delivery_wheat_t": 4593308.832857224,
+    "plan_margin": 138821764493.8178,
+    "carried_prices": {}
+   },
+   "2017": {
+    "plan_capacity_t": 4751658.2,
+    "plan_holds": true,
+    "plan_delivery_wheat_t": 4751658.1865377845,
+    "plan_margin": 132614106522.47272,
+    "carried_prices": {}
+   },
+   "2018": {
+    "plan_capacity_t": 4359941.0,
+    "plan_holds": false,
+    "plan_delivery_wheat_t": 4359940.953351622,
+    "plan_margin": 146969314224.7622,
+    "carried_prices": {}
+   },
+   "2019": {
+    "plan_capacity_t": 4502704.8,
+    "plan_holds": false,
+    "plan_delivery_wheat_t": 4502704.74072504,
+    "plan_margin": 263093915912.29382,
+    "carried_prices": {
+     "Sugar beet": 2018,
+     "Rice": 2018
+    }
+   },
+   "2020": {
+    "plan_capacity_t": 4409884.0,
+    "plan_holds": false,
+    "plan_delivery_wheat_t": 4409884.034718063,
+    "plan_margin": 298665989740.67426,
+    "carried_prices": {
+     "Sugar beet": 2018,
+     "Rice": 2018
+    }
+   },
+   "2021": {
+    "plan_capacity_t": 4745285.4,
+    "plan_holds": true,
+    "plan_delivery_wheat_t": 4745285.421647754,
+    "plan_margin": 328008836922.1041,
+    "carried_prices": {
+     "Sugar beet": 2022,
+     "Rice": 2022
+    }
+   },
+   "2022": {
+    "plan_capacity_t": 4640273.4,
+    "plan_holds": false,
+    "plan_delivery_wheat_t": 4640273.268126571,
+    "plan_margin": 391515351314.522,
+    "carried_prices": {}
+   },
+   "2023": {
+    "plan_capacity_t": 4694303.3,
+    "plan_holds": false,
+    "plan_delivery_wheat_t": 4694303.230495597,
+    "plan_margin": 300257772257.5713,
+    "carried_prices": {}
+   },
+   "2024": {
+    "plan_capacity_t": 4694857.5,
+    "plan_holds": false,
+    "plan_delivery_wheat_t": 4694857.453245683,
+    "plan_margin": 194860222419.28662,
+    "carried_prices": {
+     "Sugar beet": 2023,
+     "Rice": 2023
+    }
+   }
+  },
+  "n": 10,
+  "hold_share": 0.2,
+  "holds": 2,
+  "capacity_min": 4359941.0,
+  "capacity_p10": 4404889.7,
+  "capacity_median": 4616791.1,
+  "capacity_p90": 4745922.680000001,
+  "capacity_max": 4751658.2,
+  "median_minus_floor_t": -121208.90000000037,
+  "median_over_floor": 0.9744177078936259
+ },
+ "montecarlo": {
+  "n_draws": 200,
+  "seed": 20261116,
+  "paired_year_sequence": true,
+  "n": 200,
+  "hold_share": 0.185,
+  "holds": 37,
+  "capacity_min": 4359941.0,
+  "capacity_p10": 4359941.0,
+  "capacity_median": 4593308.8,
+  "capacity_p90": 4745285.4,
+  "capacity_max": 4751658.2,
+  "median_minus_floor_t": -144691.2000000002,
+  "median_over_floor": 0.9694615449556775
+ },
+ "worst_year": 2018,
+ "worst_capacity_t": 4359941.0,
+ "highest_cover_held_in_all_ten_years": 0.2116476213592233,
+ "capacity_ratio_to_25pct_plan_by_year": {
+  "2015": 0.9199999967762813,
+  "2016": 0.9199999919883463,
+  "2017": 0.9199999945787346,
+  "2018": 0.9200000008440482,
+  "2019": 0.920000008990152,
+  "2020": 0.9199999949930656,
+  "2021": 0.919999984489869,
+  "2022": 0.9200000063444538,
+  "2023": 0.9199999976482134,
+  "2024": 0.9200000141090546
+ },
+ "method_note": "Monte Carlo draws whole years with replacement from 2015 to 2024, seed 20261116, 200 draws, same paired sequence as the ladder. It is the backtest resampled, not independent evidence. Water held at the reference state."
+}
