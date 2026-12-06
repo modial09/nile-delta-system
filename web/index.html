@@ -3,242 +3,732 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nile Delta Wheat Study</title>
+<title>What a Wheat Price Buys: The Nile Delta Wheat Study</title>
+<meta name="description" content="An interactive reading of a stochastic study of Egypt's wheat promise: what a cover guarantee costs, what the state price buys, and how often the plans held against real years.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #10243e;
-    --ink: #1a1a1a;
-    --muted: #4d4d4d;
-    --rule: #10243e;
-    --line: #c9ced4;
+  :root{
+    --navy:#10243e; --accent:#2251FF; --ink:#1c1c1c; --muted:#555b63;
+    --line:#c9ced4; --paper:#ffffff; --wash:#f4f6f8; --grey-bar:#d8dde3;
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Jost", "Segoe UI", Arial, sans-serif;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #ffffff;
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
-    font-size: 17px;
-    line-height: 1.65;
-  }
-  main {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 56px 28px 72px 28px;
-  }
-  .kicker {
-    color: var(--navy);
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin: 0 0 14px 0;
-  }
-  h1 {
-    color: var(--navy);
-    font-size: 40px;
-    line-height: 1.2;
-    font-weight: 700;
-    margin: 0 0 18px 0;
-  }
-  h2 {
-    color: var(--navy);
-    font-size: 25px;
-    line-height: 1.3;
-    font-weight: 700;
-    margin: 0 0 14px 0;
-  }
-  p { margin: 0 0 16px 0; }
-  .lede { font-size: 20px; line-height: 1.55; margin: 0 0 14px 0; }
-  .author { color: var(--muted); font-size: 17px; margin: 0; }
-  hr {
-    border: none;
-    border-top: 2px solid var(--rule);
-    margin: 28px 0 0 0;
-  }
-  hr.thin {
-    border-top: 1px solid var(--rule);
-    margin: 44px 0 28px 0;
-  }
-  section { margin: 0 0 8px 0; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0 18px 0;
-    font-size: 17px;
-  }
-  caption {
-    text-align: left;
-    color: var(--muted);
-    font-size: 16px;
-    padding: 0 0 10px 0;
-  }
-  th, td {
-    text-align: left;
-    padding: 11px 12px;
-    border-bottom: 1px solid var(--line);
-    vertical-align: top;
-  }
-  th {
-    color: var(--navy);
-    font-weight: 700;
-    border-bottom: 2px solid var(--rule);
-  }
-  td.num, th.num { text-align: right; }
-  ol, ul { margin: 0 0 16px 0; padding-left: 26px; }
-  li { margin: 0 0 9px 0; }
-  a { color: var(--navy); text-decoration: underline; }
-  .note { color: var(--muted); font-size: 16px; }
-  footer {
-    margin-top: 52px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 16px;
-    text-align: center;
-  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+    font-size:20px;line-height:1.68;-webkit-font-smoothing:antialiased;}
+  ::selection{background:#dbe4f5;}
+  a{color:var(--accent);}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+  #progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:60;}
+  #rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50;
+    display:flex;flex-direction:column;gap:12px;}
+  #rail a{width:11px;height:11px;border-radius:50%;border:2px solid var(--navy);
+    background:transparent;display:block;position:relative;}
+  #rail a.on{background:var(--accent);border-color:var(--accent);}
+  #rail a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+  @media (max-width:900px){ #rail{display:none;} }
+
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px;}
+  .wide{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  header.hero{min-height:96vh;display:flex;flex-direction:column;justify-content:center;
+    padding:72px 24px 40px;max-width:880px;margin:0 auto;position:relative;}
+  .kicker{font-family:var(--sans);color:var(--accent);font-size:15px;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px;}
+  h1{font-family:var(--serif);font-weight:600;color:var(--navy);
+    font-size:clamp(42px,7vw,72px);line-height:1.06;margin:0 0 22px;}
+  .lede{font-size:clamp(21px,2.6vw,26px);line-height:1.5;margin:0 0 16px;max-width:34em;}
+  .author{font-family:var(--sans);color:var(--muted);font-size:16px;letter-spacing:.04em;margin:0 0 34px;}
+  .hero-rule{border:none;border-top:2.5px solid var(--accent);margin:0 0 30px;width:100%;}
+  .statstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:6px 0 30px;}
+  .stat b{display:block;font-family:var(--sans);font-weight:600;color:var(--navy);
+    font-size:clamp(24px,3.4vw,36px);line-height:1.1;}
+  .stat span{font-size:16.5px;color:var(--muted);line-height:1.35;display:block;margin-top:4px;}
+  @media (max-width:700px){ .statstrip{grid-template-columns:repeat(2,1fr);} }
+  .scrollcue{font-family:var(--sans);font-size:14px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);display:flex;align-items:center;gap:10px;}
+  .scrollcue::after{content:"";display:block;width:1.5px;height:44px;background:var(--navy);
+    animation:cue 2.2s ease-in-out infinite;}
+  @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top;}50%{transform:scaleY(1);}}
+  @media (prefers-reduced-motion: reduce){ .scrollcue::after{animation:none;} }
+  #nileline{width:100%;height:90px;display:block;margin:10px 0 4px;}
+
+  section.chapter{padding:110px 0 30px;}
+  .chnum{font-family:var(--sans);color:var(--accent);font-weight:600;font-size:19px;margin:0;}
+  h2{font-family:var(--sans);font-weight:500;color:var(--navy);
+    font-size:clamp(27px,4vw,38px);line-height:1.25;margin:6px 0 10px;}
+  .scope{color:var(--muted);font-size:18px;margin:0 0 26px;font-style:italic;}
+  p{margin:0 0 18px;}
+  .lead-in{font-weight:600;color:var(--navy);}
+  .callout{border-left:3px solid var(--accent);background:var(--wash);
+    padding:18px 22px;margin:26px 0;font-size:19px;}
+  .callout p:last-child{margin-bottom:0;}
+  figure{margin:30px 0;}
+  figcaption{color:var(--muted);font-size:16.5px;margin-top:10px;line-height:1.45;}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+  .scrolly{position:relative;}
+  .stage{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:26px 16px;background:var(--paper);z-index:1;}
+  .stage h3{font-family:var(--sans);font-weight:500;color:var(--navy);font-size:22px;margin:0 0 4px;text-align:center;}
+  .stage .stagesub{color:var(--muted);font-size:16.5px;margin:0 0 10px;text-align:center;max-width:600px;}
+  #mapsvg{width:min(88vw,740px);height:auto;display:block;}
+  #mapsvg path.gov{stroke:#ffffff;stroke-width:1.4;transition:fill .7s ease;cursor:pointer;}
+  #mapsvg path.gov:hover{stroke:var(--navy);stroke-width:2.2;}
+  #mapsvg text{font-family:var(--sans);font-size:15.5px;fill:var(--navy);pointer-events:none;}
+  #mapsvg text.val{font-size:13.5px;fill:#33475e;}
+  #canalsG path{fill:none;stroke-linecap:round;}
+  .legend{display:flex;gap:6px;align-items:center;font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap;justify-content:center;}
+  .legend .sw{width:26px;height:12px;display:inline-block;border:1px solid #b9c2cc;}
+  .steps{position:relative;z-index:2;}
+  .step{min-height:92vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .stepcard{background:rgba(255,255,255,.96);border:1px solid var(--line);border-top:3px solid var(--accent);
+    max-width:520px;padding:26px 30px;box-shadow:0 10px 34px rgba(16,36,62,.10);}
+  .stepcard h4{font-family:var(--sans);font-weight:500;color:var(--navy);font-size:22px;margin:0 0 8px;}
+  .stepcard p{font-size:18.5px;margin:0 0 10px;}
+  .stepcard p:last-child{margin-bottom:0;}
+  @media (max-width:700px){ .stepcard{padding:20px 22px;} }
+
+  .panel{background:var(--wash);border:1px solid var(--line);padding:26px 28px;margin:28px 0;}
+  .panel h3{font-family:var(--sans);font-weight:500;color:var(--navy);font-size:21px;margin:0 0 6px;}
+  .seg{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;}
+  .seg button{font-family:var(--sans);font-size:16px;padding:9px 18px;border:1.5px solid var(--navy);
+    background:#fff;color:var(--navy);cursor:pointer;border-radius:999px;}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff;}
+  .seg button:hover{border-color:var(--accent);}
+  .readout{font-size:19px;}
+  .readout b{font-family:var(--sans);color:var(--navy);}
+
+  #modelsvg{width:100%;height:auto;display:block;}
+  #modelsvg text{font-family:var(--sans);}
+  .adaptnote{font-size:18.5px;min-height:3.4em;}
+
+  #laddersvg{width:100%;height:auto;display:block;}
+  #laddersvg text{font-family:var(--sans);}
+
+  .years{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:18px 0 8px;}
+  .year{border:1.5px solid var(--navy);padding:12px 4px 9px;text-align:center;background:#fff;}
+  .year b{font-family:var(--sans);font-weight:600;display:block;font-size:16.5px;color:var(--navy);}
+  .year span{font-size:14.5px;color:var(--muted);display:block;line-height:1.25;}
+  .year.held{background:var(--navy);}
+  .year.held b{color:#fff;} .year.held span{color:#cfe0f4;}
+  @media (max-width:700px){ .years{grid-template-columns:repeat(5,1fr);} }
+  .mcbar{height:26px;background:var(--grey-bar);position:relative;margin:10px 0 6px;}
+  .mcbar i{position:absolute;top:0;bottom:0;left:0;background:var(--accent);display:block;}
+
+  .checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0;}
+  @media (max-width:700px){ .checkgrid{grid-template-columns:1fr;} }
+  .checkcard{border:1px solid var(--line);border-top:3px solid var(--navy);padding:20px 22px;background:#fff;}
+  .checkcard .score{font-family:var(--sans);font-weight:600;font-size:34px;color:var(--navy);line-height:1;}
+  .checkcard h3{font-family:var(--sans);font-weight:500;font-size:18.5px;color:var(--navy);margin:10px 0 6px;}
+  .checkcard p{font-size:17.5px;margin:0 0 8px;}
+  ul.tight{margin:0 0 18px;padding-left:24px;}
+  ul.tight li{margin:0 0 8px;}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:17.5px;}
+  caption{text-align:left;font-family:var(--sans);color:var(--navy);font-size:16.5px;padding:0 0 8px;}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-family:var(--sans);font-weight:500;color:var(--navy);border-bottom:2px solid var(--navy);font-size:16px;}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
+
+  .explore{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0;}
+  @media (max-width:700px){ .explore{grid-template-columns:1fr;} }
+  .explore a{display:block;border:1px solid var(--line);padding:18px 20px;text-decoration:none;color:var(--ink);background:#fff;}
+  .explore a:hover{border-color:var(--accent);}
+  .explore b{font-family:var(--sans);font-weight:500;color:var(--navy);display:block;font-size:18.5px;margin-bottom:3px;}
+  .explore span{font-size:16.5px;color:var(--muted);}
+  footer{border-top:1px solid var(--line);margin-top:70px;padding:26px 24px 44px;text-align:center;
+    color:var(--muted);font-size:16.5px;}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;transition:none;}
+    #mapsvg path.gov{transition:none;} }
+  #map3d{width:100%;height:480px;border:1px solid var(--line);display:none;}
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
+<nav id="rail" aria-label="Chapters">
+  <a href="#promise" data-ch="promise"><span>The promise</span></a>
+  <a href="#place" data-ch="place"><span>The place</span></a>
+  <a href="#model" data-ch="model"><span>The model</span></a>
+  <a href="#ladder" data-ch="ladder"><span>The ladder</span></a>
+  <a href="#reliability" data-ch="reliability"><span>The reliability truth</span></a>
+  <a href="#price" data-ch="price"><span>The price</span></a>
+  <a href="#checks" data-ch="checks"><span>The checks</span></a>
+  <a href="#field" data-ch="field"><span>The field</span></a>
+</nav>
+
+<header class="hero">
+  <p class="kicker">Applied project in business analytics</p>
+  <h1>What a Wheat Price Buys</h1>
+  <p class="lede">Egypt eats about 20.6 million tonnes of wheat a year and grows roughly half of it at home. This study prices the other half of that promise: what it costs the Delta to guarantee a share of the nation's wheat in a bad water year as well as a good one, and what the price the state offers farmers actually buys.</p>
+  <p class="author">Mohamed Diallo &middot; Nile Delta Wheat Study &middot; December 2026</p>
+  <hr class="hero-rule">
+  <div class="statstrip">
+    <div class="stat"><b>20.6 Mt</b><span>of wheat eaten in Egypt each year</span></div>
+    <div class="stat"><b>8</b><span>Delta governorates in the model</span></div>
+    <div class="stat"><b>27.83%</b><span>the highest cover a guarantee can hold under the planting caps</span></div>
+    <div class="stat"><b>2 of 10</b><span>real years, 2015 to 2024, in which each promise plan held</span></div>
+  </div>
+  <svg id="nileline" viewBox="0 0 880 90" preserveAspectRatio="none" aria-hidden="true">
+    <path id="nilepath" d="M440,88 C438,64 430,52 408,44 C388,37 372,30 330,26 C280,21 210,26 150,18 C100,12 50,16 6,8 M440,88 C444,66 452,54 478,46 C506,38 540,34 596,28 C660,21 740,24 874,10" fill="none" stroke="#2251FF" stroke-width="2.4"/>
+  </svg>
+  <p class="scrollcue">Scroll to read the study</p>
+</header>
+
 <main>
+<!-- CHAPTER 1 -->
+<section class="chapter wrap reveal" id="promise">
+  <p class="chnum">1</p>
+  <h2>The promise is bread, and bread is the one promise the state cannot break</h2>
+  <p class="scope">The setting, in the units the decision is taken in: tonnes of wheat, months of stock, hectares and water.</p>
+  <p><span class="lead-in">The subsidised baladi loaf</span> sits on most tables in Egypt, its price is set by the state, and wheat is the grain that loaf is made from. The wheat Egypt does not grow arrives by ship, at world prices, in a market the state does not control. The part of the promise the state can keep with its own land and its own water is the part grown in the Nile Delta.</p>
+  <p><span class="lead-in">Two decisions, taken every year,</span> set how much of that promise is kept. The first is a promise about land: what share of the wheat the country eats should the Delta be required to grow, in a bad water year as well as a good one? The second is a price: what should the state announce each autumn as the price it will pay farmers for the coming harvest? The first is taken in hectares and water, and its cost falls on the farm economy. The second is taken in pounds per ardeb, and its cost falls on the state budget. This study prices both, and it prices them together.</p>
+  <div class="callout">
+    <p><span class="lead-in">Start with the baseline.</span> With no requirement to grow wheat, the model earns an expected margin of 204.3 billion Egyptian pounds on the corrected basis, against 221.7 billion on the published basis, and it grows no wheat at all, because at the model's prices other crops take the winter land in every scenario. Every cost in this story is measured against that starting point. Margin alone grows no wheat. That single fact is what the rest of the study is about.</p>
+  </div>
+  <p><span class="lead-in">Cover and months.</span> Cover means the share of all wheat eaten in Egypt in a year that the Delta grows. A cover of 15 percent is 1.8 months of stock, 20 percent is 2.4 months, and 25 percent is 3.0 months. A guarantee means the share must be met in every scenario, not only on average. The cost of a guarantee is the margin the model gives up to meet it.</p>
+</section>
 
-  <header>
-    <p class="kicker">Applied project in business analytics</p>
-    <h1>The Nile Delta Wheat Study</h1>
-    <p class="lede">This study prices two choices. First, how much of the wheat Egypt eats each year should the Delta be required to grow, even in a year with little water. Second, what price should the state offer farmers each autumn for the wheat it will buy at harvest.</p>
-    <p class="author">Mohamed Diallo</p>
-    <p>Start here. With no requirement to grow wheat, the model earns 204.3 billion Egyptian pounds on the corrected basis, against 221.7 billion on the published basis, and grows no wheat. Requiring wheat costs 8.89 billion pounds at 15 percent of national use, 15.54 billion at 20 percent, and 23.88 billion at 25 percent. Replayed against the real years from 2015 to 2024, each of those three levels held in only 2 of the 10 years. The 25 percent level is therefore a stretch level, not a promise. One check still fails at 20 percent and at 25 percent, so this study does not claim that the plan built for bad years beats the ordinary plan at those levels. Status: this is an exploratory study. Its model arithmetic has been checked. Its findings have not been tested against a real season in Egypt.</p>
-    <hr>
-  </header>
+<!-- CHAPTER 2 -->
+<section class="chapter" id="place">
+  <div class="wrap reveal">
+    <p class="chnum">2</p>
+    <h2>The place is eight governorates of old clay land between the two branches of the river</h2>
+    <p class="scope">Boundaries from the project's own map layers. Wheat figures are Ministry of Agriculture bulletin observations for 2020 to 2021 and one model plan, stated where each appears.</p>
+    <p><span class="lead-in">The Delta is a fan of farmland</span> where the Nile splits into the Rosetta and Damietta branches on its way to the sea. The model works on eight governorates inside that fan. Scroll, and the map builds the study's geography one layer at a time: the boundaries, the wheat farmers actually grew, the canals that carry the water, and the plan the model plants when a quarter of the nation's wheat must be guaranteed.</p>
+  </div>
+  <div class="scrolly" id="mapscrolly">
+    <div class="stage" aria-hidden="false">
+      <h3 id="stagetitle">The eight governorates</h3>
+      <p class="stagesub" id="stagesub">The study area. Select any governorate on the map to read its figures.</p>
+      <svg id="mapsvg" viewBox="0 0 920 660" role="img" aria-label="Map of the eight Nile Delta governorates in the study"></svg>
+      <div class="legend" id="maplegend" style="visibility:hidden">
+        <span>Wheat hectares per square kilometre:</span>
+        <span class="sw" style="background:#EFF3FF"></span><span>under 15</span>
+        <span class="sw" style="background:#BDD7E7"></span><span>15 to 20</span>
+        <span class="sw" style="background:#6BAED6"></span><span>20 to 25</span>
+        <span class="sw" style="background:#3182BD"></span><span>25 to 30</span>
+        <span class="sw" style="background:#08519C"></span><span>30 and over</span>
+      </div>
+      <p class="stagesub" id="govdetail" aria-live="polite"></p>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="0">
+        <div class="stepcard">
+          <h4>First, the boundaries</h4>
+          <p>Eight governorates: Beheira, Sharkia, Dakahlia, Kafr El Sheikh, Gharbia, Menoufia, Qalyubia and Damietta. All eight are old land, clay soil in the language the Delta uses for itself, which matters later when the study's water figure is tested against a rival one built partly on sandy new land.</p>
+        </div>
+      </div>
+      <div class="step" data-step="1">
+        <div class="stepcard">
+          <h4>Then, the wheat farmers actually grew</h4>
+          <p>In 2020 to 2021, the last season the official record used here describes in full, farmers planted 672,606 hectares of wheat across the eight governorates. Sharkia and Beheira carry the largest areas. Yields ran from 6.31 tonnes per hectare in Kafr El Sheikh to 7.34 in Sharkia. This is the observed pattern, the benchmark every plan in this study is read against.</p>
+        </div>
+      </div>
+      <div class="step" data-step="2">
+        <div class="stepcard">
+          <h4>Then, the water that reaches the fields</h4>
+          <p>The blue lines are the canals and drains that OpenStreetMap contributors have mapped, 8,241 kilometres of them by the project's own count of the layer. The map is honest about its own gap. Menoufia shows the lowest mapped density, 3.43 kilometres per thousand cultivated hectares, and no mapped drains at all. The layer note warns that this gap may say more about who mapped what than about the real network, and drainage buried below the fields is exactly the kind a surface map would miss. Chapter 8 sends a visit to test that gap on the ground.</p>
+        </div>
+      </div>
+      <div class="step" data-step="3">
+        <div class="stepcard">
+          <h4>Finally, the plan at 25 percent cover</h4>
+          <p>When the model must guarantee a quarter of national wheat use in every scenario, it plants 750,885 hectares of wheat, more than farmers plant today, and it concentrates that wheat: Menoufia's planned area rises from 53,201 hectares observed to 70,544, while Qalyubia's falls. A guarantee is not today's pattern written larger. It is a different map.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure>
+      <table>
+        <caption>The eight governorates: observed wheat, 2020 to 2021, and the model plan at 25 percent cover</caption>
+        <thead><tr><th scope="col">Governorate</th><th scope="col" class="num">Observed wheat, hectares</th><th scope="col" class="num">Observed yield, tonnes per hectare</th><th scope="col" class="num">Plan wheat, hectares</th><th scope="col" class="num">Plan wheat share of winter land, percent</th></tr></thead>
+        <tbody id="govtable"></tbody>
+      </table>
+      <figcaption>Observed figures are the Ministry of Agriculture and Land Reclamation bulletins, agricultural year 2020 to 2021. Plan figures are model output at the 25 percent cover floor, from the project's map layer. The plan total is 750,885 hectares.</figcaption>
+    </figure>
+    <div class="panel">
+      <h3>See the plan in 3D, where height is the wheat share</h3>
+      <p class="readout">One view on this page uses depth for something real: each governorate rises in proportion to the share of its winter land the 25 percent plan gives to wheat, from 29.1 percent in Damietta to 73.2 percent in Menoufia. The Delta itself is almost flat, so the page draws no terrain; relief would be a lie told for effect. The view loads only if you ask for it, and the study reads in full without it.</p>
+      <div class="seg"><button type="button" id="open3d" aria-pressed="false">Open the 3D view</button></div>
+      <div id="map3d" role="img" aria-label="3D view of the governorates extruded by plan wheat share"></div>
+      <p class="readout" id="map3dnote" style="display:none">If the 3D view does not appear, your browser or network cannot run WebGL from the library host. Nothing is lost: the flat map above carries the same figures, and the table gives them exactly.</p>
+    </div>
+    <p><span class="lead-in">The map file travels with the study.</span> The GeoLibre project behind this chapter, with the same four layers in full resolution, sits beside this page as <a href="nile_delta.geolibre.json">nile_delta.geolibre.json</a> and opens at <a href="https://web.geolibre.app/">web.geolibre.app</a>. The numbers that carry the argument are the ones in the papers; the map adds no numbers of its own.</p>
+  </div>
+</section>
 
-  <section aria-labelledby="headline">
-    <h2 id="headline">The headline result is a ladder of prices, and the top rung is a stretch level, not a promise</h2>
-    <p>My core model is a stochastic programme. Stochastic means that the model plans for several possible water years, not for one forecast. Programme means a set of choices that must obey stated limits. The model covers eight Delta governorates, three planting seasons and nine crops. A scenario is one possible pattern of water supply for the year. Winter planting is chosen in November, before the scenario is known, so one winter plan must work in every scenario. Summer planting and water use can change after the water supply is known. The model therefore makes its choices in the same order as the farmer and the ministry do.</p>
-    <p>The baseline is the starting point for every cost on this page. Margin means crop income minus the costs the model counts. Expected margin means the average margin across all scenarios. With no wheat guarantee, the model earns an expected margin of 204.3 billion Egyptian pounds on the corrected basis, against 221.7 billion on the published basis, and grows no wheat at all, because margin alone puts the winter land into other crops.</p>
-    <p>Planting caps are the upper limits the model places on the land that any one crop may take.</p>
-    <p>The model uses national wheat use of about 20.6 million tonnes a year, and Egypt grows about half of its wheat at home. Each percentage in the table is a share of that 20.6 million tonnes.</p>
+<!-- CHAPTER 3 -->
+<section class="chapter wrap reveal" id="model">
+  <p class="chnum">3</p>
+  <h2>The model decides in the same order the farmer and the ministry decide</h2>
+  <p class="scope">A two stage stochastic programme: eight governorates, three planting seasons, nine crops, twenty seven water scenarios.</p>
+  <p><span class="lead-in">Stochastic means</span> the model plans for several possible water years, not for one forecast. Programme means a set of choices that must obey stated limits. The reason for the method is the order of events. Winter planting is chosen in November, before anyone knows the season's water. A model that planted with the year already known would price a promise no farmer and no ministry can actually make.</p>
+  <figure>
+    <svg id="modelsvg" viewBox="0 0 720 300" role="img" aria-label="Diagram of the two stage model: a winter plan chosen in November, then the water year is revealed, then summer planting and water allocation adapt">
+      <rect x="10" y="70" width="200" height="130" fill="#ffffff" stroke="#10243e" stroke-width="1.6"/>
+      <text x="110" y="102" text-anchor="middle" font-size="16" font-weight="600" fill="#10243e">STAGE ONE</text>
+      <text x="110" y="126" text-anchor="middle" font-size="14.5" fill="#1c1c1c">November</text>
+      <text x="110" y="148" text-anchor="middle" font-size="14.5" fill="#1c1c1c">One winter plan is chosen:</text>
+      <text x="110" y="168" text-anchor="middle" font-size="14.5" fill="#1c1c1c">wheat, berseem and the</text>
+      <text x="110" y="186" text-anchor="middle" font-size="14.5" fill="#1c1c1c">winter crops, by district</text>
+      <rect x="262" y="95" width="196" height="80" fill="#f4f6f8" stroke="#2251FF" stroke-width="1.6"/>
+      <text x="360" y="126" text-anchor="middle" font-size="16" font-weight="600" fill="#10243e">THE WATER YEAR</text>
+      <text x="360" y="148" text-anchor="middle" font-size="14.5" fill="#1c1c1c">is revealed: dry, normal</text>
+      <text x="360" y="166" text-anchor="middle" font-size="14.5" fill="#1c1c1c">or high inflow</text>
+      <rect id="stage2box" x="510" y="70" width="200" height="130" fill="#ffffff" stroke="#10243e" stroke-width="1.6"/>
+      <text x="610" y="102" text-anchor="middle" font-size="16" font-weight="600" fill="#10243e">STAGE TWO</text>
+      <text x="610" y="126" text-anchor="middle" font-size="14.5" fill="#1c1c1c">After the water is known</text>
+      <text x="610" y="148" text-anchor="middle" font-size="14.5" fill="#1c1c1c">Summer planting and water</text>
+      <text x="610" y="168" text-anchor="middle" font-size="14.5" fill="#1c1c1c">allocation adapt to the</text>
+      <text x="610" y="186" text-anchor="middle" font-size="14.5" fill="#1c1c1c">year that actually arrives</text>
+      <path d="M210,135 L262,135" stroke="#10243e" stroke-width="2" marker-end="url(#arr)"/>
+      <path d="M458,135 L510,135" stroke="#10243e" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="236" y="122" text-anchor="middle" font-size="12.5" fill="#555b63">the plan</text>
+      <text x="236" y="156" text-anchor="middle" font-size="12.5" fill="#555b63">is fixed</text>
+      <text x="484" y="122" text-anchor="middle" font-size="12.5" fill="#555b63">only summer</text>
+      <text x="484" y="156" text-anchor="middle" font-size="12.5" fill="#555b63">can move</text>
+      <text x="360" y="248" text-anchor="middle" font-size="14.5" fill="#1c1c1c">The wheat floor binds in every scenario at once.</text>
+      <text x="360" y="270" text-anchor="middle" font-size="14.5" fill="#1c1c1c">The plan cannot wait for a good year to keep the promise.</text>
+      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#10243e"/></marker></defs>
+    </svg>
+    <figcaption>The two stage structure. In words: one winter planting plan is chosen in November and must serve every water year; once the year's water is known, summer planting and water allocation adapt to it. The guarantee is a floor on wheat production imposed in all scenarios at the same time.</figcaption>
+  </figure>
+  <div class="panel">
+    <h3>Try the order of decisions yourself</h3>
+    <p class="readout">Choose the water year that arrives. Stage one does not move; it was planted in November. Only stage two answers. The planning weights the model carries are dry 0.30, normal 0.45 and high 0.25.</p>
+    <div class="seg" role="group" aria-label="Choose a water year">
+      <button type="button" class="yrbtn" data-yr="dry" aria-pressed="false">Dry year</button>
+      <button type="button" class="yrbtn" data-yr="normal" aria-pressed="true">Normal year</button>
+      <button type="button" class="yrbtn" data-yr="high" aria-pressed="false">High water year</button>
+    </div>
+    <p class="adaptnote" id="adaptnote"></p>
+  </div>
+  <p><span class="lead-in">The water anchor.</span> The scenarios are built on a Delta supply of 11.00 billion cubic metres, split across districts by land share. That split is a construction, stated as one wherever it is used: governorate level water readings inherit it, while the headline results, which are tested scenario by scenario, do not depend on it. The wheat water figure inside the model, 5,126 cubic metres per hectare, is verified in print, and Chapter 7 records the test that settled it against a rival figure twice its size.</p>
+</section>
 
-    <p>Cover means the share of all wheat eaten in Egypt in a year that the Delta grows. A guarantee means that this share must be met in every scenario, not only on average. The cost of a guarantee is the margin the model gives up to meet it.</p>
-    <p>Historical hold rate means how often a plan kept its required level when it was replayed against real past years. The replay used the ten real years from 2015 to 2024.</p>
-    <p>Corrected basis means the set of figures worked out after every crop cost was put on one year basis, with each cost measured against the baseline of its own basis. Published basis means the older set of figures as first published, shown beside the corrected figures so a reader can see both. Observed pattern means the pattern of crops that farmers actually plant today, used in the table as a benchmark only and not as one of the model plans.</p>
-
+<!-- CHAPTER 4 -->
+<section class="chapter wrap reveal" id="ladder">
+  <p class="chnum">4</p>
+  <h2>The headline result is a ladder of prices, and the top rung is a stretch level, not a promise</h2>
+  <p class="scope">Cost of a wheat guarantee under the planting caps, billion Egyptian pounds of expected margin given up, each figure measured against the baseline of its own basis.</p>
+  <p><span class="lead-in">Read the ladder against the baseline.</span> The baseline earns 204.3 billion pounds on the corrected basis and grows no wheat. Each rung below is what the farm economy pays, in margin given up, to force wheat into that plan at a stated cover, in every scenario at once. The corrected basis puts every crop cost on one year basis. The published basis, the figures as first published, stands beside it so a reader can see both; the two are never mixed inside one number.</p>
+  <figure>
+    <svg id="laddersvg" viewBox="0 0 720 340" role="img" aria-label="Bar chart of the cost of a wheat guarantee at 15, 20 and 25 percent cover, corrected and published bases"></svg>
+    <figcaption>Dark bars: corrected basis, 8.89, 15.54 and 23.88 billion pounds. Pale bars: published basis, 11.51, 19.53 and 28.90 billion. Priced on the worst quarter of scenarios instead of the average, the 25 percent level costs 31.5 billion on the published basis. The ladder has a ceiling: under the planting caps the highest cover the programme can hold in every scenario is 27.83 percent, and a guarantee of 30 percent cannot be held at all.</figcaption>
+  </figure>
+  <div class="panel">
+    <h3>Climb the ladder</h3>
+    <div class="seg" role="group" aria-label="Choose a cover level">
+      <button type="button" class="rungbtn" data-rung="15" aria-pressed="true">15 percent</button>
+      <button type="button" class="rungbtn" data-rung="20" aria-pressed="false">20 percent</button>
+      <button type="button" class="rungbtn" data-rung="25" aria-pressed="false">25 percent</button>
+    </div>
+    <p class="readout" id="rungread"></p>
+  </div>
+  <p><span class="lead-in">The money buys certainty, not wheat.</span> In a normal year the planting settles the wheat question long before the water is known, so the guarantee changes little. What the margin buys is the bad year: the floor holds inside the model's scenarios because the winter plan was built to hold it. Whether history honours that design is a separate question, and it is the next chapter.</p>
+  <p><span class="lead-in">One price inside the ladder is an assumption, and it is named.</span> Berseem, the clover crop fed to animals, competes with wheat for winter land, and no official series records its price. The headline sets it at one eighth of the maize price, a share of 0.125. The ladder moves with that share, and the top rung moves most:</p>
+  <figure>
     <table>
-      <caption>Cost of a wheat guarantee under the planting caps, on the corrected basis with the published basis beside it, with the historical hold rate for each level</caption>
-      <thead>
-        <tr>
-          <th scope="col">Wheat cover required in every scenario</th>
-          <th scope="col" class="num">Cost on the corrected basis, billion Egyptian pounds</th>
-          <th scope="col" class="num">Cost as published, billion Egyptian pounds</th>
-          <th scope="col">Historical hold rate, real years 2015 to 2024</th>
-        </tr>
-      </thead>
+      <caption>The ladder under three berseem price shares, billion Egyptian pounds</caption>
+      <thead><tr><th scope="col">Berseem share of the maize price</th><th scope="col" class="num">15 percent cover</th><th scope="col" class="num">20 percent cover</th><th scope="col" class="num">25 percent cover</th></tr></thead>
       <tbody>
-        <tr>
-          <td>No guarantee (the baseline)</td>
-          <td class="num">0</td>
-          <td class="num">0</td>
-          <td>Not a promise, so not tested</td>
-        </tr>
-        <tr>
-          <td>15 percent of national wheat consumption</td>
-          <td class="num">8.89</td>
-          <td class="num">11.51</td>
-          <td>Held in 2 of the 10 real years</td>
-        </tr>
-        <tr>
-          <td>20 percent of national wheat consumption</td>
-          <td class="num">15.54</td>
-          <td class="num">19.53</td>
-          <td>Held in 2 of the 10 real years</td>
-        </tr>
-        <tr>
-          <td>25 percent of national wheat consumption</td>
-          <td class="num">23.88</td>
-          <td class="num">28.90</td>
-          <td>Held in 2 of the 10 real years</td>
-        </tr>
-        <tr>
-          <td>25 percent, priced using only the worst quarter of scenarios</td>
-          <td class="num">Priced this way only on the published basis</td>
-          <td class="num">31.5</td>
-          <td>Same 25 percent plan, priced another way. Held in 2 of the 10 real years</td>
-        </tr>
-        <tr>
-          <td>Observed pattern, benchmark only: what farmers plant today, 22.42 percent of national wheat consumption</td>
-          <td class="num" colspan="2">Benchmark only, no cost attached</td>
-          <td>Held the 15 percent and 20 percent levels in 10 of the 10 real years, and the 25 percent level in 0 of the 10 real years</td>
-        </tr>
+        <tr><td>0.10</td><td class="num">8.55</td><td class="num">13.34</td><td class="num">19.25</td></tr>
+        <tr><td>0.125, the headline</td><td class="num">8.89</td><td class="num">15.54</td><td class="num">23.88</td></tr>
+        <tr><td>0.15</td><td class="num">11.64</td><td class="num">20.75</td><td class="num">34.08</td></tr>
       </tbody>
     </table>
-    <p>The two sets of costs differ because the corrected figures put every crop cost on one year basis, while the older published figures ran high because farm costs rose faster than consumer prices.</p>
-    <p>What farmers plant today already reaches about 22 percent cover, at 22.42 percent, and it held the 15 percent and 20 percent levels in every one of the ten real years, while the promise plans held in 2 of 10 years.</p>
-    <p>Priced using only the worst quarter means that the cost is worked out from the quarter of scenarios with the lowest margins, not from the average across all scenarios.</p>
-    <p>The ladder is flat in the replay. The three plans are the same plan at three sizes, so a bad year cuts all three by the same share, and a year that breaks one level breaks all three. No level on this ladder is a guarantee that history supports. The 25 percent level is a stretch level that holds inside the model scenarios, not a promise that history backs.</p>
-    <p>The headline costs depend on an unmeasured fodder price. Berseem is a clover crop fed to animals. It uses winter land that could grow wheat, and no official series records its price. The headline sets the berseem price at one eighth of the maize price. If that share were lower, at one tenth of the maize price, the three levels would cost 8.55 billion pounds, 13.34 billion and 19.25 billion. If that share were higher, at 0.15 of the maize price, they would cost 11.64 billion, 20.75 billion and 34.08 billion. A higher berseem value makes wheat land dearer to win, so the cost of the 25 percent level is the least firm number in the ladder.</p>
+    <figcaption>The 0.125 row is the corrected basis headline. The 0.10 and 0.15 rows were computed on the published basis in the underlying runs and are shown to give the size and direction of the movement; the full sensitivity on both bases is in the paper. A higher berseem value makes wheat land dearer to win, so the cost of the 25 percent level is the least firm number in the ladder, and the risk runs one way: if the true value is lower, the promise costs less than the headline.</figcaption>
+  </figure>
+</section>
 
-    <p>The ladder has a ceiling. Under the planting caps, the highest cover the programme can hold in every scenario is 27.83 percent. A guarantee of 30 percent cannot be held under the caps.</p>
-  </section>
+<!-- CHAPTER 5 -->
+<section class="chapter wrap reveal" id="reliability">
+  <p class="chnum">5</p>
+  <h2>Replayed against real years, each promise held in only 2 of the 10</h2>
+  <p class="scope">The backtest replays the plans against the ten real years from 2015 to 2024, in order. The Monte Carlo panel beside it is a different test and is never merged with this one.</p>
+  <p><span class="lead-in">A promise should be tested against years it never saw.</span> The three plans were replayed against the price and yield history of 2015 to 2024. Each plan, at 15, at 20 and at 25 percent, held its floor in the same two years, 2017 and 2021, and failed in the other eight. The ladder is flat in the replay because the three plans are one plan at three sizes: the 15 percent plan plants six tenths as much wheat as the 25 percent plan, so a bad year cuts all three by the same share, and a year that breaks one rung breaks all three.</p>
+  <div class="years" role="img" aria-label="Ten year backtest strip: the promise plans held in 2017 and 2021, and failed in 2015, 2016, 2018, 2019, 2020, 2022, 2023 and 2024">
+    <div class="year"><b>2015</b><span>failed</span></div>
+    <div class="year"><b>2016</b><span>failed</span></div>
+    <div class="year held"><b>2017</b><span>held</span></div>
+    <div class="year"><b>2018</b><span>failed</span></div>
+    <div class="year"><b>2019</b><span>failed</span></div>
+    <div class="year"><b>2020</b><span>failed</span></div>
+    <div class="year held"><b>2021</b><span>held</span></div>
+    <div class="year"><b>2022</b><span>failed</span></div>
+    <div class="year"><b>2023</b><span>failed</span></div>
+    <div class="year"><b>2024</b><span>failed</span></div>
+  </div>
+  <p><span class="lead-in">The observed pattern does better, and that is printed, not buried.</span> What farmers actually plant reaches 22.42 percent cover and held the 15 and 20 percent levels in all ten real years, because farmers plant for reasons margin alone does not capture: food for the house, rotation, and selling to the state. It held the 25 percent level in none of the ten. The highest level any replayed plan held in all ten years is 23.01 percent, the worst year the 25 percent plan ever produced. No rung of the ladder is a guarantee that history supports, and the 25 percent level is read in this study as a scenario conditional stretch level.</p>
+  <div class="panel">
+    <h3>The second test: 200 drawn years</h3>
+    <p class="readout">On 200 whole years drawn from the same price and yield history, each plan holds its floor in 18.5 percent of draws. Drawn years are a simulation, not a record, so this panel stands apart from the ten real years above.</p>
+    <div class="mcbar" role="img" aria-label="Bar showing 18.5 percent of 200 drawn years holding the floor"><i style="width:18.5%"></i></div>
+    <p class="readout"><b>18.5 percent</b> of 200 drawn years hold the floor, at every rung.</p>
+  </div>
+  <div class="callout">
+    <p><span class="lead-in">Why this chapter sits in the middle of the page.</span> A study that showed only its ladder would be asking for trust it has not earned. The weak result is part of the finding: the money buys certainty inside the model's scenarios, and the historical record, as far as this replay can test it, honours that certainty far less often than the scenarios suggest. Both halves are the result.</p>
+  </div>
+</section>
 
-  <hr class="thin">
+<!-- CHAPTER 6 -->
+<section class="chapter wrap reveal" id="price">
+  <p class="chnum">6</p>
+  <h2>The December price schedule does not buy the announced target</h2>
+  <p class="scope">The procurement model: a delivery response fitted on six of the eight seasons of public record, and a financial layer that counts the bill, the imported shortfall and the carrying cost as one number. An ardeb is a wheat measure of 150 kilograms.</p>
+  <p><span class="lead-in">A grown tonne is not a delivered tonne.</span> Between the field and the state silo stands a choice the farmer makes at harvest, with the state price in one hand and the trader price in the other. On 2 December 2026 the Cabinet set the coming season's price as a graded schedule: 2,750 pounds per ardeb for the low cleanliness grade, 2,800 for the middle grade and 2,850 for the top grade, against public demands of 3,000 to 3,500. Each grade is priced on its own in the model, because no source states what share of deliveries will fall in each grade, so no single blended price can honestly be given.</p>
+  <div class="panel">
+    <h3>What each grade price buys</h3>
+    <div class="seg" role="group" aria-label="Choose a grade price">
+      <button type="button" class="pricebtn" data-price="2750" aria-pressed="true">2,750 pounds</button>
+      <button type="button" class="pricebtn" data-price="2800" aria-pressed="false">2,800 pounds</button>
+      <button type="button" class="pricebtn" data-price="2850" aria-pressed="false">2,850 pounds</button>
+    </div>
+    <p class="readout" id="priceread"></p>
+    <div class="mcbar" role="img" aria-label="Delivered tonnage against the 5.0 million tonne target"><i id="pricebar" style="width:88.4%;background:#10243e"></i></div>
+    <p class="readout">The bar is deliveries against the target of 5.0 million tonnes. At every grade price, the target stands out of reach on the central reading of the record.</p>
+  </div>
+  <p><span class="lead-in">Raising the price buys its extra tonnes at about three times their face value,</span> because the raise is paid on every tonne delivered, not only on the extra ones. The 200 pound raise from the superseded October top grade to the December top grade buys about 127,881 extra tonnes for about 6.9 billion extra pounds. Each extra tonne a higher price attracts costs 47,156 to 63,350 pounds. In 2,000 drawn seasons that vary the response, the production history and the world price, no draw reaches the target at 2,750 pounds, and the target is reached in under 2 percent of draws at 2,800 and at 2,850.</p>
+  <p><span class="lead-in">And the margin contest does not explain the farmer.</span> Wheat would need 5,277 to 6,124 pounds per ardeb on the corrected basis to beat berseem, the clover that competes with it for winter land, a range far above anything demanded in public. Farmers deliver for other reasons: payment speed, obligation, and the pull of the state price on the trader price. The fitted response line predicts less than was actually delivered in both seasons left out of the fit, so three response curves are carried through the whole price analysis, and the soft places are marked rather than smoothed over.</p>
+</section>
 
-  <section aria-labelledby="reading">
-    <h2 id="reading">How to read this page and the papers behind it</h2>
-    <ol>
-      <li><strong>Start with the baseline.</strong> Read the 204.3 billion pound expected margin on the corrected basis, against 221.7 billion on the published basis, and the fact that it grows no wheat at all. Every cost on this page is measured against the starting point of its own basis, and no rung means anything without it.</li>
-      <li><strong>Then read the ladder.</strong> Move from 15 percent cover at 8.89 billion pounds on the corrected basis, to 20 percent at 15.54 billion, to 25 percent at 23.88 billion, with the published figures of 11.51 billion, 19.53 billion and 28.90 billion beside them, or 31.5 billion on the published basis when the same 25 percent level is priced on the worst quarter of scenarios. Each of those three levels held in 2 of the 10 real years from 2015 to 2024, so read 25 percent as a stretch level, not a promise. End at the ceiling of 27.83 percent, and at the finding that 30 percent cannot be held under the caps.</li>
-      <li><strong>Then read the price model.</strong> An ardeb is a wheat measure of 150 kilograms. A grade is a cleanliness grade, and the state pays a different price for each grade. For the coming season the Cabinet set the schedule in December 2026 at 2,750 Egyptian pounds per ardeb for the low grade, 2,800 for the middle grade and 2,850 for the top grade. Each grade is priced on its own in the model, because no source states what share of deliveries will fall in each grade, so no single blended price for the whole schedule can be given. At 2,750 pounds the state buys 4.421 million tonnes, at 2,800 pounds it buys 4.453 million tonnes, and at 2,850 pounds it buys 4.485 million tonnes, against a target of 5.0 million tonnes. That is 88.4 percent to 89.7 percent of the target. The total cost is 100.8 billion Egyptian pounds at the low grade price, 102.6 billion at the middle grade price and 104.3 billion at the top grade price, counting the wheat it buys, the imports that cover the shortfall, and the cost of holding the stock. A drawn year is one simulated season in a set of 2,000 such seasons that vary the delivery response, the production history and the world price. In those drawn years, the target is reached in under 2 percent of draws at the top prices of 2,800 and 2,850 pounds, and in no draw at 2,750 pounds.</li>
-    </ol>
-    <p>The papers below serve different readers. The ministry brief is two pages and states the policy point. The academic paper gives the method, the results and the limits in full. The user walkthrough explains the project in plain language.</p>
-  </section>
+<!-- CHAPTER 7 -->
+<section class="chapter wrap reveal" id="checks">
+  <p class="chnum">7</p>
+  <h2>The checks are printed with the results, including the one that fails</h2>
+  <p class="scope">Verification state as published in the paper, with the fresh rerun position of 6 to 7 December 2026 stated beside it. Nothing in this chapter is rounded in the study's favour.</p>
+  <p><span class="lead-in">Each version of this study carries a check routine</span> written apart from the build, which recomputes the headline numbers by paths the build did not use. The paper reports fifteen of sixteen checks passing for the land programme and thirteen of thirteen for the price analysis. The one failure in the land programme is the robust pricing order check: at 20 and at 25 percent cover, the plan built to protect against bad water years does slightly worse in the worst cases than the ordinary plan, by about 0.02 billion pounds. A plan built for protection should not do worse in the worst cases, so this study claims no dominance for the protective plan at any level, anywhere.</p>
+  <div class="checkgrid">
+    <div class="checkcard">
+      <p class="score">15 of 16</p>
+      <h3>check_v6, the land programme, as published</h3>
+      <p>Fresh rerun on the night of 6 to 7 December 2026: <strong>13 of 16</strong>. The ladder, the ceiling structure, the Monte Carlo hold share and the template checks in the same run still reproduce the saved numbers exactly. The two new failures are second solver replays returning a margin above the model's own no guarantee baseline, a reading that cannot be true of the plan and so marks the replay path, not the ladder, as the broken piece. The third failure is the robust ordering check, carried open since it was found.</p>
+    </div>
+    <div class="checkcard">
+      <p class="score">13 of 13</p>
+      <h3>check_v7, the price analysis, as published</h3>
+      <p>Fresh rerun on the same night: <strong>10 of 13</strong>. The grid recomputation and the two second solver replays diverge from the saved outputs after the forecast layer behind the scenarios was rebuilt on 6 December and the saved procurement outputs were not regenerated to match. The response fit, its R squared, the Monte Carlo shares and the break even spot check still pass to the printed digits.</p>
+    </div>
+  </div>
+  <p><span class="lead-in">Why the page prints the rerun.</span> A verification claim is only worth what its last run says. The forecast change that broke the reruns was itself a finding of this study, adopted because two simple methods beat the fashionable ones out of sample, and it is recorded in the paper's methods note. Repairing the verification path, regenerating the saved outputs under the new forecast layer and rerunning both routines to a clean verdict, is the next work on the study, ahead of any new result. Until then, the honest label stands as the paper gives it: a numerically verified exploratory study, not validated empirical evidence.</p>
+  <p><span class="lead-in">The water figure was settled the same way.</span> A published study of wheat water footprints in Beheira and Sharkia carries season figures of about 10,600 to 13,200 cubic metres per hectare, roughly double the 5,126 this model uses. A coauthor of that study, Professor Abuarab, confirmed in writing on 6 December 2026 that its figures are built by the standard method, Penman Monteith on NASA climate data with FAO crop coefficients. Published Delta figures built that way top out near 4,900, and the model's figure is verified in print. The higher totals are best read as an irrigation requirement, water supplied to the field including losses and deep percolation on sandy soil, a different quantity from crop water need on the old clay land this model covers. The two cannot be swapped, and the paper says so in those words.</p>
+  <p><span class="lead-in">Three items remain open,</span> and a reader should hold them in mind before quoting any figure:</p>
+  <ul class="tight">
+    <li><strong>The rice decree.</strong> The limit used in the model comes from Ministry of Water Resources and Irrigation Decision No. 32 of 2026, and the model's bound equals the licensed plus experimental area of 451,164 hectares. It gives no useful check here, because every plan the model produced planted no rice, so no plan came close to the limit. A limit that no plan reaches cannot test the model.</li>
+    <li><strong>The berseem price.</strong> Set at one eighth of the maize price as a constructed feed value, not observed in a market. Chapter 4 shows what the ladder costs at neighbouring shares.</li>
+    <li><strong>The inherited price and yield layers.</strong> Direct observations cover between 0 and 22.2 percent of the values in those layers, against the 50 percent the method expected. Every money result inherits that weakness. The findings that a plan is possible or impossible, including the ceiling of 27.83 percent, do not depend on those money figures, because they are tested scenario by scenario.</li>
+  </ul>
+</section>
 
-  <hr class="thin">
+<!-- CHAPTER 8 -->
+<section class="chapter wrap reveal" id="field">
+  <p class="chnum">8</p>
+  <h2>The last chapter has not happened yet: it is a Friday on farms</h2>
+  <p class="scope">Field research designed for Friday 11 December 2026, in Monufia inside the study area and Beni Suef outside it. Two governorates give ground truth and direction, not national proof.</p>
+  <p><span class="lead-in">The maths names its own weakest point.</span> When the methods in this study were stress tested, the result that mattered most was not a new technique. It was a measurement: the plans live or die on the water that actually arrives at the far end of a canal, and that is the one quantity no dataset in this study observes. So the study goes to look at it.</p>
+  <p><span class="lead-in">The visits follow one kit in both places.</span> Twelve core questions, identical wording in Monufia and Beni Suef, in English and Arabic, so the answers can be compared line by line: what was planted and when, what water arrived and when, what the state price changed, and what the farmer would plant if the price moved. A ten minute ground check walks the canal and drain at each farm, because Chapter 2's map showed no drains in Menoufia and a map is not evidence about the ground. Every "enough water" answer is split by source, canal, well or drain, since that split is the one capture that can kill or confirm the model's water story.</p>
+  <p><span class="lead-in">Three farms carry the argument.</span> A wheat farm that sold part of its crop to the government last season, for the delivery decision. A farm that grows wheat and berseem and keeps cows or buffalo, for the contest between the two crops that the whole ladder prices. And a farm at the far end of a water channel, where water arrives late and weak, for the tail of the system the model cannot see.</p>
+  <p><span class="lead-in">Beni Suef is visited as a question, not as a ninth governorate.</span> It draws its water from a different system, the Ibrahimiya canal and Bahr Yussef, outside the Delta budget this model built, and nothing measured there changes any number in this study. What it tests is behaviour: whether farmers at the head of a different canal system also plant before they know their water, as Delta farmers do. If they do, the model's founding order of decisions is a fact about Egyptian farming and not only about the Delta.</p>
+  <div class="callout">
+    <p><span class="lead-in">What would change the study.</span> A tail farm reporting water arriving on a schedule the model could use. A delivery answer that names payment speed over price. A berseem value spoken by a farmer who feeds it, against the constructed price the ladder depends on. The findings of the visits will be written into the study with the same rule as everything else here: what confirms, what kills, and what stays open, each under its own name.</p>
+  </div>
+</section>
 
-  <section aria-labelledby="map">
-    <h2 id="map">The map file shows where the eight governorates are</h2>
-    <p>I keep a GeoLibre project file with this study so a reader can see the geography the model works on, rather than meet the Delta only as rows in a table. The project file is <a href="nile_delta.geolibre.json">nile_delta.geolibre.json</a>, and it sits in the same folder as this page.</p>
-    <p>The project has four layers. The first shows the eight governorate boundaries. The second shows observed wheat area, production and yield for 2020 to 2021. The third shows one model plan only, the winter planting plan at 25 percent cover. The fourth, hidden until you switch it on, shows the canals and drains mapped by OpenStreetMap contributors. That map is incomplete: the small farm channels are largely unmapped, and some governorates are mapped better than others, so it shows where the mapped network runs, not the whole network. The project does not show the other ladder levels, the price model, or the check results.</p>
-    <p>To open the project:</p>
-    <ol>
-      <li>Download the project file from the link above and keep it where you can find it.</li>
-      <li>Go to <a href="https://web.geolibre.app/">web.geolibre.app</a>, which is GeoLibre Web, in your browser.</li>
-      <li>Use the option there to open or load a project file, and choose the downloaded file.</li>
-      <li>Once the project loads, use the layer list to show or hide layers. On the observed wheat layer and on the model plan layer, select a governorate to see the values stored for that governorate.</li>
-    </ol>
-    <p class="note">The map is a reading aid for the study geography and its results. The numbers that carry the argument are the ones in the papers and in the results files in this repository, and the map does not add new numbers of its own. The project needs an internet connection, because GeoLibre Web and its background map load online.</p>
-  </section>
-
-  <hr class="thin">
-
-  <section aria-labelledby="papers">
-    <h2 id="papers">The paper set and the data sources</h2>
-    <ul>
-      <li><a href="../paper/Ministry_Brief.pdf">Ministry Brief (PDF)</a>: a two page brief for a policy reader.</li>
-      <li><a href="../paper/Academic_Paper.pdf">Academic Paper (PDF)</a>: the main paper, with the method, the results and the limits in full.</li>
-      <li><a href="../paper/User_Walkthrough.pdf">User Walkthrough (PDF)</a>: the project explained in plain language.</li>
-      <li><a href="../data/SOURCES.md">Data sources (SOURCES.md)</a>: what came from where, file by file. The inputs are public, drawn from Egyptian official statistics, FAOSTAT, the gauged Aswan inflow record, and FAO WaPOR satellite figures used as a comparison only.</li>
-    </ul>
-    <p>A source being official does not make a model output observed. The sources supply inputs. The ladder, the ceiling and the procurement figures are outputs calculated from those inputs.</p>
-  </section>
-
-  <hr class="thin">
-
-  <section aria-labelledby="status">
-    <h2 id="status">Status and limits, stated plainly</h2>
-    <p>I describe this work as an exploratory study whose model arithmetic has been checked by a separate routine. It is not proof of what Egypt will do or grow. Some figures on this page are observed inputs, such as national wheat use. The cost and planting figures are model outputs that follow from the stated assumptions and data. Treat the outputs as answers inside the model, not as measurements of Egypt.</p>
-    <p>My check routine for the core model, called check_v6, passes 15 of its 16 checks. The failed check is the robust pricing order check. At 20 percent cover and at 25 percent cover, the plan built to protect against bad water years does slightly worse in the worst cases than the ordinary plan. The difference is about 0.02 billion Egyptian pounds. A plan built for protection should not do worse in the worst cases, so I do not claim that the protective plan is better than the ordinary plan at any level in this study.</p>
-    <p>Three items remain open, and a reader should hold them in mind before quoting any figure:</p>
-    <ul>
-      <li><strong>The current rice decree.</strong> Rice has an upper limit set by a government order, and the order used in the model has not been confirmed as the order now in force. That limit also gives no useful check here, because every plan the model produced planted no rice, so no plan came close to the limit. A limit that no plan reaches cannot test the model.</li>
-      <li><strong>The berseem price.</strong> Berseem is a clover crop fed to animals that uses winter land that could grow wheat. No official series records its price. In plain words, the headline costs depend on an unmeasured fodder price. I set its price at one eighth of the maize price, based on its value as animal feed. That is an assumption I built, not a price observed in a market. At one tenth of the maize price the three ladder levels would cost 8.55 billion pounds, 13.34 billion and 19.25 billion. At 0.15 of the maize price they would cost 11.64 billion, 20.75 billion and 34.08 billion. Any result that compares wheat with berseem depends on that assumption, and the cost of the 25 percent level moves the most when the assumption changes.</li>
-      <li><strong>The inherited price and yield layers.</strong> The price and yield figures used to build the scenarios rest on few direct observations. Across those layers, direct observations cover between 0 percent and 22.2 percent of the values, while the method expected 50 percent to be direct observations. The rest were built by calculation. Every money result in the study inherits that weakness. The findings that a plan is possible or impossible, including the ceiling of 27.83 percent, do not depend on those money figures, because they are tested scenario by scenario.</li>
-    </ul>
-    <p>I am glad to receive criticism of the model and the data choices. Criticism that finds a real fault improves the next version more than agreement does.</p>
-  </section>
-
-  <footer>
-    <p>Mohamed Diallo. Nile Delta Wheat Study. This page works offline and loads no external fonts, scripts or images.</p>
-  </footer>
-
+<!-- EXPLORE -->
+<section class="chapter wrap" id="explore">
+  <p class="chnum">+</p>
+  <h2>The story ends here; the work stays open</h2>
+  <p class="scope">Everything behind this page, for the reader who wants the argument in full.</p>
+  <div class="explore">
+    <a href="../paper/Academic_Paper.pdf"><b>The academic paper</b><span>What a Wheat Price Buys: the method, the results and the limits in full, with the methods note of what was tried and set aside.</span></a>
+    <a href="../paper/Ministry_Brief.pdf"><b>The ministry brief</b><span>Two pages for a policy reader: the priced table and what it asks of the December price decision.</span></a>
+    <a href="../paper/User_Walkthrough.pdf"><b>The user walkthrough</b><span>The project explained in plain language, for a reader meeting the study for the first time.</span></a>
+    <a href="study.html"><b>The full text version of this page</b><span>The study's original front page, complete and static, with the ladder table, the reading guide and the status statement.</span></a>
+    <a href="../data/SOURCES.md"><b>The data sources</b><span>What came from where, file by file: Egyptian official statistics, FAOSTAT, the gauged Aswan inflow record, and FAO WaPOR satellite figures used as a comparison only.</span></a>
+    <a href="https://github.com/modial09/nile-delta-system"><b>The repository</b><span>Code, data, run logs and documents, versioned together, including the check routines whose results Chapter 7 reports.</span></a>
+  </div>
+  <p><span class="lead-in">A closing word on what this is.</span> A source being official does not make a model output observed. The sources supply inputs; the ladder, the ceiling and the procurement figures are outputs calculated from those inputs, inside stated assumptions, checked by routines whose failures are printed on this page. Criticism that finds a real fault improves the next version more than agreement does, and it is gladly received.</p>
+</section>
 </main>
+
+<footer>
+  <p>Mohamed Diallo &middot; Nile Delta Wheat Study &middot; Status: a numerically verified exploratory study, not validated empirical evidence. check_v6 passes 15 of 16 checks as published; the failed check is the robust pricing order check, and the fresh rerun position is stated in Chapter 7.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* progress bar */
+  var prog = document.getElementById("progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  document.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* reveal on scroll */
+  if ("IntersectionObserver" in window && !RM){
+    var ro = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); ro.unobserve(e.target); } });
+    }, {threshold: 0.08});
+    document.querySelectorAll(".reveal").forEach(function(el){ ro.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* chapter rail */
+  var railLinks = {};
+  document.querySelectorAll("#rail a").forEach(function(a){ railLinks[a.getAttribute("data-ch")] = a; });
+  if ("IntersectionObserver" in window){
+    var co = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting){
+          Object.values(railLinks).forEach(function(a){ a.classList.remove("on"); });
+          var a = railLinks[e.target.id]; if (a) a.classList.add("on");
+        }
+      });
+    }, {rootMargin: "-40% 0px -50% 0px"});
+    document.querySelectorAll("section.chapter[id]").forEach(function(s){ co.observe(s); });
+  }
+
+  /* hero nile line draw */
+  var np = document.getElementById("nilepath");
+  if (np && !RM){
+    try {
+      var L = np.getTotalLength();
+      np.style.strokeDasharray = L; np.style.strokeDashoffset = L;
+      np.getBoundingClientRect();
+      np.style.transition = "stroke-dashoffset 2.6s ease";
+      np.style.strokeDashoffset = "0";
+    } catch(e){}
+  }
+
+  /* ---------- MAP ---------- */
+  var BLUES = ["#EFF3FF","#BDD7E7","#6BAED6","#3182BD","#08519C"];
+  function cls(v){ if (v < 15) return 0; if (v < 20) return 1; if (v < 25) return 2; if (v < 30) return 3; return 4; }
+  var GOVS = ["Beheira","Sharkia","Dakahlia","Kafr El Sheikh","Gharbia","Menoufia","Qalyubia","Damietta"];
+  var stageTitle = document.getElementById("stagetitle");
+  var stageSub = document.getElementById("stagesub");
+  var legend = document.getElementById("maplegend");
+  var detail = document.getElementById("govdetail");
+  var svg = document.getElementById("mapsvg");
+  var NS = "http://www.w3.org/2000/svg";
+  var data = null, govEls = {}, canalG = null, valEls = {};
+  var STAGE = [
+    {t:"The eight governorates", s:"The study area. Select any governorate on the map to read its figures."},
+    {t:"Observed wheat, 2020 to 2021", s:"Wheat hectares per square kilometre, Ministry of Agriculture bulletins. Darker is denser wheat."},
+    {t:"Canals and drains, as mapped", s:"OpenStreetMap network over the observed wheat. No drains are mapped in Menoufia; a ground check tests that gap in Chapter 8."},
+    {t:"The plan at 25 percent cover", s:"Wheat hectares per square kilometre under the model's winter plan. Same colour scale as the observed map."}
+  ];
+  function fmt(n){ return n.toLocaleString("en-GB"); }
+  function describe(g){
+    var d = data[g];
+    return g + ": observed wheat " + fmt(d.obs_ha) + " hectares at " + d.yield.toFixed(2) +
+      " tonnes per hectare; the 25 percent plan plants " + fmt(d.plan_ha) + " hectares, " +
+      d.plan_share.toFixed(1) + " percent of its winter land.";
+  }
+  function buildMap(d){
+    data = d;
+    canalG = document.createElementNS(NS, "g");
+    canalG.setAttribute("id", "canalsG");
+    canalG.style.opacity = "0";
+    canalG.style.transition = RM ? "none" : "opacity .8s ease";
+    [["canal","#10243e",0.85,1.5,null],["drain","#7d8ea3",0.8,1.0,"4,3"]].forEach(function(spec){
+      var p = document.createElementNS(NS, "path");
+      p.setAttribute("d", d._canals[spec[0]]);
+      p.setAttribute("stroke", spec[1]); p.setAttribute("stroke-opacity", spec[2]);
+      p.setAttribute("stroke-width", spec[3]);
+      if (spec[4]) p.setAttribute("stroke-dasharray", spec[4]);
+      canalG.appendChild(p);
+    });
+    GOVS.forEach(function(g){
+      var p = document.createElementNS(NS, "path");
+      p.setAttribute("d", d[g].path);
+      p.setAttribute("class", "gov");
+      p.setAttribute("fill", "#eef1f4");
+      p.setAttribute("tabindex", "0");
+      p.setAttribute("role", "button");
+      p.setAttribute("aria-label", g);
+      p.addEventListener("click", function(){ detail.textContent = describe(g); });
+      p.addEventListener("keydown", function(ev){ if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); detail.textContent = describe(g); } });
+      svg.appendChild(p);
+      govEls[g] = p;
+    });
+    svg.appendChild(canalG);
+    GOVS.forEach(function(g){
+      var t = document.createElementNS(NS, "text");
+      t.setAttribute("x", d[g].cx); t.setAttribute("y", d[g].cy - 2);
+      t.setAttribute("text-anchor", "middle"); t.textContent = g;
+      svg.appendChild(t);
+      var v = document.createElementNS(NS, "text");
+      v.setAttribute("x", d[g].cx); v.setAttribute("y", d[g].cy + 16);
+      v.setAttribute("text-anchor", "middle"); v.setAttribute("class", "val");
+      svg.appendChild(v);
+      valEls[g] = v;
+    });
+    var tb = document.getElementById("govtable");
+    GOVS.forEach(function(g){
+      var dd = d[g];
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + g + "</td><td class='num'>" + fmt(dd.obs_ha) + "</td><td class='num'>" +
+        dd.yield.toFixed(2) + "</td><td class='num'>" + fmt(dd.plan_ha) + "</td><td class='num'>" +
+        dd.plan_share.toFixed(1) + "</td>";
+      tb.appendChild(tr);
+    });
+    setStage(0);
+  }
+  function setStage(i){
+    if (!data) return;
+    stageTitle.textContent = STAGE[i].t;
+    stageSub.textContent = STAGE[i].s;
+    legend.style.visibility = (i === 1 || i === 3) ? "visible" : "hidden";
+    canalG.style.opacity = (i === 2) ? "1" : "0";
+    GOVS.forEach(function(g){
+      var dd = data[g];
+      if (i === 0){ govEls[g].setAttribute("fill", "#eef1f4"); valEls[g].textContent = ""; }
+      if (i === 1 || i === 2){ govEls[g].setAttribute("fill", BLUES[cls(dd.obs_density)]); valEls[g].textContent = dd.obs_density.toFixed(1) + " ha/km\u00B2"; }
+      if (i === 3){ govEls[g].setAttribute("fill", BLUES[cls(dd.plan_density)]); valEls[g].textContent = dd.plan_density.toFixed(1) + " ha/km\u00B2"; }
+    });
+  }
+  if (window.fetch){
+    fetch("layers/map_svg_data.json").then(function(r){ return r.json(); }).then(buildMap).catch(function(){
+      stageSub.textContent = "The interactive map could not load its data. The full map layers are in the GeoLibre project linked below this chapter, and the table under the map carries the same figures.";
+    });
+  }
+  if ("IntersectionObserver" in window){
+    var so = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) setStage(parseInt(e.target.getAttribute("data-step"), 10)); });
+    }, {rootMargin: "-45% 0px -45% 0px"});
+    document.querySelectorAll("#mapscrolly .step").forEach(function(s){ so.observe(s); });
+  }
+
+  /* ---------- 3D (opt in, lazy) ---------- */
+  var btn3d = document.getElementById("open3d");
+  var box3d = document.getElementById("map3d");
+  var note3d = document.getElementById("map3dnote");
+  function fail3d(){ note3d.style.display = "block"; box3d.style.display = "none"; btn3d.setAttribute("aria-pressed", "false"); }
+  if (btn3d){
+    btn3d.addEventListener("click", function(){
+      if (btn3d.getAttribute("aria-pressed") === "true"){ box3d.style.display = "none"; btn3d.setAttribute("aria-pressed", "false"); btn3d.textContent = "Open the 3D view"; return; }
+      btn3d.setAttribute("aria-pressed", "true"); btn3d.textContent = "Close the 3D view";
+      box3d.style.display = "block";
+      if (window.__ml) { window.__ml.resize(); return; }
+      var css = document.createElement("link");
+      css.rel = "stylesheet"; css.href = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css";
+      document.head.appendChild(css);
+      var sc = document.createElement("script");
+      sc.src = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js";
+      sc.onload = function(){
+        try {
+          var m = new window.maplibregl.Map({
+            container: "map3d",
+            style: { version: 8,
+              sources: { plan: { type: "geojson", data: "layers/plan25_web.geojson" } },
+              layers: [
+                { id: "bg", type: "background", paint: { "background-color": "#f4f6f8" } },
+                { id: "ext", type: "fill-extrusion", source: "plan", paint: {
+                    "fill-extrusion-color": ["interpolate", ["linear"], ["get", "plan_wheat_share_of_winter_area_pct"], 29, "#BDD7E7", 50, "#6BAED6", 73, "#08519C"],
+                    "fill-extrusion-height": ["*", ["get", "plan_wheat_share_of_winter_area_pct"], 22],
+                    "fill-extrusion-base": 0, "fill-extrusion-opacity": 0.92 } }
+              ] },
+            center: [31.05, 30.85], zoom: 7.3, pitch: 55, bearing: -12, attributionControl: false
+          });
+          m.addControl(new window.maplibregl.NavigationControl({ visualizePitch: true }));
+          m.on("error", fail3d);
+          window.__ml = m;
+        } catch(e){ fail3d(); }
+      };
+      sc.onerror = fail3d;
+      document.head.appendChild(sc);
+      setTimeout(function(){ if (!window.__ml && btn3d.getAttribute("aria-pressed") === "true" && !window.maplibregl) fail3d(); }, 12000);
+    });
+  }
+
+  /* ---------- MODEL STEPPER ---------- */
+  var NOTES = {
+    dry: "A dry year arrives. The winter plan is already in the ground and cannot be replanted. Stage two answers with the little water there is: summer planting contracts, and the allocation defends the crops and districts where water earns and feeds most. The wheat floor still binds, because the winter plan was built for exactly this year.",
+    normal: "A normal year arrives. The winter plan stands as planted. Stage two plants the summer area the water can carry and allocates the supply across districts in the ordinary way. This is the year the plan was sized around, and the quietest of the three: nothing has to be rescued.",
+    high: "A high water year arrives. The winter plan still does not move; abundance cannot add wheat that was never planted. Stage two spends the surplus on summer planting and water allocation, where the extra supply earns its margin. A good year rewards the summer choices. It never rewards the winter promise, which was already fixed."
+  };
+  var note = document.getElementById("adaptnote");
+  function setYear(y){
+    note.textContent = NOTES[y];
+    document.querySelectorAll(".yrbtn").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-yr") === y ? "true" : "false"); });
+  }
+  document.querySelectorAll(".yrbtn").forEach(function(b){ b.addEventListener("click", function(){ setYear(b.getAttribute("data-yr")); }); });
+  setYear("normal");
+
+  /* ---------- LADDER ---------- */
+  var RUNGS = {
+    "15": {c: 8.89, p: 11.51, months: "1.8", left: "195.4"},
+    "20": {c: 15.54, p: 19.53, months: "2.4", left: "188.8"},
+    "25": {c: 23.88, p: 28.90, months: "3.0", left: "180.4"}
+  };
+  (function buildLadder(){
+    var s = document.getElementById("laddersvg"); if (!s) return;
+    var X0 = 150, X1 = 690, MAX = 35;
+    function X(v){ return X0 + (v / MAX) * (X1 - X0); }
+    var rows = [["15 percent cover", RUNGS["15"]], ["20 percent cover", RUNGS["20"]], ["25 percent cover", RUNGS["25"]]];
+    var out = "";
+    [0, 10, 20, 30].forEach(function(v){
+      out += "<line x1='" + X(v) + "' y1='18' x2='" + X(v) + "' y2='300' stroke='#e3e7ec' stroke-width='1'/>";
+      out += "<text x='" + X(v) + "' y='322' text-anchor='middle' font-size='13' fill='#555b63'>" + v + "</text>";
+    });
+    out += "<text x='" + X(35) + "' y='322' text-anchor='end' font-size='13' fill='#555b63'>billion pounds</text>";
+    rows.forEach(function(r, i){
+      var y = 34 + i * 92;
+      out += "<text x='0' y='" + (y + 20) + "' font-size='16.5' font-weight='600' fill='#10243e'>" + r[0] + "</text>";
+      out += "<rect x='" + X0 + "' y='" + y + "' width='" + (X(r[1].c) - X0) + "' height='26' fill='#10243e'/>";
+      out += "<text x='" + (X(r[1].c) + 8) + "' y='" + (y + 19) + "' font-size='15.5' fill='#10243e'>" + r[1].c.toFixed(2) + " corrected</text>";
+      out += "<rect x='" + X0 + "' y='" + (y + 32) + "' width='" + (X(r[1].p) - X0) + "' height='26' fill='#9db8d2'/>";
+      out += "<text x='" + (X(r[1].p) + 8) + "' y='" + (y + 51) + "' font-size='15.5' fill='#33475e'>" + r[1].p.toFixed(2) + " published</text>";
+    });
+    out += "<text x='0' y='322' font-size='13.5' fill='#555b63'>Ceiling under the caps: 27.83 percent. A 30 percent guarantee cannot be held.</text>";
+    s.innerHTML = out;
+  })();
+  var rungread = document.getElementById("rungread");
+  function setRung(r){
+    var d = RUNGS[r];
+    var extra = r === "25" ? " Priced on the worst quarter of scenarios, it costs 31.5 billion on the published basis. This study reads the level as a stretch level, not a promise." : "";
+    rungread.innerHTML = "<b>" + r + " percent cover, " + d.months + " months of stock.</b> Cost " + d.c.toFixed(2) +
+      " billion pounds on the corrected basis, " + d.p.toFixed(2) + " billion as published. Expected margin left: " +
+      d.left + " billion on the corrected basis. Held in 2 of the 10 real years." + extra;
+    document.querySelectorAll(".rungbtn").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-rung") === r ? "true" : "false"); });
+  }
+  document.querySelectorAll(".rungbtn").forEach(function(b){ b.addEventListener("click", function(){ setRung(b.getAttribute("data-rung")); }); });
+  setRung("15");
+
+  /* ---------- PRICE ---------- */
+  var PRICES = {
+    "2750": {t: "4.421", pct: "88.4", cost: "100.8"},
+    "2800": {t: "4.453", pct: "89.1", cost: "102.6"},
+    "2850": {t: "4.485", pct: "89.7", cost: "104.3"}
+  };
+  var pread = document.getElementById("priceread");
+  var pbar = document.getElementById("pricebar");
+  function setPrice(p){
+    var d = PRICES[p];
+    pread.innerHTML = "At <b>" + Number(p).toLocaleString("en-GB") + " pounds per ardeb</b>, the state buys <b>" + d.t +
+      " million tonnes</b>, " + d.pct + " percent of the target, at a total programme cost of <b>" + d.cost +
+      " billion pounds</b>, counting the wheat bought, the imports that cover the shortfall, and the cost of holding the stock.";
+    pbar.style.width = d.pct + "%";
+    document.querySelectorAll(".pricebtn").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-price") === p ? "true" : "false"); });
+  }
+  document.querySelectorAll(".pricebtn").forEach(function(b){ b.addEventListener("click", function(){ setPrice(b.getAttribute("data-price")); }); });
+  setPrice("2750");
+})();
+</script>
 </body>
 </html>
