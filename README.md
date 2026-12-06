@@ -55,6 +55,10 @@ Install the packages in `requirements.txt` in the environment at `.venv`, then f
 
 The order matters. The caps run saves the plans the methods scripts replay, the grid run writes the results file the procurement methods read, and the check scripts read the results files the model and methods runs write. Results are written to `data/processed/`.
 
+## Map and front page
+
+The `web/` folder holds a front page for the study (`web/index.html`) and a map project built for GeoLibre, the free open source map software. The project file (`web/nile_delta.geolibre`, with an identical `.geolibre.json` copy) carries three layers over the eight model governorates: the boundaries, observed wheat figures for 2020/2021 from the Ministry tables in this repository, and the model's winter planting plan at 25 percent wheat cover. `web/layers/LAYERS.md` documents each layer and its source, and `web/GEOLIBRE_NOTES.md` states plainly what about the file format is verified and what is assumed; the file has not yet had its first open in GeoLibre, which is the real test. A separate test of land height data for the canal tail question was run during this work and failed on the evidence: the Delta is too flat for height based flow analysis at this scale, so no height layer is included. The study's status is unchanged by this work: check_v6 passes 15 of its 16 checks, and the robust pricing order check still fails.
+
 ## Data
 
 The inputs are public. Egyptian official statistics carry the land, cropping pattern, yield and cost figures: CAPMAS tables and Ministry of Agriculture bulletins, with the cost bulletin running to 2022. FAOSTAT carries the producer price and crop series. The water states come from the gauged Aswan inflow record. FAO WaPOR satellite figures are used as a comparison only. `data/SOURCES.md` lists what came from where, file by file.
