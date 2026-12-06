@@ -32,6 +32,7 @@ Usage:
   .venv/bin/python src/methods.py mc
   .venv/bin/python src/methods.py backtest
   .venv/bin/python src/methods.py breakeven
+  .venv/bin/python src/methods.py ladder
 """
 
 import json
@@ -313,6 +314,129 @@ def breakeven_mode():
     save()
 
 
+LADDER_COVERS = [0.15, 0.20, 0.25]
+LADDER_SEED = 20261116
+LADDER_DRAWS = 200
+
+
+def _ladder_stats(cap, floor_t):
+    cap = pd.Series(cap, dtype=float).dropna()
+    return {
+        "n": int(len(cap)),
+        "hold_share": float((cap >= floor_t).mean()) if len(cap) else None,
+        "holds": int((cap >= floor_t).sum()) if len(cap) else 0,
+        "capacity_min": float(cap.min()), "capacity_p10": float(cap.quantile(0.10)),
+        "capacity_median": float(cap.median()), "capacity_p90": float(cap.quantile(0.90)),
+        "capacity_max": float(cap.max()),
+        "median_minus_floor_t": float(cap.median() - floor_t),
+        "median_over_floor": float(cap.median() / floor_t),
+    }
+
+
+def ladder_mode(n_draws=LADDER_DRAWS):
+    """Historical reliability ladder, cycle 2 repair for sceptic attack 1.
+
+    Replays each saved capped plan (15, 20 and 25 percent cover)
+    through the same ten year backtest and the same whole year Monte
+    Carlo used for the headline plan. The Monte Carlo year sequence
+    is reset from the same seed for every cover, so the three plans
+    face identical drawn years and the hold rates are paired and
+    comparable. Every draw is replayed through replay_year, not
+    inferred from the backtest. Writes only new files:
+    results_reliability_ladder.json, reliability_ladder_backtest.csv
+    and reliability_ladder_montecarlo_samples.csv. The published
+    results_methods.json and montecarlo_samples.csv are read for
+    validation of the 25 percent rung and are never written here.
+    """
+    par = m.load_all()
+    yld, pri = load_history()
+    caps_data = json.loads((PROC_DIR / "results_caps.json").read_text())
+    frontier = caps_data["frontier_caps"]
+    base_margin = frontier["0.00"]["margin"]
+    saved = json.loads((PROC_DIR / "results_methods.json").read_text())
+    ladder = {}
+    bt_rows, mc_rows = [], []
+    for cover in LADDER_COVERS:
+        pct = int(round(cover * 100))
+        plan, plan_cover = m.load_plan(PROC_DIR / f"plan_caps_cover{pct}.csv")
+        assert abs(plan_cover - cover) < 1e-9, (plan_cover, cover)
+        floor_t = cover * m.WHEAT_CONSUMPTION_T
+        margin = frontier[f"{cover:.2f}"]["margin"]
+        print(f"LADDER cover {pct} percent: floor {floor_t:,.0f} tonnes, "
+              f"guarantee cost {base_margin - margin:,.0f} pounds")
+        years = {}
+        for year in YEARS:
+            r = replay_year(par, plan, yld, pri, year)
+            holds = r["wheat_capacity_t"] is not None and r["wheat_capacity_t"] >= floor_t
+            years[str(year)] = {
+                "plan_capacity_t": r["wheat_capacity_t"], "plan_holds": bool(holds),
+                "plan_delivery_wheat_t": r["delivery_wheat_t"],
+                "plan_margin": r["delivery_margin"], "carried_prices": r["carried_prices"]}
+            bt_rows.append({"cover": cover, "floor_t": floor_t, "year": year,
+                            "wheat_capacity_t": r["wheat_capacity_t"], "holds": bool(holds),
+                            "delivery_wheat_t": r["delivery_wheat_t"],
+                            "delivery_margin": r["delivery_margin"]})
+            print(f"  backtest {year}: capacity {r['wheat_capacity_t']:,.0f} "
+                  f"{'holds' if holds else 'fails'}")
+        bt = _ladder_stats([v["plan_capacity_t"] for v in years.values()], floor_t)
+        rng = random.Random(LADDER_SEED)
+        draw_years = [rng.choice(YEARS) for _ in range(n_draws)]
+        caps_drawn = []
+        for n, year in enumerate(draw_years):
+            r = replay_year(par, plan, yld, pri, year)
+            caps_drawn.append(r["wheat_capacity_t"])
+            mc_rows.append({"cover": cover, "floor_t": floor_t, "draw": n, "year": year,
+                            "wheat_capacity_t": r["wheat_capacity_t"],
+                            "holds": bool(r["wheat_capacity_t"] is not None
+                                           and r["wheat_capacity_t"] >= floor_t),
+                            "delivery_wheat_t": r["delivery_wheat_t"],
+                            "delivery_margin": r["delivery_margin"]})
+            if n % 50 == 0:
+                print(f"  monte carlo draw {n} (year {year}) done")
+        mc = _ladder_stats(caps_drawn, floor_t)
+        ladder[f"{cover:.2f}"] = {
+            "cover": cover, "floor_t": floor_t,
+            "months_of_stock": cover * 12.0,
+            "guarantee_cost_pounds": base_margin - margin,
+            "expected_margin_pounds": margin,
+            "backtest": {"years": years, **bt},
+            "montecarlo": {"n_draws": n_draws, "seed": LADDER_SEED,
+                           "paired_year_sequence": True, **mc}}
+        print(f"  ladder {pct} percent: backtest holds {bt['holds']} of {bt['n']}, "
+              f"monte carlo hold share {100*mc['hold_share']:.1f} percent, "
+              f"monte carlo median capacity {mc['capacity_median']:,.0f} tonnes "
+              f"against floor {floor_t:,.0f}")
+    validation = {}
+    saved_bt = saved["backtest"]["years"]
+    diffs = [abs(ladder["0.25"]["backtest"]["years"][str(y)]["plan_capacity_t"]
+                 - saved_bt[str(y)]["plan_capacity_t"]) for y in YEARS]
+    validation["cover25_backtest_max_abs_diff_t_vs_saved"] = float(max(diffs))
+    validation["cover25_backtest_hold_share_saved"] = float(
+        sum(1 for v in saved_bt.values() if v["plan_holds"]) / len(saved_bt))
+    validation["cover25_mc_hold_share_saved"] = float(saved["montecarlo"]["capacity_hold_share"])
+    validation["cover25_mc_median_saved"] = float(saved["montecarlo"]["capacity_median"])
+    validation["cover25_mc_hold_share_replayed"] = ladder["0.25"]["montecarlo"]["hold_share"]
+    validation["cover25_mc_median_replayed"] = ladder["0.25"]["montecarlo"]["capacity_median"]
+    out = {"ladder": ladder, "validation_against_saved_headline": validation,
+           "method_note": ("Monte Carlo and backtest share one evaluation per plan and year. "
+                           "Water is held at the reference state, so the test isolates price "
+                           "and yield history. The Monte Carlo draws whole years with "
+                           "replacement from 2015 to 2024 and therefore contains only ten "
+                           "distinct capacity values per plan. It is the same evidence as "
+                           "the backtest, resampled, not an independent test.")}
+    with open(PROC_DIR / "results_reliability_ladder.json", "w") as fh:
+        json.dump(out, fh, indent=1, default=float)
+    pd.DataFrame(bt_rows).to_csv(PROC_DIR / "reliability_ladder_backtest.csv", index=False)
+    pd.DataFrame(mc_rows).to_csv(PROC_DIR / "reliability_ladder_montecarlo_samples.csv",
+                                 index=False)
+    print("Ladder results written to data/processed/results_reliability_ladder.json")
+    print(f"Validation: 25 percent backtest max abs diff vs saved "
+          f"{validation['cover25_backtest_max_abs_diff_t_vs_saved']:,.1f} tonnes; "
+          f"monte carlo hold share replayed {validation['cover25_mc_hold_share_replayed']} "
+          f"vs saved {validation['cover25_mc_hold_share_saved']}")
+    return out
+
+
 def save():
     path = PROC_DIR / "results_methods.json"
     old = {}
@@ -332,5 +456,7 @@ if __name__ == "__main__":
         backtest_mode()
     elif mode == "breakeven":
         breakeven_mode()
+    elif mode == "ladder":
+        ladder_mode()
     else:
         print(f"unknown mode {mode}")

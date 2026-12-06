@@ -1,0 +1,367 @@
+{
+ "ladder": {
+  "0.15": {
+   "cover": 0.15,
+   "floor_t": 3090000.0,
+   "months_of_stock": 1.7999999999999998,
+   "guarantee_cost_pounds": 11509564152.81186,
+   "expected_margin_pounds": 210189613497.09558,
+   "backtest": {
+    "years": {
+     "2015": {
+      "plan_capacity_t": 2977927.4,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 2977927.350910568,
+      "plan_margin": 139522279168.1203,
+      "carried_prices": {}
+     },
+     "2016": {
+      "plan_capacity_t": 2995636.2,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 2995636.1681189137,
+      "plan_margin": 143868801805.63818,
+      "carried_prices": {}
+     },
+     "2017": {
+      "plan_capacity_t": 3098907.5,
+      "plan_holds": true,
+      "plan_delivery_wheat_t": 3098907.4847981953,
+      "plan_margin": 134782638104.46124,
+      "carried_prices": {}
+     },
+     "2018": {
+      "plan_capacity_t": 2843439.7,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 2843439.726346167,
+      "plan_margin": 153808753093.39722,
+      "carried_prices": {}
+     },
+     "2019": {
+      "plan_capacity_t": 2936546.5,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 2936546.5433522905,
+      "plan_margin": 282906328043.93115,
+      "carried_prices": {
+       "Sugar beet": 2018,
+       "Rice": 2018
+      }
+     },
+     "2020": {
+      "plan_capacity_t": 2876011.3,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 2876011.300854374,
+      "plan_margin": 324647999837.1815,
+      "carried_prices": {
+       "Sugar beet": 2018,
+       "Rice": 2018
+      }
+     },
+     "2021": {
+      "plan_capacity_t": 3094751.3,
+      "plan_holds": true,
+      "plan_delivery_wheat_t": 3094751.3338207263,
+      "plan_margin": 354793903293.5719,
+      "carried_prices": {
+       "Sugar beet": 2022,
+       "Rice": 2022
+      }
+     },
+     "2022": {
+      "plan_capacity_t": 3026265.2,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 3026265.136294715,
+      "plan_margin": 432515111511.9608,
+      "carried_prices": {}
+     },
+     "2023": {
+      "plan_capacity_t": 3061502.1,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 3061502.0678254124,
+      "plan_margin": 328628616521.13666,
+      "carried_prices": {}
+     },
+     "2024": {
+      "plan_capacity_t": 3061863.5,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 3061863.52768328,
+      "plan_margin": 208109853611.90082,
+      "carried_prices": {
+       "Sugar beet": 2023,
+       "Rice": 2023
+      }
+     }
+    },
+    "n": 10,
+    "hold_share": 0.2,
+    "holds": 2,
+    "capacity_min": 2843439.7,
+    "capacity_p10": 2872754.1399999997,
+    "capacity_median": 3010950.7,
+    "capacity_p90": 3095166.92,
+    "capacity_max": 3098907.5,
+    "median_minus_floor_t": -79049.29999999981,
+    "median_over_floor": 0.9744177022653723
+   },
+   "montecarlo": {
+    "n_draws": 200,
+    "seed": 20261116,
+    "paired_year_sequence": true,
+    "n": 200,
+    "hold_share": 0.185,
+    "holds": 37,
+    "capacity_min": 2843439.7,
+    "capacity_p10": 2843439.7,
+    "capacity_median": 2995636.2,
+    "capacity_p90": 3094751.3,
+    "capacity_max": 3098907.5,
+    "median_minus_floor_t": -94363.79999999981,
+    "median_over_floor": 0.9694615533980583
+   }
+  },
+  "0.20": {
+   "cover": 0.2,
+   "floor_t": 4120000.0,
+   "months_of_stock": 2.4000000000000004,
+   "guarantee_cost_pounds": 19528870791.284424,
+   "expected_margin_pounds": 202170306858.62302,
+   "backtest": {
+    "years": {
+     "2015": {
+      "plan_capacity_t": 3970569.8,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 3970569.828758344,
+      "plan_margin": 135673787864.75781,
+      "carried_prices": {}
+     },
+     "2016": {
+      "plan_capacity_t": 3994181.6,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 3994181.585199936,
+      "plan_margin": 140734777002.974,
+      "carried_prices": {}
+     },
+     "2017": {
+      "plan_capacity_t": 4131876.7,
+      "plan_holds": true,
+      "plan_delivery_wheat_t": 4131876.6750608496,
+      "plan_margin": 133641792331.20825,
+      "carried_prices": {}
+     },
+     "2018": {
+      "plan_capacity_t": 3791253.0,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 3791252.9947618702,
+      "plan_margin": 150622897036.28223,
+      "carried_prices": {}
+     },
+     "2019": {
+      "plan_capacity_t": 3915395.4,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 3915395.4182978906,
+      "plan_margin": 275698039205.90216,
+      "carried_prices": {
+       "Sugar beet": 2018,
+       "Rice": 2018
+      }
+     },
+     "2020": {
+      "plan_capacity_t": 3834681.8,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 3834681.7610740825,
+      "plan_margin": 313750236974.8699,
+      "carried_prices": {
+       "Sugar beet": 2018,
+       "Rice": 2018
+      }
+     },
+     "2021": {
+      "plan_capacity_t": 4126335.1,
+      "plan_holds": true,
+      "plan_delivery_wheat_t": 4126335.1403857823,
+      "plan_margin": 344211775462.7246,
+      "carried_prices": {
+       "Sugar beet": 2022,
+       "Rice": 2022
+      }
+     },
+     "2022": {
+      "plan_capacity_t": 4035020.3,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 4035020.216239038,
+      "plan_margin": 411843443306.8003,
+      "carried_prices": {}
+     },
+     "2023": {
+      "plan_capacity_t": 4082002.9,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 4082002.7920151576,
+      "plan_margin": 313456285971.7346,
+      "carried_prices": {}
+     },
+     "2024": {
+      "plan_capacity_t": 4082484.7,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 4082484.7200191324,
+      "plan_margin": 200312929997.65845,
+      "carried_prices": {
+       "Sugar beet": 2023,
+       "Rice": 2023
+      }
+     }
+    },
+    "n": 10,
+    "hold_share": 0.2,
+    "holds": 2,
+    "capacity_min": 3791253.0,
+    "capacity_p10": 3830338.92,
+    "capacity_median": 4014600.95,
+    "capacity_p90": 4126889.2600000002,
+    "capacity_max": 4131876.7,
+    "median_minus_floor_t": -105399.04999999981,
+    "median_over_floor": 0.9744177063106797
+   },
+   "montecarlo": {
+    "n_draws": 200,
+    "seed": 20261116,
+    "paired_year_sequence": true,
+    "n": 200,
+    "hold_share": 0.185,
+    "holds": 37,
+    "capacity_min": 3791253.0,
+    "capacity_p10": 3791253.0,
+    "capacity_median": 3994181.6,
+    "capacity_p90": 4126335.1,
+    "capacity_max": 4131876.7,
+    "median_minus_floor_t": -125818.3999999999,
+    "median_over_floor": 0.9694615533980583
+   }
+  },
+  "0.25": {
+   "cover": 0.25,
+   "floor_t": 5150000.0,
+   "months_of_stock": 3.0,
+   "guarantee_cost_pounds": 28903787445.816437,
+   "expected_margin_pounds": 192795390204.091,
+   "backtest": {
+    "years": {
+     "2015": {
+      "plan_capacity_t": 4963212.3,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 4963212.314051621,
+      "plan_margin": 131385791816.1836,
+      "carried_prices": {}
+     },
+     "2016": {
+      "plan_capacity_t": 4992727.0,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 4992727.009770734,
+      "plan_margin": 136653957351.27405,
+      "carried_prices": {}
+     },
+     "2017": {
+      "plan_capacity_t": 5164845.9,
+      "plan_holds": true,
+      "plan_delivery_wheat_t": 5164845.8730714815,
+      "plan_margin": 131327030813.8664,
+      "carried_prices": {}
+     },
+     "2018": {
+      "plan_capacity_t": 4739066.3,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 4739066.270286824,
+      "plan_margin": 145331089423.61548,
+      "carried_prices": {}
+     },
+     "2019": {
+      "plan_capacity_t": 4894244.3,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 4894244.300585529,
+      "plan_margin": 260444727281.279,
+      "carried_prices": {
+       "Sugar beet": 2018,
+       "Rice": 2018
+      }
+     },
+     "2020": {
+      "plan_capacity_t": 4793352.2,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 4793352.228484478,
+      "plan_margin": 295570249523.1303,
+      "carried_prices": {
+       "Sugar beet": 2018,
+       "Rice": 2018
+      }
+     },
+     "2021": {
+      "plan_capacity_t": 5157919.0,
+      "plan_holds": true,
+      "plan_delivery_wheat_t": 5157918.954688425,
+      "plan_margin": 325144891770.8992,
+      "carried_prices": {
+       "Sugar beet": 2022,
+       "Rice": 2022
+      }
+     },
+     "2022": {
+      "plan_capacity_t": 5043775.4,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 5043775.330516483,
+      "plan_margin": 383798379493.3853,
+      "carried_prices": {}
+     },
+     "2023": {
+      "plan_capacity_t": 5102503.6,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 5102503.550937789,
+      "plan_margin": 293922791542.2105,
+      "carried_prices": {}
+     },
+     "2024": {
+      "plan_capacity_t": 5103105.9,
+      "plan_holds": false,
+      "plan_delivery_wheat_t": 5103105.905518036,
+      "plan_margin": 190805012412.38464,
+      "carried_prices": {
+       "Sugar beet": 2023,
+       "Rice": 2023
+      }
+     }
+    },
+    "n": 10,
+    "hold_share": 0.2,
+    "holds": 2,
+    "capacity_min": 4739066.3,
+    "capacity_p10": 4787923.61,
+    "capacity_median": 5018251.2,
+    "capacity_p90": 5158611.69,
+    "capacity_max": 5164845.9,
+    "median_minus_floor_t": -131748.7999999998,
+    "median_over_floor": 0.9744177087378642
+   },
+   "montecarlo": {
+    "n_draws": 200,
+    "seed": 20261116,
+    "paired_year_sequence": true,
+    "n": 200,
+    "hold_share": 0.185,
+    "holds": 37,
+    "capacity_min": 4739066.3,
+    "capacity_p10": 4739066.3,
+    "capacity_median": 4992727.0,
+    "capacity_p90": 5157919.0,
+    "capacity_max": 5164845.9,
+    "median_minus_floor_t": -157273.0,
+    "median_over_floor": 0.9694615533980583
+   }
+  }
+ },
+ "validation_against_saved_headline": {
+  "cover25_backtest_max_abs_diff_t_vs_saved": 0.0,
+  "cover25_backtest_hold_share_saved": 0.2,
+  "cover25_mc_hold_share_saved": 0.185,
+  "cover25_mc_median_saved": 4992727.0,
+  "cover25_mc_hold_share_replayed": 0.185,
+  "cover25_mc_median_replayed": 4992727.0
+ },
+ "method_note": "Monte Carlo and backtest share one evaluation per plan and year. Water is held at the reference state, so the test isolates price and yield history. The Monte Carlo draws whole years with replacement from 2015 to 2024 and therefore contains only ten distinct capacity values per plan. It is the same evidence as the backtest, resampled, not an independent test."
+}
