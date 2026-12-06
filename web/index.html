@@ -86,6 +86,8 @@
   .legend{display:flex;gap:6px;align-items:center;font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap;justify-content:center;}
   .legend .sw{width:26px;height:12px;display:inline-block;border:1px solid #b9c2cc;}
   .steps{position:relative;z-index:2;}
+  #mapscrolly{padding-bottom:52vh;}
+  @media (max-width:760px){ .step{min-height:0;margin:0 0 38vh;} .stepcard{box-shadow:0 1px 10px rgba(16,36,62,.14);} }
   .step{min-height:92vh;display:flex;align-items:center;justify-content:center;padding:20px;}
   .stepcard{background:rgba(255,255,255,.96);border:1px solid var(--line);border-top:3px solid var(--accent);
     max-width:520px;padding:26px 30px;box-shadow:0 10px 34px rgba(16,36,62,.10);}
@@ -191,7 +193,7 @@
   <p><span class="lead-in">The subsidised baladi loaf</span> sits on most tables in Egypt, its price is set by the state, and wheat is the grain that loaf is made from. The wheat Egypt does not grow arrives by ship, at world prices, in a market the state does not control. The part of the promise the state can keep with its own land and its own water is the part grown in the Nile Delta.</p>
   <p><span class="lead-in">Two decisions, taken every year,</span> set how much of that promise is kept. The first is a promise about land: what share of the wheat the country eats should the Delta be required to grow, in a bad water year as well as a good one? The second is a price: what should the state announce each autumn as the price it will pay farmers for the coming harvest? The first is taken in hectares and water, and its cost falls on the farm economy. The second is taken in pounds per ardeb, and its cost falls on the state budget. This study prices both, and it prices them together.</p>
   <div class="callout">
-    <p><span class="lead-in">Start with the baseline.</span> With no requirement to grow wheat, the model earns an expected margin of 204.3 billion Egyptian pounds on the corrected basis, against 221.7 billion on the published basis, and it grows no wheat at all, because at the model's prices other crops take the winter land in every scenario. Every cost in this story is measured against that starting point. Margin alone grows no wheat. That single fact is what the rest of the study is about.</p>
+    <p><span class="lead-in">Start with the baseline.</span> With no requirement to grow wheat, the model earns an expected margin of 204.3 billion Egyptian pounds on the corrected basis, against 221.7 billion on the published basis, and it grows no wheat at all, because at the model's prices other crops take the winter land in every scenario. Every cost in this story is measured against that starting point. Margin alone grows no wheat. That single fact is what the rest of the study is about. The price half of the promise has its own hard answer, priced in Chapter 6: at every price the Cabinet set on 2 December 2026, the state's 5.0 million tonne collection target stays out of reach.</p>
   </div>
   <p><span class="lead-in">Cover and months.</span> Cover means the share of all wheat eaten in Egypt in a year that the Delta grows. A cover of 15 percent is 1.8 months of stock, 20 percent is 2.4 months, and 25 percent is 3.0 months. A guarantee means the share must be met in every scenario, not only on average. The cost of a guarantee is the margin the model gives up to meet it.</p>
 </section>
@@ -250,7 +252,7 @@
     <figure>
       <table>
         <caption>The eight governorates: observed wheat, 2020 to 2021, and the model plan at 25 percent cover</caption>
-        <thead><tr><th scope="col">Governorate</th><th scope="col" class="num">Observed wheat, hectares</th><th scope="col" class="num">Observed yield, tonnes per hectare</th><th scope="col" class="num">Plan wheat, hectares</th><th scope="col" class="num">Plan wheat share of winter land, percent</th></tr></thead>
+        <thead><tr><th scope="col">Governorate</th><th scope="col" class="num">Observed wheat, hectares</th><th scope="col" class="num">Observed yield, tonnes per hectare</th><th scope="col" class="num">Observed density, hectares per km&sup2;</th><th scope="col" class="num">Plan wheat, hectares</th><th scope="col" class="num">Plan wheat share of winter land, percent</th><th scope="col" class="num">Plan density, hectares per km&sup2;</th></tr></thead>
         <tbody id="govtable"></tbody>
       </table>
       <figcaption>Observed figures are the Ministry of Agriculture and Land Reclamation bulletins, agricultural year 2020 to 2021. Plan figures are model output at the 25 percent cover floor, from the project's map layer. The plan total is 750,885 hectares.</figcaption>
@@ -322,7 +324,7 @@
   <p class="scope">Cost of a wheat guarantee under the planting caps, billion Egyptian pounds of expected margin given up, each figure measured against the baseline of its own basis.</p>
   <p><span class="lead-in">Read the ladder against the baseline.</span> The baseline earns 204.3 billion pounds on the corrected basis and grows no wheat. Each rung below is what the farm economy pays, in margin given up, to force wheat into that plan at a stated cover, in every scenario at once. The corrected basis puts every crop cost on one year basis. The published basis, the figures as first published, stands beside it so a reader can see both; the two are never mixed inside one number.</p>
   <figure>
-    <svg id="laddersvg" viewBox="0 0 720 340" role="img" aria-label="Bar chart of the cost of a wheat guarantee at 15, 20 and 25 percent cover, corrected and published bases"></svg>
+    <svg id="laddersvg" viewBox="0 0 720 362" role="img" aria-label="Bar chart of the cost of a wheat guarantee at 15, 20 and 25 percent cover, corrected and published bases"></svg>
     <figcaption>Dark bars: corrected basis, 8.89, 15.54 and 23.88 billion pounds. Pale bars: published basis, 11.51, 19.53 and 28.90 billion. Priced on the worst quarter of scenarios instead of the average, the 25 percent level costs 31.5 billion on the published basis. The ladder has a ceiling: under the planting caps the highest cover the programme can hold in every scenario is 27.83 percent, and a guarantee of 30 percent cannot be held at all.</figcaption>
   </figure>
   <div class="panel">
@@ -371,7 +373,7 @@
   <p><span class="lead-in">The observed pattern does better, and that is printed, not buried.</span> What farmers actually plant reaches 22.42 percent cover and held the 15 and 20 percent levels in all ten real years, because farmers plant for reasons margin alone does not capture: food for the house, rotation, and selling to the state. It held the 25 percent level in none of the ten. The highest level any replayed plan held in all ten years is 23.01 percent, the worst year the 25 percent plan ever produced. No rung of the ladder is a guarantee that history supports, and the 25 percent level is read in this study as a scenario conditional stretch level.</p>
   <div class="panel">
     <h3>The second test: 200 drawn years</h3>
-    <p class="readout">On 200 whole years drawn from the same price and yield history, each plan holds its floor in 18.5 percent of draws. Drawn years are a simulation, not a record, so this panel stands apart from the ten real years above.</p>
+    <p class="readout">A second lens, kept apart from the record above: on 200 whole years drawn from the same price and yield history (a Monte Carlo simulation, not real years), each plan holds its floor in 18.5 percent of draws. The ten real years are the count that carries the argument; this panel only shows the same weakness in a larger mirror.</p>
     <div class="mcbar" role="img" aria-label="Bar showing 18.5 percent of 200 drawn years holding the floor"><i style="width:18.5%"></i></div>
     <p class="readout"><b>18.5 percent</b> of 200 drawn years hold the floor, at every rung.</p>
   </div>
@@ -395,6 +397,7 @@
     </div>
     <p class="readout" id="priceread"></p>
     <div class="mcbar" role="img" aria-label="Delivered tonnage against the 5.0 million tonne target"><i id="pricebar" style="width:88.4%;background:#10243e"></i></div>
+    <p class="figcap" style="margin-top:6px;">Deliveries against the 5.0 million tonne target. The unfilled remainder of the bar is the shortfall the state covers with imports, at every price tested.</p>
     <p class="readout">The bar is deliveries against the target of 5.0 million tonnes. At every grade price, the target stands out of reach on the central reading of the record.</p>
   </div>
   <p><span class="lead-in">Raising the price buys its extra tonnes at about three times their face value,</span> because the raise is paid on every tonne delivered, not only on the extra ones. The 200 pound raise from the superseded October top grade to the December top grade buys about 127,881 extra tonnes for about 6.9 billion extra pounds. Each extra tonne a higher price attracts costs 47,156 to 63,350 pounds. In 2,000 drawn seasons that vary the response, the production history and the world price, no draw reaches the target at 2,750 pounds, and the target is reached in under 2 percent of draws at 2,800 and at 2,850.</p>
@@ -406,6 +409,9 @@
   <p class="chnum">7</p>
   <h2>The checks are printed with the results, including the one that fails</h2>
   <p class="scope">Verification state as published in the paper, with the fresh rerun position of 6 to 7 December 2026 stated beside it. Nothing in this chapter is rounded in the study's favour.</p>
+  <div class="callout">
+    <p><span class="lead-in">The verdict in one line.</span> The ladder, the ceiling and the reliability counts stand, and they reproduce exactly under independent recomputation. The verification path behind two saved outputs is broken after a forecast change, and repairing it is named below as the next work on the study, ahead of any new result.</p>
+  </div>
   <p><span class="lead-in">Each version of this study carries a check routine</span> written apart from the build, which recomputes the headline numbers by paths the build did not use. The paper reports fifteen of sixteen checks passing for the land programme and thirteen of thirteen for the price analysis. The one failure in the land programme is the robust pricing order check: at 20 and at 25 percent cover, the plan built to protect against bad water years does slightly worse in the worst cases than the ordinary plan, by about 0.02 billion pounds. A plan built for protection should not do worse in the worst cases, so this study claims no dominance for the protective plan at any level, anywhere.</p>
   <div class="checkgrid">
     <div class="checkcard">
@@ -454,6 +460,7 @@
     <a href="../paper/User_Walkthrough.pdf"><b>The user walkthrough</b><span>The project explained in plain language, for a reader meeting the study for the first time.</span></a>
     <a href="study.html"><b>The full text version of this page</b><span>The study's original front page, complete and static, with the ladder table, the reading guide and the status statement.</span></a>
     <a href="../data/SOURCES.md"><b>The data sources</b><span>What came from where, file by file: Egyptian official statistics, FAOSTAT, the gauged Aswan inflow record, and FAO WaPOR satellite figures used as a comparison only.</span></a>
+    <a href="nile_delta.geolibre.json"><b>The GeoLibre map project</b><span>The four study layers as a map project file for GeoLibre, the free open source map software: boundaries, observed wheat, the 25 percent plan, and the canals and drains as mapped.</span></a>
     <a href="https://github.com/modial09/nile-delta-system"><b>The repository</b><span>Code, data, run logs and documents, versioned together, including the check routines whose results Chapter 7 reports.</span></a>
   </div>
   <p><span class="lead-in">A closing word on what this is.</span> A source being official does not make a model output observed. The sources supply inputs; the ladder, the ceiling and the procurement figures are outputs calculated from those inputs, inside stated assumptions, checked by routines whose failures are printed on this page. Criticism that finds a real fault improves the next version more than agreement does, and it is gladly received.</p>
@@ -583,8 +590,8 @@
       var dd = d[g];
       var tr = document.createElement("tr");
       tr.innerHTML = "<td>" + g + "</td><td class='num'>" + fmt(dd.obs_ha) + "</td><td class='num'>" +
-        dd.yield.toFixed(2) + "</td><td class='num'>" + fmt(dd.plan_ha) + "</td><td class='num'>" +
-        dd.plan_share.toFixed(1) + "</td>";
+        dd.yield.toFixed(2) + "</td><td class='num'>" + dd.obs_density.toFixed(1) + "</td><td class='num'>" + fmt(dd.plan_ha) + "</td><td class='num'>" +
+        dd.plan_share.toFixed(1) + "</td><td class='num'>" + dd.plan_density.toFixed(1) + "</td>";
       tb.appendChild(tr);
     });
     setStage(0);
@@ -695,7 +702,7 @@
       out += "<rect x='" + X0 + "' y='" + (y + 32) + "' width='" + (X(r[1].p) - X0) + "' height='26' fill='#9db8d2'/>";
       out += "<text x='" + (X(r[1].p) + 8) + "' y='" + (y + 51) + "' font-size='15.5' fill='#33475e'>" + r[1].p.toFixed(2) + " published</text>";
     });
-    out += "<text x='0' y='322' font-size='13.5' fill='#555b63'>Ceiling under the caps: 27.83 percent. A 30 percent guarantee cannot be held.</text>";
+    out += "<text x='0' y='348' font-size='13.5' fill='#555b63'>Ceiling under the caps: 27.83 percent. A 30 percent guarantee cannot be held.</text>";
     s.innerHTML = out;
   })();
   var rungread = document.getElementById("rungread");
