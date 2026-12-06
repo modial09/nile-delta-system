@@ -1,0 +1,185 @@
+{
+ "pattern_areas_ha": {
+  "Wheat": 672606.48,
+  "Sugar beet": 172359.18,
+  "Potatoes_winter": 60448.920000000006,
+  "Berseem": 359310.704928,
+  "Rice": 447153.42,
+  "Maize_summer": 404033.27999999997,
+  "Potatoes_summer": 40378.38,
+  "Maize_nili": 29422.68,
+  "Potatoes_nili": 525.84
+ },
+ "published_basis": {
+  "wheat_t": 4617794.97312,
+  "cover": 0.22416480452038837,
+  "months": 2.68997765424466,
+  "gap_t_by_level": {
+   "0.15": 1527794.9731200002,
+   "0.20": 497794.9731200002,
+   "0.25": -532205.0268799998
+  }
+ },
+ "capacity_wheat_first_recourse": {
+  "worst_t": 4610705.3,
+  "worst_cover": 0.22382064563106796,
+  "best_t": 4817826.2,
+  "gap_t_by_level": {
+   "0.15": 1520705.2999999998,
+   "0.20": 490705.2999999998,
+   "0.25": -539294.7000000002
+  },
+  "note": "Capacity depends on the price and yield layer only, not on the water state, in this run."
+ },
+ "delivery_margin_recourse": {
+  "expected_margin_pounds": 75285656059.53354,
+  "wheat_expected_t": 4295095.469776153,
+  "wheat_expected_cover": 0.208499780086221,
+  "wheat_min_t": 3584686.572931175,
+  "wheat_min_cover": 0.1740139113073386
+ },
+ "frontier_caps_saved": {
+  "0.00": 221699177649.90744,
+  "0.15": 210189613497.09558,
+  "0.20": 202170306858.62302,
+  "0.25": 192795390204.091,
+  "0.30": null,
+  "0.35": null
+ },
+ "frontier_plans_under_evaluate": {
+  "0": {
+   "evaluate_margin_pounds": 221699177272.38748,
+   "saved_frontier_margin_pounds": 221699177649.90744,
+   "evaluate_wheat_min_t": 0.0,
+   "evaluate_wheat_expected_t": 0.0
+  },
+  "15": {
+   "evaluate_margin_pounds": 210200689771.7153,
+   "saved_frontier_margin_pounds": 210189613497.09558,
+   "evaluate_wheat_min_t": 2953845.4289085013,
+   "evaluate_wheat_expected_t": 3113298.8527659606
+  },
+  "20": {
+   "evaluate_margin_pounds": 202245074087.69705,
+   "saved_frontier_margin_pounds": 202170306858.62302,
+   "evaluate_wheat_min_t": 3623452.8311030488,
+   "evaluate_wheat_expected_t": 4095233.469604231
+  },
+  "25": {
+   "evaluate_margin_pounds": 192881160949.53696,
+   "saved_frontier_margin_pounds": 192795390204.091,
+   "evaluate_wheat_min_t": 4652951.919287709,
+   "evaluate_wheat_expected_t": 5131856.78011293
+  }
+ },
+ "naive_margin_difference_pattern_to_frontier_bn": {
+  "0.15": 134.90395743756204,
+  "0.20": 126.88465079908947,
+  "0.25": 117.50973414455747
+ },
+ "note_on_naive_difference": "A positive value here is a margin GAIN from leaving the pattern for the optimised guarantee plan, not a cost of the guarantee. See the cycle 4 counterfactual memo for why this difference is not a marginal cost of moving from the observed pattern.",
+ "static_full_watering": {
+  "expected_margin_pounds": 180012305008.575,
+  "cost_pounds": 170766222253.42865,
+  "margin_by_layer_pounds": {
+   "low": 173329591168.30896,
+   "expected": 173906973174.8886,
+   "high": 198905682516.21393
+  },
+  "pattern_water_demand_bcm": 18.902829537953085,
+  "scenario_budget_bcm_min": 8.147730934663198,
+  "scenario_budget_bcm_max": 11.55
+ },
+ "historical_pattern_capacity": {
+  "2015": {
+   "pattern_capacity_t": 4443477.5,
+   "cover": 0.21570279126213593,
+   "holds": {
+    "0.15": true,
+    "0.20": true,
+    "0.25": false
+   }
+  },
+  "2016": {
+   "pattern_capacity_t": 4469901.5,
+   "cover": 0.21698550970873787,
+   "holds": {
+    "0.15": true,
+    "0.20": true,
+    "0.25": false
+   }
+  },
+  "2017": {
+   "pattern_capacity_t": 4623996.5,
+   "cover": 0.2244658495145631,
+   "holds": {
+    "0.15": true,
+    "0.20": true,
+    "0.25": false
+   }
+  },
+  "2018": {
+   "pattern_capacity_t": 4242803.5,
+   "cover": 0.2059613349514563,
+   "holds": {
+    "0.15": true,
+    "0.20": true,
+    "0.25": false
+   }
+  },
+  "2019": {
+   "pattern_capacity_t": 4381731.6,
+   "cover": 0.21270541747572813,
+   "holds": {
+    "0.15": true,
+    "0.20": true,
+    "0.25": false
+   }
+  },
+  "2020": {
+   "pattern_capacity_t": 4291404.7,
+   "cover": 0.20832061650485437,
+   "holds": {
+    "0.15": true,
+    "0.20": true,
+    "0.25": false
+   }
+  },
+  "2021": {
+   "pattern_capacity_t": 4617795.0,
+   "cover": 0.22416480582524273,
+   "holds": {
+    "0.15": true,
+    "0.20": true,
+    "0.25": false
+   }
+  },
+  "2022": {
+   "pattern_capacity_t": 4515604.2,
+   "cover": 0.21920408737864078,
+   "holds": {
+    "0.15": true,
+    "0.20": true,
+    "0.25": false
+   }
+  },
+  "2023": {
+   "pattern_capacity_t": 4568182.6,
+   "cover": 0.22175643689320387,
+   "holds": {
+    "0.15": true,
+    "0.20": true,
+    "0.25": false
+   }
+  },
+  "2024": {
+   "pattern_capacity_t": 4568721.8,
+   "cover": 0.22178261165048543,
+   "holds": {
+    "0.15": true,
+    "0.20": true,
+    "0.25": false
+   }
+  }
+ }
+}

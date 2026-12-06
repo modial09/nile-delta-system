@@ -1,0 +1,499 @@
+{
+ "wheat_factor_2022_to_arc": 2.1743626918221532,
+ "cpi_factor_published": 1.9590391210379234,
+ "beet_official_price": 2000.0,
+ "runs": {
+  "published": {
+   "ceiling_cover": 0.2783395776699029,
+   "seconds": 24.565997838974,
+   "rungs": {
+    "0.00": {
+     "status": "Optimal",
+     "margin": 221699177649.90744,
+     "cvar": 195645625197.83737,
+     "cost_vs_unconstrained": 0.0,
+     "wheat_min": 0.0,
+     "wheat_expected": 0.0,
+     "planted": {
+      "Wheat": 0.0,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 502974.112,
+      "Rice": 0.0,
+      "Maize_summer": 164291.74755,
+      "Potatoes_summer": 251487.054,
+      "Maize_nili": 197591.580455,
+      "Potatoes_nili": 215958.90959999998
+     }
+    },
+    "0.15": {
+     "status": "Optimal",
+     "margin": 210189613497.09558,
+     "cvar": 182176392550.30405,
+     "cost_vs_unconstrained": 11509564152.81186,
+     "wheat_min": 3090000.0031010034,
+     "wheat_expected": 3123369.9632055894,
+     "planted": {
+      "Wheat": 450394.3428,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 502974.112,
+      "Rice": 0.0,
+      "Maize_summer": 45375.86898,
+      "Potatoes_summer": 250802.5975,
+      "Maize_nili": 78799.82499,
+      "Potatoes_nili": 169742.165162
+     }
+    },
+    "0.20": {
+     "status": "Optimal",
+     "margin": 202170306858.62302,
+     "cvar": 173561296457.98807,
+     "cost_vs_unconstrained": 19528870791.284424,
+     "wheat_min": 4119999.979180364,
+     "wheat_expected": 4159549.5525988955,
+     "planted": {
+      "Wheat": 599452.0568,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 227571.246,
+      "Berseem": 431287.579,
+      "Rice": 0.0,
+      "Maize_summer": 50385.800709999996,
+      "Potatoes_summer": 250802.5975,
+      "Maize_nili": 57146.748739999995,
+      "Potatoes_nili": 166239.632805
+     }
+    },
+    "0.25": {
+     "status": "Optimal",
+     "margin": 192795390204.091,
+     "cvar": 164187153199.44434,
+     "cost_vs_unconstrained": 28903787445.816437,
+     "wheat_min": 5149999.990922955,
+     "wheat_expected": 5197586.550927262,
+     "planted": {
+      "Wheat": 750884.8587999999,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 169440.138,
+      "Berseem": 346396.9863,
+      "Rice": 0.0,
+      "Maize_summer": 50536.936324999995,
+      "Potatoes_summer": 250835.2912,
+      "Maize_nili": 64928.999833,
+      "Potatoes_nili": 165904.8255
+     }
+    }
+   }
+  },
+  "beet_only": {
+   "ceiling_cover": 0.2783395776699029,
+   "seconds": 33.16210055351257,
+   "rungs": {
+    "0.00": {
+     "status": "Optimal",
+     "margin": 221699177649.90744,
+     "cvar": 195645625197.83737,
+     "cost_vs_unconstrained": 0.0,
+     "wheat_min": 0.0,
+     "wheat_expected": 0.0,
+     "planted": {
+      "Wheat": 0.0,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 502974.112,
+      "Rice": 0.0,
+      "Maize_summer": 164291.74755,
+      "Potatoes_summer": 251487.054,
+      "Maize_nili": 197591.580455,
+      "Potatoes_nili": 215958.90959999998
+     }
+    },
+    "0.15": {
+     "status": "Optimal",
+     "margin": 210189613497.09558,
+     "cvar": 182176392550.30405,
+     "cost_vs_unconstrained": 11509564152.81186,
+     "wheat_min": 3090000.0031010034,
+     "wheat_expected": 3123369.9632055894,
+     "planted": {
+      "Wheat": 450394.3428,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 502974.112,
+      "Rice": 0.0,
+      "Maize_summer": 45375.86898,
+      "Potatoes_summer": 250802.5975,
+      "Maize_nili": 78799.82499,
+      "Potatoes_nili": 169742.165162
+     }
+    },
+    "0.20": {
+     "status": "Optimal",
+     "margin": 202170306858.62302,
+     "cvar": 173561296457.98807,
+     "cost_vs_unconstrained": 19528870791.284424,
+     "wheat_min": 4119999.979180364,
+     "wheat_expected": 4159549.5525988955,
+     "planted": {
+      "Wheat": 599452.0568,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 227571.246,
+      "Berseem": 431287.579,
+      "Rice": 0.0,
+      "Maize_summer": 50385.800709999996,
+      "Potatoes_summer": 250802.5975,
+      "Maize_nili": 57146.748739999995,
+      "Potatoes_nili": 166239.632805
+     }
+    },
+    "0.25": {
+     "status": "Optimal",
+     "margin": 192795390204.091,
+     "cvar": 164187153199.44434,
+     "cost_vs_unconstrained": 28903787445.816437,
+     "wheat_min": 5149999.990922955,
+     "wheat_expected": 5197586.550927262,
+     "planted": {
+      "Wheat": 750884.8587999999,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 169440.138,
+      "Berseem": 346396.9863,
+      "Rice": 0.0,
+      "Maize_summer": 50536.936324999995,
+      "Potatoes_summer": 250835.2912,
+      "Maize_nili": 64928.999833,
+      "Potatoes_nili": 165904.8255
+     }
+    }
+   }
+  },
+  "cost2022_only": {
+   "ceiling_cover": 0.2783395776699029,
+   "seconds": 64.94966864585876,
+   "rungs": {
+    "0.00": {
+     "status": "Optimal",
+     "margin": 301220756358.91766,
+     "cvar": 266758848739.34424,
+     "cost_vs_unconstrained": 0.0,
+     "wheat_min": 1296109.6806649757,
+     "wheat_expected": 1311662.0422601877,
+     "planted": {
+      "Wheat": 181926.184,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 502974.112,
+      "Rice": 0.0,
+      "Maize_summer": 74907.79401,
+      "Potatoes_summer": 251487.054,
+      "Maize_nili": 168219.798155,
+      "Potatoes_nili": 236421.4948
+     }
+    },
+    "0.15": {
+     "status": "Optimal",
+     "margin": 297390997981.95306,
+     "cvar": 261299017629.99954,
+     "cost_vs_unconstrained": 3829758376.9645996,
+     "wheat_min": 3089999.9954119595,
+     "wheat_expected": 3125303.5451699505,
+     "planted": {
+      "Wheat": 442848.2738,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 440352.155,
+      "Rice": 0.0,
+      "Maize_summer": 52538.609334999994,
+      "Potatoes_summer": 251487.054,
+      "Maize_nili": 90645.573914,
+      "Potatoes_nili": 217860.45121199999
+     }
+    },
+    "0.20": {
+     "status": "Optimal",
+     "margin": 293036653509.40265,
+     "cvar": 256373157172.1556,
+     "cost_vs_unconstrained": 8184102849.515015,
+     "wheat_min": 4119999.9972164817,
+     "wheat_expected": 4163599.710354173,
+     "planted": {
+      "Wheat": 597200.0848,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 378539.8013,
+      "Rice": 0.0,
+      "Maize_summer": 52538.609334999994,
+      "Potatoes_summer": 251487.054,
+      "Maize_nili": 54075.304707999996,
+      "Potatoes_nili": 206547.08767
+     }
+    },
+    "0.25": {
+     "status": "Optimal",
+     "margin": 287761635987.4618,
+     "cvar": 251728085296.95126,
+     "cost_vs_unconstrained": 13459120371.455872,
+     "wheat_min": 5149999.999744601,
+     "wheat_expected": 5203527.23933827,
+     "planted": {
+      "Wheat": 749925.2728,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 243333.2503,
+      "Rice": 0.0,
+      "Maize_summer": 68211.3362,
+      "Potatoes_summer": 251487.054,
+      "Maize_nili": 53500.685102999996,
+      "Potatoes_nili": 210415.25741
+     }
+    }
+   }
+  },
+  "corrected_2025w": {
+   "ceiling_cover": 0.2783395776699029,
+   "seconds": 37.00475001335144,
+   "rungs": {
+    "0.00": {
+     "status": "Optimal",
+     "margin": 204325130983.3621,
+     "cvar": 179662219542.97293,
+     "cost_vs_unconstrained": 0.0,
+     "wheat_min": 0.0,
+     "wheat_expected": 0.0,
+     "planted": {
+      "Wheat": 0.0,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 502974.112,
+      "Rice": 0.0,
+      "Maize_summer": 164291.74755,
+      "Potatoes_summer": 251487.054,
+      "Maize_nili": 197591.580455,
+      "Potatoes_nili": 215958.90959999998
+     }
+    },
+    "0.15": {
+     "status": "Optimal",
+     "margin": 195438661253.79312,
+     "cvar": 169773789490.7765,
+     "cost_vs_unconstrained": 8886469729.56897,
+     "wheat_min": 3089999.9980115136,
+     "wheat_expected": 3127077.722231291,
+     "planted": {
+      "Wheat": 448953.3608,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 227571.246,
+      "Berseem": 502974.112,
+      "Rice": 0.0,
+      "Maize_summer": 43223.060354999994,
+      "Potatoes_summer": 250802.5975,
+      "Maize_nili": 93548.850085,
+      "Potatoes_nili": 170560.993142
+     }
+    },
+    "0.20": {
+     "status": "Optimal",
+     "margin": 188783152545.67236,
+     "cvar": 162867560054.30618,
+     "cost_vs_unconstrained": 15541978437.689728,
+     "wheat_min": 4120000.000416575,
+     "wheat_expected": 4164011.281919588,
+     "planted": {
+      "Wheat": 598719.3838,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 169440.138,
+      "Berseem": 455875.332,
+      "Rice": 0.0,
+      "Maize_summer": 44065.15249,
+      "Potatoes_summer": 249812.1456,
+      "Maize_nili": 68991.292925,
+      "Potatoes_nili": 168526.84925199999
+     }
+    },
+    "0.25": {
+     "status": "Optimal",
+     "margin": 180441823179.2873,
+     "cvar": 153671972405.10544,
+     "cost_vs_unconstrained": 23883307804.0748,
+     "wheat_min": 5149999.996331032,
+     "wheat_expected": 5197349.279033086,
+     "planted": {
+      "Wheat": 751667.871,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 141188.04,
+      "Berseem": 375390.864,
+      "Rice": 0.0,
+      "Maize_summer": 47949.71044,
+      "Potatoes_summer": 250275.62279999998,
+      "Maize_nili": 59677.21176699999,
+      "Potatoes_nili": 161676.36958
+     }
+    }
+   }
+  },
+  "corrected_2022": {
+   "ceiling_cover": 0.2783395776699029,
+   "seconds": 50.92022228240967,
+   "rungs": {
+    "0.00": {
+     "status": "Optimal",
+     "margin": 301220756358.91766,
+     "cvar": 266758848739.34424,
+     "cost_vs_unconstrained": 0.0,
+     "wheat_min": 1296109.6806649757,
+     "wheat_expected": 1311662.0422601877,
+     "planted": {
+      "Wheat": 181926.184,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 502974.112,
+      "Rice": 0.0,
+      "Maize_summer": 74907.79401,
+      "Potatoes_summer": 251487.054,
+      "Maize_nili": 168219.798155,
+      "Potatoes_nili": 236421.4948
+     }
+    },
+    "0.15": {
+     "status": "Optimal",
+     "margin": 297390997981.95306,
+     "cvar": 261299017629.99954,
+     "cost_vs_unconstrained": 3829758376.9645996,
+     "wheat_min": 3089999.9954119595,
+     "wheat_expected": 3125303.5451699505,
+     "planted": {
+      "Wheat": 442848.2738,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 440352.155,
+      "Rice": 0.0,
+      "Maize_summer": 52538.609334999994,
+      "Potatoes_summer": 251487.054,
+      "Maize_nili": 90645.573914,
+      "Potatoes_nili": 217860.45121199999
+     }
+    },
+    "0.20": {
+     "status": "Optimal",
+     "margin": 293036653509.40265,
+     "cvar": 256373157172.1556,
+     "cost_vs_unconstrained": 8184102849.515015,
+     "wheat_min": 4119999.9972164817,
+     "wheat_expected": 4163599.710354173,
+     "planted": {
+      "Wheat": 597200.0848,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 378539.8013,
+      "Rice": 0.0,
+      "Maize_summer": 52538.609334999994,
+      "Potatoes_summer": 251487.054,
+      "Maize_nili": 54075.304707999996,
+      "Potatoes_nili": 206547.08767
+     }
+    },
+    "0.25": {
+     "status": "Optimal",
+     "margin": 287761635987.4618,
+     "cvar": 251728085296.95126,
+     "cost_vs_unconstrained": 13459120371.455872,
+     "wheat_min": 5149999.999744601,
+     "wheat_expected": 5203527.23933827,
+     "planted": {
+      "Wheat": 749925.2728,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 243333.2503,
+      "Rice": 0.0,
+      "Maize_summer": 68211.3362,
+      "Potatoes_summer": 251487.054,
+      "Maize_nili": 53500.685102999996,
+      "Potatoes_nili": 210415.25741
+     }
+    }
+   }
+  },
+  "corrected_2025w_flat_prices": {
+   "ceiling_cover": 0.2783395776699029,
+   "seconds": 28.36694097518921,
+   "rungs": {
+    "0.00": {
+     "status": "Optimal",
+     "margin": 193441151860.66412,
+     "cvar": 169891113980.59128,
+     "cost_vs_unconstrained": 0.0,
+     "wheat_min": 0.0,
+     "wheat_expected": 0.0,
+     "planted": {
+      "Wheat": 0.0,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 251487.054,
+      "Berseem": 502974.112,
+      "Rice": 0.0,
+      "Maize_summer": 164291.74755,
+      "Potatoes_summer": 251487.054,
+      "Maize_nili": 197591.580455,
+      "Potatoes_nili": 215958.90959999998
+     }
+    },
+    "0.15": {
+     "status": "Optimal",
+     "margin": 184609082217.97348,
+     "cvar": 160093608857.2163,
+     "cost_vs_unconstrained": 8832069642.690643,
+     "wheat_min": 3089999.999615672,
+     "wheat_expected": 3127077.723854698,
+     "planted": {
+      "Wheat": 447352.77780000004,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 184499.419,
+      "Berseem": 502974.112,
+      "Rice": 0.0,
+      "Maize_summer": 39860.788725,
+      "Potatoes_summer": 250068.7293,
+      "Maize_nili": 124356.16170499999,
+      "Potatoes_nili": 169047.462092
+     }
+    },
+    "0.20": {
+     "status": "Optimal",
+     "margin": 178225159373.68115,
+     "cvar": 152941283467.04648,
+     "cost_vs_unconstrained": 15215992486.982971,
+     "wheat_min": 4119999.997204384,
+     "wheat_expected": 4162483.109995542,
+     "planted": {
+      "Wheat": 601158.0788,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 169440.138,
+      "Berseem": 474147.367,
+      "Rice": 0.0,
+      "Maize_summer": 42072.50869,
+      "Potatoes_summer": 246094.6843,
+      "Maize_nili": 59088.76205,
+      "Potatoes_nili": 164763.758822
+     }
+    },
+    "0.25": {
+     "status": "Optimal",
+     "margin": 170064192372.4918,
+     "cvar": 144656270961.68906,
+     "cost_vs_unconstrained": 23376959488.172333,
+     "wheat_min": 5149999.996331032,
+     "wheat_expected": 5197349.279033086,
+     "planted": {
+      "Wheat": 751667.871,
+      "Sugar beet": 0.0,
+      "Potatoes_winter": 141188.04,
+      "Berseem": 375390.864,
+      "Rice": 0.0,
+      "Maize_summer": 47949.71044,
+      "Potatoes_summer": 248539.05909999998,
+      "Maize_nili": 59677.21176699999,
+      "Potatoes_nili": 161676.36958
+     }
+    }
+   }
+  }
+ }
+}
