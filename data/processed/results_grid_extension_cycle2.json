@@ -1,0 +1,510 @@
+{
+ "new_prices": [
+  2750,
+  2800,
+  2850
+ ],
+ "note": "Machinery unchanged from src/procurement_model.py and src/procurement_methods.py. 2800 already exists in the published grid; it is recomputed here as a control.",
+ "grid_extension": {
+  "2750": {
+   "ardeb": 2750,
+   "price_t": 18333.333333333336,
+   "ratio": 1.0246908143666735,
+   "share_low": 0.42778968940056605,
+   "share_central": 0.4334529306336242,
+   "share_high": 0.45024678837916965,
+   "delivered_t": 4421219.892462967,
+   "delivered_low_t": 4363454.831885774,
+   "delivered_high_t": 4592517.241467531,
+   "cover": 0.21462232487684305,
+   "months": 2.5754678985221164,
+   "finance": {
+    "bill": 81055698028.48773,
+    "gap_t": 578780.107537033,
+    "gap_cost": 10008989094.664797,
+    "carrying": 9769667845.706364,
+    "total": 100834354968.85889
+   },
+   "total_low_curve": 100646629754.07814,
+   "total_high_curve": 101391038045.30586,
+   "step_cost_per_extra_tonne_from_previous_extended_row": 53412.64896443301,
+   "previous_extended_row_ardeb": 2650,
+   "share_of_target": 0.8842439784925934,
+   "gap_t": 578780.107537033,
+   "extrapolated": true,
+   "free": {
+    "margin": 221699177649.90744,
+    "wheat_area_ha": 0.0,
+    "wheat_expected_t": 0.0,
+    "planted": {
+     "Wheat": 0.0,
+     "Sugar beet": 0.0,
+     "Potatoes_winter": 251487.054,
+     "Berseem": 502974.112,
+     "Rice": 0.0,
+     "Maize_summer": 164291.74755,
+     "Potatoes_summer": 251487.054,
+     "Maize_nili": 197591.580455,
+     "Potatoes_nili": 215958.90959999998
+    }
+   },
+   "floor": {
+    "margin": 198340433669.72702,
+    "wheat_area_ha": 670539.0298,
+    "wheat_expected_t": 4654425.941974447,
+    "planted": {
+     "Wheat": 670539.0298,
+     "Sugar beet": 0.0,
+     "Potatoes_winter": 186188.652,
+     "Berseem": 402652.5763,
+     "Rice": 0.0,
+     "Maize_summer": 47128.06923,
+     "Potatoes_summer": 250097.5109,
+     "Maize_nili": 62550.156553,
+     "Potatoes_nili": 166263.92495
+    }
+   },
+   "guarantee_cost_at_price": 23358743980.18042,
+   "plan_deliveries_t": 2017474.564965991
+  },
+  "2800": {
+   "ardeb": 2800,
+   "price_t": 18666.666666666668,
+   "ratio": 1.0433215564460676,
+   "share_low": 0.4303073997312284,
+   "share_central": 0.4365872731893026,
+   "share_high": 0.45395232295409105,
+   "delivered_t": 4453190.186530887,
+   "delivered_low_t": 4389135.4772585295,
+   "delivered_high_t": 4630313.694131728,
+   "cover": 0.21617428089955762,
+   "months": 2.5940913707946915,
+   "finance": {
+    "bill": 83126216815.24323,
+    "gap_t": 546809.8134691129,
+    "gap_cost": 9456118806.774736,
+    "carrying": 9994937974.213768,
+    "total": 102577273596.23172
+   },
+   "total_low_curve": 102345532554.57175,
+   "total_high_curve": 103218081846.24443,
+   "step_cost_per_extra_tonne_from_previous_extended_row": 54516.81563109933,
+   "previous_extended_row_ardeb": 2750,
+   "share_of_target": 0.8906380373061774,
+   "gap_t": 546809.8134691129,
+   "extrapolated": true,
+   "free": {
+    "margin": 221699177649.90744,
+    "wheat_area_ha": 0.0,
+    "wheat_expected_t": 0.0,
+    "planted": {
+     "Wheat": 0.0,
+     "Sugar beet": 0.0,
+     "Potatoes_winter": 251487.054,
+     "Berseem": 502974.112,
+     "Rice": 0.0,
+     "Maize_summer": 164291.74755,
+     "Potatoes_summer": 251487.054,
+     "Maize_nili": 197591.580455,
+     "Potatoes_nili": 215958.90959999998
+    }
+   },
+   "floor": {
+    "margin": 199021517140.85855,
+    "wheat_area_ha": 670539.0298,
+    "wheat_expected_t": 4654425.941974447,
+    "planted": {
+     "Wheat": 670539.0298,
+     "Sugar beet": 0.0,
+     "Potatoes_winter": 186188.652,
+     "Berseem": 402652.5763,
+     "Rice": 0.0,
+     "Maize_summer": 47128.06923,
+     "Potatoes_summer": 250097.5109,
+     "Maize_nili": 62550.156553,
+     "Potatoes_nili": 166263.92495
+    }
+   },
+   "guarantee_cost_at_price": 22677660509.04889,
+   "plan_deliveries_t": 2032063.1302681752,
+   "control_check_vs_published": {
+    "delivered_diff_t": 0.0,
+    "total_diff_egp": 0.0,
+    "share_central_diff": 0.0
+   }
+  },
+  "2850": {
+   "ardeb": 2850,
+   "price_t": 19000.0,
+   "ratio": 1.0619522985254615,
+   "share_low": 0.43282511006189067,
+   "share_central": 0.43972161574498103,
+   "share_high": 0.45765785752901245,
+   "delivered_t": 4485160.480598806,
+   "delivered_low_t": 4414816.122631284,
+   "delivered_high_t": 4668110.146795927,
+   "cover": 0.21772623692227216,
+   "months": 2.6127148430672658,
+   "finance": {
+    "bill": 85218049131.37732,
+    "gap_t": 514839.5194011936,
+    "gap_cost": 8903248518.884691,
+    "carrying": 10222428262.031448,
+    "total": 104343725912.29346
+   },
+   "total_low_curve": 104063339163.46474,
+   "total_high_curve": 105072948035.94966,
+   "step_cost_per_extra_tonne_from_previous_extended_row": 55252.926742212614,
+   "previous_extended_row_ardeb": 2800,
+   "share_of_target": 0.8970320961197613,
+   "gap_t": 514839.5194011936,
+   "extrapolated": true,
+   "free": {
+    "margin": 221699177649.90744,
+    "wheat_area_ha": 0.0,
+    "wheat_expected_t": 0.0,
+    "planted": {
+     "Wheat": 0.0,
+     "Sugar beet": 0.0,
+     "Potatoes_winter": 251487.054,
+     "Berseem": 502974.112,
+     "Rice": 0.0,
+     "Maize_summer": 164291.74755,
+     "Potatoes_summer": 251487.054,
+     "Maize_nili": 197591.580455,
+     "Potatoes_nili": 215958.90959999998
+    }
+   },
+   "floor": {
+    "margin": 199712326322.19153,
+    "wheat_area_ha": 670539.0298,
+    "wheat_expected_t": 4654425.941974447,
+    "planted": {
+     "Wheat": 670539.0298,
+     "Sugar beet": 0.0,
+     "Potatoes_winter": 186188.652,
+     "Berseem": 402652.5763,
+     "Rice": 0.0,
+     "Maize_summer": 47128.06923,
+     "Potatoes_summer": 250097.5109,
+     "Maize_nili": 62550.156553,
+     "Potatoes_nili": 166263.92495
+    }
+   },
+   "guarantee_cost_at_price": 21986851327.71591,
+   "plan_deliveries_t": 2046651.6955703592
+  }
+ },
+ "response": {
+  "central": {
+   "intercept": 0.26106409007131026,
+   "slope": 0.16823498185534297
+  },
+  "low": {
+   "intercept": 0.2893156212141393,
+   "slope": 0.1351374153500272
+  },
+  "high": {
+   "intercept": 0.24644238675848998,
+   "slope": 0.19889355770857006
+  },
+  "se_intercept": 0.02857623060664258,
+  "se_slope": 0.03309756650531574,
+  "resid_std": 0.010521960968310186,
+  "r_squared": 0.865937836641441,
+  "n_fit": 6,
+  "mean_ratio": 0.8535833333333334,
+  "mean_share": 0.4046666666666667,
+  "fit_without_2022": {
+   "intercept": 0.28311180892676735,
+   "slope": 0.13838188896425171
+  },
+  "validation": {
+   "2025": {
+    "ratio": 0.8197528378007596,
+    "predicted_share": 0.39897519386458696,
+    "actual_share": 0.4301
+   },
+   "2026": {
+    "ratio": 0.9315372902771238,
+    "predicted_share": 0.41778124919865756,
+    "actual_share": 0.4804
+   }
+  }
+ },
+ "pattern_floor_cover": 0.22382064563106796,
+ "montecarlo_primary_extended_stream": {
+  "2750": {
+   "promised_cover": 0.21462232487684305,
+   "mean_delivered_t": 4431346.196896931,
+   "n_draws_reaching_target": 0,
+   "share_reaching_target": 0.0,
+   "any_draw_reaches_target": false,
+   "max_delivered_t": 4960226.292968058,
+   "share_reaching_promised_cover": 0.551,
+   "mean_total_cost": 101172103538.92334,
+   "cvar_total_cost": 103594585539.7532,
+   "total_p10": 99111528298.81477,
+   "total_p90": 103646436528.63239
+  },
+  "2800": {
+   "promised_cover": 0.21617428089955762,
+   "mean_delivered_t": 4457140.175574761,
+   "n_draws_reaching_target": 14,
+   "share_reaching_target": 0.007,
+   "any_draw_reaches_target": true,
+   "max_delivered_t": 5001148.2315065935,
+   "share_reaching_promised_cover": 0.536,
+   "mean_total_cost": 102878967071.46906,
+   "cvar_total_cost": 105184814460.37288,
+   "total_p10": 100904806967.7446,
+   "total_p90": 105243777250.45517
+  },
+  "2850": {
+   "promised_cover": 0.21772623692227216,
+   "mean_delivered_t": 4501122.600754175,
+   "n_draws_reaching_target": 32,
+   "share_reaching_target": 0.016,
+   "any_draw_reaches_target": true,
+   "max_delivered_t": 5042070.17004513,
+   "share_reaching_promised_cover": 0.541,
+   "mean_total_cost": 104690201860.88063,
+   "cvar_total_cost": 106844282436.201,
+   "total_p10": 102526705652.42705,
+   "total_p90": 106894246425.92451
+  }
+ },
+ "montecarlo_robustness_fresh_seed_each_price": {
+  "2750": {
+   "promised_cover": 0.21462232487684305,
+   "mean_delivered_t": 4436249.667356885,
+   "n_draws_reaching_target": 0,
+   "share_reaching_target": 0.0,
+   "any_draw_reaches_target": false,
+   "max_delivered_t": 4960226.292968058,
+   "share_reaching_promised_cover": 0.546,
+   "mean_total_cost": 101181478752.6301,
+   "cvar_total_cost": 103562995423.24896,
+   "total_p10": 99215559421.22424,
+   "total_p90": 103653880695.84561
+  },
+  "2800": {
+   "promised_cover": 0.21617428089955762,
+   "mean_delivered_t": 4467835.888894714,
+   "n_draws_reaching_target": 13,
+   "share_reaching_target": 0.0065,
+   "any_draw_reaches_target": true,
+   "max_delivered_t": 5001148.2315065935,
+   "share_reaching_promised_cover": 0.546,
+   "mean_total_cost": 102913349630.12369,
+   "cvar_total_cost": 105171371176.77028,
+   "total_p10": 100942485218.12022,
+   "total_p90": 105234373079.62663
+  },
+  "2850": {
+   "promised_cover": 0.21772623692227216,
+   "mean_delivered_t": 4499422.110432545,
+   "n_draws_reaching_target": 42,
+   "share_reaching_target": 0.021,
+   "any_draw_reaches_target": true,
+   "max_delivered_t": 5042070.17004513,
+   "share_reaching_promised_cover": 0.54,
+   "mean_total_cost": 104681327168.4115,
+   "cvar_total_cost": 106857596016.7362,
+   "total_p10": 102555330819.21173,
+   "total_p90": 106901051691.85492
+  }
+ },
+ "montecarlo_control_old_prices": {
+  "2650": {
+   "published_share_reaching_target": 0.0,
+   "extended_stream_share_reaching_target": 0.0
+  },
+  "2800": {
+   "published_share_reaching_target": 0.0055,
+   "extended_stream_share_reaching_target": 0.007
+  }
+ },
+ "sensitivity_at_new_prices": {
+  "2750": {
+   "base_delivered_t": 4421219.892462967,
+   "base_total": 100834354968.85889,
+   "rows": {
+    "response curve": {
+     "total_low": 100646629754.07814,
+     "total_high": 101391038045.30586,
+     "swing_total": 744408291.2277222,
+     "swing_delivered": 229062.40958175715
+    },
+    "production basis": {
+     "total_low": 99603059157.2125,
+     "total_high": 101953568252.73451,
+     "swing_total": 2350509095.5220184,
+     "swing_delivered": 723276.8408263051
+    },
+    "world price": {
+     "total_low": 99299430123.67068,
+     "total_high": 103616406250.76253,
+     "swing_total": 4316976127.091843,
+     "swing_delivered": 0.0
+    },
+    "exchange rate": {
+     "total_low": 100693051593.4048,
+     "total_high": 101151381772.7623,
+     "swing_total": 458330179.35749817,
+     "swing_delivered": 0.0
+    },
+    "financing rate": {
+     "total_low": 100481762682.43497,
+     "total_high": 101290293270.26913,
+     "swing_total": 808530587.8341675,
+     "swing_delivered": 0.0
+    },
+    "holding period": {
+     "total_low": 96926487830.57634,
+     "total_high": 104742222107.14143,
+     "swing_total": 7815734276.565094,
+     "swing_delivered": 0.0
+    },
+    "storage cost": {
+     "total_low": 100392232979.6126,
+     "total_high": 101497537952.72833,
+     "swing_total": 1105304973.115738,
+     "swing_delivered": 0.0
+    }
+   },
+   "ranking": [
+    "holding period",
+    "world price",
+    "production basis",
+    "storage cost",
+    "financing rate",
+    "response curve",
+    "exchange rate"
+   ]
+  },
+  "2800": {
+   "base_delivered_t": 4453190.186530887,
+   "base_total": 102577273596.23172,
+   "rows": {
+    "response curve": {
+     "total_low": 102345532554.57175,
+     "total_high": 103218081846.24443,
+     "swing_total": 872549291.6726837,
+     "swing_delivered": 241178.21687319875
+    },
+    "production basis": {
+     "total_low": 101196615818.57965,
+     "total_high": 103832252708.983,
+     "swing_total": 2635636890.403351,
+     "swing_delivered": 728506.9297737358
+    },
+    "world price": {
+     "total_low": 101127133970.91165,
+     "total_high": 105205651667.12439,
+     "swing_total": 4078517696.212738,
+     "swing_delivered": 0.0
+    },
+    "exchange rate": {
+     "total_low": 102443775448.37137,
+     "total_high": 102876788671.55945,
+     "swing_total": 433013223.18807983,
+     "swing_delivered": 0.0
+    },
+    "financing rate": {
+     "total_low": 102215674553.08542,
+     "total_high": 103044858565.81747,
+     "swing_total": 829184012.7320557,
+     "swing_delivered": 0.0
+    },
+    "holding period": {
+     "total_low": 98579298406.54622,
+     "total_high": 106575248785.91724,
+     "swing_total": 7995950379.371017,
+     "swing_delivered": 0.0
+    },
+    "storage cost": {
+     "total_low": 102131954577.57864,
+     "total_high": 103245252124.21136,
+     "swing_total": 1113297546.632721,
+     "swing_delivered": 0.0
+    }
+   },
+   "ranking": [
+    "holding period",
+    "world price",
+    "production basis",
+    "storage cost",
+    "response curve",
+    "financing rate",
+    "exchange rate"
+   ]
+  },
+  "2850": {
+   "base_delivered_t": 4485160.480598806,
+   "base_total": 104343725912.29346,
+   "rows": {
+    "response curve": {
+     "total_low": 104063339163.46474,
+     "total_high": 105072948035.94966,
+     "swing_total": 1009608872.4849243,
+     "swing_delivered": 253294.0241646422
+    },
+    "production basis": {
+     "total_low": 102811689414.6951,
+     "total_high": 105736304026.5661,
+     "swing_total": 2924614611.871002,
+     "swing_delivered": 733737.018721167
+    },
+    "world price": {
+     "total_low": 102978371506.84149,
+     "total_high": 106818430772.17514,
+     "swing_total": 3840059265.3336487,
+     "swing_delivered": 0.0
+    },
+    "exchange rate": {
+     "total_low": 104218032992.02686,
+     "total_high": 104625729259.04546,
+     "swing_total": 407696267.01860046,
+     "swing_delivered": 0.0
+    },
+    "financing rate": {
+     "total_low": 103973027398.57196,
+     "total_high": 104823077438.65746,
+     "swing_total": 850050040.085495,
+     "swing_delivered": 0.0
+    },
+    "holding period": {
+     "total_low": 100254754607.48088,
+     "total_high": 108432697217.10603,
+     "swing_total": 8177942609.625153,
+     "swing_delivered": 0.0
+    },
+    "storage cost": {
+     "total_low": 103895209864.23358,
+     "total_high": 105016499984.38327,
+     "swing_total": 1121290120.1496887,
+     "swing_delivered": 0.0
+    }
+   },
+   "ranking": [
+    "holding period",
+    "world price",
+    "production basis",
+    "storage cost",
+    "response curve",
+    "financing rate",
+    "exchange rate"
+   ]
+  }
+ },
+ "sensitivity_published_ranking_at_2650": [
+  "holding period",
+  "world price",
+  "production basis",
+  "storage cost",
+  "financing rate",
+  "response curve",
+  "exchange rate"
+ ]
+}
