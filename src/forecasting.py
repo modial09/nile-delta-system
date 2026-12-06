@@ -66,7 +66,7 @@ PROC = ROOT / "data" / "processed"
 
 CROPS = ["wheat", "rice_paddy", "maize", "sugar_beet", "potatoes"]
 ML_MODELS = ["ridge", "random_forest", "gradient_boosting"]
-ALL_MODELS = ML_MODELS + ["naive_last", "drift"]
+ALL_MODELS = ML_MODELS + ["naive_last", "drift", "ses", "ar1"]
 RANDOM_STATE = 42
 MIN_TRAIN_ROWS = 8
 
@@ -284,6 +284,40 @@ def drift_step(train_values):
     return float(np.mean(diffs)) if len(diffs) else 0.0
 
 
+def ses_forecast(train_values, horizon=1, alpha=0.5):
+    """Simple exponential smoothing, flat across the horizon.
+
+    Added 6 Dec 2026 after an independent holdout test (last 10 yield
+    years and last 8 price years, rolling origin, no leakage) in
+    which SES beat the naive last value on all five yield series and
+    gradient boosting beat no baseline on wheat. See
+    docs/forecasting_holdout_test_2026-12-06.md.
+    """
+    v = np.asarray(train_values, dtype=float)
+    s = v[0]
+    for x in v[1:]:
+        s = alpha * x + (1 - alpha) * s
+    return float(s)
+
+
+def ar1_forecast(train_values, horizon=1):
+    """AR(1) with intercept, fitted by least squares, iterated ahead.
+
+    Added 6 Dec 2026 on the same holdout evidence: AR(1) was the best
+    wheat and maize price forecaster in the holdout window, though
+    price errors stay near 25 percent for every method.
+    """
+    v = np.asarray(train_values, dtype=float)
+    if len(v) < 6:
+        return float(v[-1])
+    A = np.column_stack([np.ones(len(v) - 1), v[:-1]])
+    coef, *_ = np.linalg.lstsq(A, v[1:], rcond=None)
+    x = float(v[-1])
+    for _ in range(horizon):
+        x = float(coef[0] + coef[1] * x)
+    return x
+
+
 # ------------------------------------------------------------ backtest
 
 def rolling_backtest(series, first_train_end, horizon=1):
@@ -383,6 +417,14 @@ def rolling_backtest(series, first_train_end, horizon=1):
             {"year": test_year, "actual": actual, "model": "drift",
              "forecast": last_value + horizon * drift_step(train_target_values)}
         )
+        records.append(
+            {"year": test_year, "actual": actual, "model": "ses",
+             "forecast": ses_forecast(train_target_values, horizon)}
+        )
+        records.append(
+            {"year": test_year, "actual": actual, "model": "ar1",
+             "forecast": ar1_forecast(train_target_values, horizon)}
+        )
     return pd.DataFrame(records), failures
 
 
@@ -442,6 +484,10 @@ def forecast_ahead(series, selected_model, horizon, area_by_year=None,
         return float(values[-1])
     if selected_model == "drift":
         return float(values[-1] + horizon * drift_step(values))
+    if selected_model == "ses":
+        return ses_forecast(values, horizon)
+    if selected_model == "ar1":
+        return ar1_forecast(values, horizon)
     work = s.copy()
     pred = None
     for _ in range(horizon):
@@ -509,6 +555,10 @@ def forecast_next(series, selected_model, area_by_year=None,
         return float(values[-1])
     if selected_model == "drift":
         return float(values[-1] + drift_step(values))
+    if selected_model == "ses":
+        return ses_forecast(values, 1)
+    if selected_model == "ar1":
+        return ar1_forecast(values, 1)
     feat = build_features(series)
     cols = feature_columns(feat)
     fitted = train_models(feat, "y")
