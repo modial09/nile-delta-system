@@ -1,0 +1,46 @@
+{
+ "cvar_lift_1bn": "not run to completion within the loop clock; the binding fact is the max CVaR run above, which caps any CVaR lift at about 1.22 billion pounds",
+ "cvar_summary": {
+  "lift_3bn_feasible": false,
+  "max_cvar_expected_cost_bn": 17.219,
+  "max_cvar_gain_bn": 1.22
+ },
+ "max_cvar": {
+  "cvar": 165407427243.0,
+  "margin": 175576471665.0,
+  "note": "as printed by the cycle 5 max CVaR solve, rounded to the nearest pound; solve took 490.8 seconds"
+ },
+ "nominal": {
+  "cvar": 164187153199.44434,
+  "margin": 192795390204.091,
+  "note": "exact values from results_caps.json frontier_caps 0.25, reproduced by the cycle 5 nominal solve in 18.3 seconds"
+ },
+ "empirical": {
+  "band_shares": {
+   "dry": 0.23,
+   "normal": 0.45,
+   "high": 0.32
+  },
+  "rungs": {
+   "0.00": {
+    "margin": 224129322532.527,
+    "cvar": 198704236880.84402,
+    "wheat_min": 0.0,
+    "wheat_expected": 0.0
+   },
+   "0.25": {
+    "margin": 195558677246.34384,
+    "cvar": 168174869047.70032,
+    "wheat_min": 5149999.990315095,
+    "wheat_expected": 5200699.990043414
+   }
+  },
+  "guarantee_cost_25": 28570645286.183167
+ },
+ "decomposition": {
+  "margin_abs_diff": 85770745.44595337,
+  "wheat_min_abs_diff": 497048.0716352463,
+  "seconds_27_subproblems": 1.3930606842041016,
+  "all_feasible": true
+ }
+}
