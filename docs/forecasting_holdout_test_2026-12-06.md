@@ -60,6 +60,14 @@ mean 6874. Every method has a mean absolute percentage error near
    should keep treating price as a wide scenario variable, not as a
    forecastable point.
 
+Robustness check, earlier window 2005 to 2014, yields only: SES
+again beats the last value on wheat (0.307 against 0.370), maize
+(0.742 against 0.888), sugar beet (6.652 against 8.370) and potatoes
+(1.501 against 1.754), and ties on rice (0.281 against 0.280).
+Gradient boosting loses to the last value on wheat, maize and
+potatoes in this window too. The SES result is not a window
+artefact. The tree result is not a window artefact either.
+
 ## What changed in the code
 
 src/forecasting.py now includes SES and AR(1) in the candidate pool
