@@ -1,8 +1,8 @@
 # GeoLibre project notes
 
-Project files: `web/nile_delta.geolibre` and `web/nile_delta.geolibre.json`. The two files hold identical JSON. The GeoLibre documentation says projects are now saved as `.geolibre`, and that GeoLibre continues to open the earlier `.geolibre.json` name, with no change in file contents. Open either file in GeoLibre Web at web.geolibre.app or in the desktop app. The file is about 11 MB because each of the three layers embeds its own copy of the eight governorate polygons.
+Project files: `web/nile_delta.geolibre` and `web/nile_delta.geolibre.json`. The two files hold identical JSON. The GeoLibre documentation says projects are now saved as `.geolibre`, and that GeoLibre continues to open the earlier `.geolibre.json` name, with no change in file contents. Open either file in GeoLibre Web at web.geolibre.app or in the desktop app. The file is about 4 MB: three of the layers embed their own copy of the eight governorate polygons and the fourth embeds the mapped canal and drain lines.
 
-Read this first. This file was built from written guides. It has since been loaded and saved again by the official GeoLibre Python package, version 3.12.0, on 6 December 2026, and all three layers survived that test. It has not yet been opened on screen in GeoLibre Web or the desktop app, so how it looks when drawn is still untested, and part of the file could still be ignored on screen without warning.
+Read this first. This file was built from written guides. It has since been loaded and saved again by the official GeoLibre Python package, version 3.12.0, on 6 December 2026, and every layer survived that test, most recently the four layer version with the canal and drain layer added later the same morning. It has not yet been opened on screen in GeoLibre Web or the desktop app, so how it looks when drawn is still untested, and part of the file could still be ignored on screen without warning.
 
 ## Sources used for the format
 
@@ -30,7 +30,7 @@ Read this first. This file was built from written guides. It has since been load
 * Assumed, not verified: layer ids are unique, and a UUID is the convention. This is inferred from examples, not stated as a rule on the project format page.
 * Assumed, not verified: local `sourcePath` layers do not travel to another computer. This is inferred from examples, not stated as a rule on the project format page.
 * Assumed, not verified: a project made in any shell opens in the others. This is inferred from the guides, not stated as a rule on the project format page.
-* The project has not been opened on screen in a live GeoLibre session by the builder, who cannot operate a browser. It has been loaded and saved again by the official GeoLibre Python package, version 3.12.0, on 6 December 2026, with all three layers, the map view and the chart widget intact after the round trip. A first open on screen in GeoLibre Web or the desktop app is still owed. The hand authoring guide warns that a hand written project can be silently ignored in part, and recommends checking the result by opening it.
+* The project has not been opened on screen in a live GeoLibre session by the builder, who cannot operate a browser. It has been loaded and saved again by the official GeoLibre Python package, version 3.12.0, on 6 December 2026, with every layer, the map view and the chart widget intact after the round trip, most recently in the four layer version. A first open on screen in GeoLibre Web or the desktop app is still owed. The hand authoring guide warns that a hand written project can be silently ignored in part, and recommends checking the result by opening it.
 * `mapView.bbox` is documented as optional. It is included as the Delta extent and is ignored if a build does not use it.
 * The bar widget is written in the documented shape. If the layer binding is not accepted, the widget shows as empty and the map layers are unaffected.
 

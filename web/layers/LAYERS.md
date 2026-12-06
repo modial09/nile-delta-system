@@ -1,6 +1,6 @@
 # Layers for the Nile Delta wheat study map
 
-Built on 6 December 2026 from files already in this repository. Nothing in this folder comes from outside the repository. Each layer is one map data file. Each file stores shapes for the eight governorates and facts attached to each shape. File names end in geojson, which is a text format for map shapes. Place points in every layer are rounded to five decimal places to keep file sizes down. The shapes are otherwise unchanged.
+Built on 6 December 2026. The first three layers are built from files already in this repository. The fourth layer, in section 4 below, is built from OpenStreetMap data and says so in its own entry. Each layer is one map data file. Each file stores shapes for the eight governorates and facts attached to each shape. File names end in geojson, which is a text format for map shapes. Place points in every layer are rounded to five decimal places to keep file sizes down. The shapes are otherwise unchanged.
 
 The eight model governorates, read from `DISTRICTS` in `src/allocation_model.py`, are Beheira, Sharkia, Dakahlia, Kafr El Sheikh, Gharbia, Menoufia, Qalyubia and Damietta. The boundary file spells three of them differently, and the join uses this mapping: Beheira matches Behera, Kafr El Sheikh matches Kafr El-Shikh, and Qalyubia matches Kalyoubia. Every layer carries both names, in the fields `governorate` (model name) and `boundary_name` (boundary file name).
 
@@ -49,3 +49,22 @@ Fields:
 ## What is not in these layers
 
 What is not in these layers. No private or shared dataset is used in any layer in this folder. The layers use repository files only. There is also no height layer. Height data for the Delta was tested separately and failed for the canal tail question, because the land is too flat and the errors in the height data are far larger than the real fall of the land. That test is described in the separate DEM analysis note. Do not use these layers to claim that land height explains why tail farms get water late.
+
+## 4. osm_canals_drains.geojson
+
+Source: OpenStreetMap data, downloaded as the Geofabrik Egypt extract dated 30 November 2026 (shapefile files inside the extract are dated 1 December 2026). Data (c) OpenStreetMap contributors, available under the Open Database License (ODbL). Attribution: OpenStreetMap contributors. This is the one layer in this folder that comes from outside the repository. It was added on 6 December 2026.
+
+Content: every line in that extract classed as a canal or a drain, clipped to the eight model governorates. Lines that cross a governorate border are split at the border, and each piece carries the governorate it falls in. Geometry is simplified by about 11 metres and coordinates are rounded to five decimal places, which keeps the file at about 1.9 MB. The file holds 4,435 line pieces: canal and drain pieces for the eight governorates.
+
+Dropped from the extract, on purpose: lines classed as river (275.74 km inside the eight governorates) and stream (88.84 km), because this layer is about the built canal and drain network, not natural water. The extract has no ditch class for Egypt. The small farm channels called mesqa are largely not mapped in OpenStreetMap at all, so they are not in this layer either.
+
+Fields:
+
+* `governorate`: model governorate name.
+* `boundary_name`: name in the boundary file.
+* `waterway`: canal or drain, as classed in the extract.
+* `osm_id`: the OpenStreetMap way id the piece came from. One way can appear as several pieces.
+* `name`: the name recorded in OpenStreetMap, where one exists. Most pieces have no name.
+* `source`: short source note carried on each feature.
+
+Completeness warning, read before using this layer: OpenStreetMap mapping completeness varies a lot by governorate. In this extract Menoufia has no drain lines at all and Dakahlia has only 32.98 km of drains, while Beheira has 619.61 km. That gap says more about who mapped what than about the real drain network. Lengths and distances from this layer are therefore safest read as a picture of the mapped main network, and as lower bounds on the real network. Do not use this layer to rank governorates by how well they are really served by canals or drains, and do not use it to claim where the tail of a canal is: the tail behaviour farmers describe happens on the small channels that are not mapped here.
