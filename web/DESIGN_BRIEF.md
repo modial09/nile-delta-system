@@ -8,7 +8,7 @@ A reader scrolls through the study as a story in eight chapters: the promise, th
 
 ## Principles adopted, and where each one bites
 
-1. **One stage, one change per step.** Each chapter holds one visual and changes one named thing at a time. The map chapter adds one layer per scroll step. The ladder chapter adds one rung at a time. Nothing competes for attention.
+1. **One stage, one change per step.** Each chapter holds one visual and changes one named thing at a time. The map chapter adds one layer per scroll step. The ladder chapter shows the whole ladder and lets the reader select one rung at a time for its readout. (As built note, 7 December 2026: the first draft of this principle had the ladder adding one rung per step; the build shows the full ladder with a rung selector, because the comparison between rungs is the finding.) Nothing competes for attention.
 2. **Never scrolljack.** Native scroll only, fast, incremental and reversible. A reader can flick back and recheck any number in a second. All animation is triggered by position, never by taking over the wheel.
 3. **The title states the finding, the subtitle states the scope.** Every chapter and every exhibit is titled with its conclusion in a full sentence. Units, basis and period sit in the line beneath, so no reader has to guess what a number is measured in.
 4. **Direct labels replace legends.** Governorates are named on the map itself. Bars carry their values. The model diagram labels its own boxes and its own arrow. A legend survives only for the colour scale.
