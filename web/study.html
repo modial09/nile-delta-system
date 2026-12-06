@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nile Delta Wheat Study</title>
+<style>
+  :root {
+    --navy: #10243e;
+    --ink: #1a1a1a;
+    --muted: #4d4d4d;
+    --rule: #10243e;
+    --line: #c9ced4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 28px 72px 28px;
+  }
+  .kicker {
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 14px 0;
+  }
+  h1 {
+    color: var(--navy);
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 700;
+    margin: 0 0 18px 0;
+  }
+  h2 {
+    color: var(--navy);
+    font-size: 25px;
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 0 0 14px 0;
+  }
+  p { margin: 0 0 16px 0; }
+  .lede { font-size: 20px; line-height: 1.55; margin: 0 0 14px 0; }
+  .author { color: var(--muted); font-size: 17px; margin: 0; }
+  hr {
+    border: none;
+    border-top: 2px solid var(--rule);
+    margin: 28px 0 0 0;
+  }
+  hr.thin {
+    border-top: 1px solid var(--rule);
+    margin: 44px 0 28px 0;
+  }
+  section { margin: 0 0 8px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0 18px 0;
+    font-size: 17px;
+  }
+  caption {
+    text-align: left;
+    color: var(--muted);
+    font-size: 16px;
+    padding: 0 0 10px 0;
+  }
+  th, td {
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    color: var(--navy);
+    font-weight: 700;
+    border-bottom: 2px solid var(--rule);
+  }
+  td.num, th.num { text-align: right; }
+  ol, ul { margin: 0 0 16px 0; padding-left: 26px; }
+  li { margin: 0 0 9px 0; }
+  a { color: var(--navy); text-decoration: underline; }
+  .note { color: var(--muted); font-size: 16px; }
+  footer {
+    margin-top: 52px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 16px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <p style="border:1px solid #c9ced4;border-left:3px solid #2251FF;padding:12px 16px;font-size:16px;">This is the full text version of the study front page, preserved whole. The story version, with the map, the ladder and the price explorer, is at <a href="index.html">index.html</a>.</p>
+
+  <header>
+    <p class="kicker">Applied project in business analytics</p>
+    <h1>The Nile Delta Wheat Study</h1>
+    <p class="lede">This study prices two choices. First, how much of the wheat Egypt eats each year should the Delta be required to grow, even in a year with little water. Second, what price should the state offer farmers each autumn for the wheat it will buy at harvest.</p>
+    <p class="author">Mohamed Diallo</p>
+    <p>Start here. With no requirement to grow wheat, the model earns 204.3 billion Egyptian pounds on the corrected basis, against 221.7 billion on the published basis, and grows no wheat. Requiring wheat costs 8.89 billion pounds at 15 percent of national use, 15.54 billion at 20 percent, and 23.88 billion at 25 percent. Replayed against the real years from 2015 to 2024, each of those three levels held in only 2 of the 10 years. The 25 percent level is therefore a stretch level, not a promise. One check still fails at 20 percent and at 25 percent, so this study does not claim that the plan built for bad years beats the ordinary plan at those levels. Status: this is an exploratory study. Its model arithmetic has been checked. Its findings have not been tested against a real season in Egypt.</p>
+    <hr>
+  </header>
+
+  <section aria-labelledby="headline">
+    <h2 id="headline">The headline result is a ladder of prices, and the top rung is a stretch level, not a promise</h2>
+    <p>My core model is a stochastic programme. Stochastic means that the model plans for several possible water years, not for one forecast. Programme means a set of choices that must obey stated limits. The model covers eight Delta governorates, three planting seasons and nine crops. A scenario is one possible pattern of water supply for the year. Winter planting is chosen in November, before the scenario is known, so one winter plan must work in every scenario. Summer planting and water use can change after the water supply is known. The model therefore makes its choices in the same order as the farmer and the ministry do.</p>
+    <p>The baseline is the starting point for every cost on this page. Margin means crop income minus the costs the model counts. Expected margin means the average margin across all scenarios. With no wheat guarantee, the model earns an expected margin of 204.3 billion Egyptian pounds on the corrected basis, against 221.7 billion on the published basis, and grows no wheat at all, because margin alone puts the winter land into other crops.</p>
+    <p>Planting caps are the upper limits the model places on the land that any one crop may take.</p>
+    <p>The model uses national wheat use of about 20.6 million tonnes a year, and Egypt grows about half of its wheat at home. Each percentage in the table is a share of that 20.6 million tonnes.</p>
+
+    <p>Cover means the share of all wheat eaten in Egypt in a year that the Delta grows. A guarantee means that this share must be met in every scenario, not only on average. The cost of a guarantee is the margin the model gives up to meet it.</p>
+    <p>Historical hold rate means how often a plan kept its required level when it was replayed against real past years. The replay used the ten real years from 2015 to 2024.</p>
+    <p>Corrected basis means the set of figures worked out after every crop cost was put on one year basis, with each cost measured against the baseline of its own basis. Published basis means the older set of figures as first published, shown beside the corrected figures so a reader can see both. Observed pattern means the pattern of crops that farmers actually plant today, used in the table as a benchmark only and not as one of the model plans.</p>
+
+    <table>
+      <caption>Cost of a wheat guarantee under the planting caps, on the corrected basis with the published basis beside it, with the historical hold rate for each level</caption>
+      <thead>
+        <tr>
+          <th scope="col">Wheat cover required in every scenario</th>
+          <th scope="col" class="num">Cost on the corrected basis, billion Egyptian pounds</th>
+          <th scope="col" class="num">Cost as published, billion Egyptian pounds</th>
+          <th scope="col">Historical hold rate, real years 2015 to 2024</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>No guarantee (the baseline)</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td>Not a promise, so not tested</td>
+        </tr>
+        <tr>
+          <td>15 percent of national wheat consumption</td>
+          <td class="num">8.89</td>
+          <td class="num">11.51</td>
+          <td>Held in 2 of the 10 real years</td>
+        </tr>
+        <tr>
+          <td>20 percent of national wheat consumption</td>
+          <td class="num">15.54</td>
+          <td class="num">19.53</td>
+          <td>Held in 2 of the 10 real years</td>
+        </tr>
+        <tr>
+          <td>25 percent of national wheat consumption</td>
+          <td class="num">23.88</td>
+          <td class="num">28.90</td>
+          <td>Held in 2 of the 10 real years</td>
+        </tr>
+        <tr>
+          <td>25 percent, priced using only the worst quarter of scenarios</td>
+          <td class="num">Priced this way only on the published basis</td>
+          <td class="num">31.5</td>
+          <td>Same 25 percent plan, priced another way. Held in 2 of the 10 real years</td>
+        </tr>
+        <tr>
+          <td>Observed pattern, benchmark only: what farmers plant today, 22.42 percent of national wheat consumption</td>
+          <td class="num" colspan="2">Benchmark only, no cost attached</td>
+          <td>Held the 15 percent and 20 percent levels in 10 of the 10 real years, and the 25 percent level in 0 of the 10 real years</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>The two sets of costs differ because the corrected figures put every crop cost on one year basis, while the older published figures ran high because farm costs rose faster than consumer prices.</p>
+    <p>What farmers plant today already reaches about 22 percent cover, at 22.42 percent, and it held the 15 percent and 20 percent levels in every one of the ten real years, while the promise plans held in 2 of 10 years.</p>
+    <p>Priced using only the worst quarter means that the cost is worked out from the quarter of scenarios with the lowest margins, not from the average across all scenarios.</p>
+    <p>The ladder is flat in the replay. The three plans are the same plan at three sizes, so a bad year cuts all three by the same share, and a year that breaks one level breaks all three. No level on this ladder is a guarantee that history supports. The 25 percent level is a stretch level that holds inside the model scenarios, not a promise that history backs.</p>
+    <p>The headline costs depend on an unmeasured fodder price. Berseem is a clover crop fed to animals. It uses winter land that could grow wheat, and no official series records its price. The headline sets the berseem price at one eighth of the maize price. If that share were lower, at one tenth of the maize price, the three levels would cost 8.55 billion pounds, 13.34 billion and 19.25 billion. If that share were higher, at 0.15 of the maize price, they would cost 11.64 billion, 20.75 billion and 34.08 billion. A higher berseem value makes wheat land dearer to win, so the cost of the 25 percent level is the least firm number in the ladder.</p>
+
+    <p>The ladder has a ceiling. Under the planting caps, the highest cover the programme can hold in every scenario is 27.83 percent. A guarantee of 30 percent cannot be held under the caps.</p>
+  </section>
+
+  <hr class="thin">
+
+  <section aria-labelledby="reading">
+    <h2 id="reading">How to read this page and the papers behind it</h2>
+    <ol>
+      <li><strong>Start with the baseline.</strong> Read the 204.3 billion pound expected margin on the corrected basis, against 221.7 billion on the published basis, and the fact that it grows no wheat at all. Every cost on this page is measured against the starting point of its own basis, and no rung means anything without it.</li>
+      <li><strong>Then read the ladder.</strong> Move from 15 percent cover at 8.89 billion pounds on the corrected basis, to 20 percent at 15.54 billion, to 25 percent at 23.88 billion, with the published figures of 11.51 billion, 19.53 billion and 28.90 billion beside them, or 31.5 billion on the published basis when the same 25 percent level is priced on the worst quarter of scenarios. Each of those three levels held in 2 of the 10 real years from 2015 to 2024, so read 25 percent as a stretch level, not a promise. End at the ceiling of 27.83 percent, and at the finding that 30 percent cannot be held under the caps.</li>
+      <li><strong>Then read the price model.</strong> An ardeb is a wheat measure of 150 kilograms. A grade is a cleanliness grade, and the state pays a different price for each grade. For the coming season the Cabinet set the schedule in December 2026 at 2,750 Egyptian pounds per ardeb for the low grade, 2,800 for the middle grade and 2,850 for the top grade. Each grade is priced on its own in the model, because no source states what share of deliveries will fall in each grade, so no single blended price for the whole schedule can be given. At 2,750 pounds the state buys 4.421 million tonnes, at 2,800 pounds it buys 4.453 million tonnes, and at 2,850 pounds it buys 4.485 million tonnes, against a target of 5.0 million tonnes. That is 88.4 percent to 89.7 percent of the target. The total cost is 100.8 billion Egyptian pounds at the low grade price, 102.6 billion at the middle grade price and 104.3 billion at the top grade price, counting the wheat it buys, the imports that cover the shortfall, and the cost of holding the stock. A drawn year is one simulated season in a set of 2,000 such seasons that vary the delivery response, the production history and the world price. In those drawn years, the target is reached in under 2 percent of draws at the top prices of 2,800 and 2,850 pounds, and in no draw at 2,750 pounds.</li>
+    </ol>
+    <p>The papers below serve different readers. The ministry brief is two pages and states the policy point. The academic paper gives the method, the results and the limits in full. The user walkthrough explains the project in plain language.</p>
+  </section>
+
+  <hr class="thin">
+
+  <section aria-labelledby="map">
+    <h2 id="map">The map file shows where the eight governorates are</h2>
+    <p>I keep a GeoLibre project file with this study so a reader can see the geography the model works on, rather than meet the Delta only as rows in a table. The project file is <a href="nile_delta.geolibre.json">nile_delta.geolibre.json</a>, and it sits in the same folder as this page.</p>
+    <p>The project has four layers. The first shows the eight governorate boundaries. The second shows observed wheat area, production and yield for 2020 to 2021. The third shows one model plan only, the winter planting plan at 25 percent cover. The fourth, hidden until you switch it on, shows the canals and drains mapped by OpenStreetMap contributors. That map is incomplete: the small farm channels are largely unmapped, and some governorates are mapped better than others, so it shows where the mapped network runs, not the whole network. The project does not show the other ladder levels, the price model, or the check results.</p>
+    <p>To open the project:</p>
+    <ol>
+      <li>Download the project file from the link above and keep it where you can find it.</li>
+      <li>Go to <a href="https://web.geolibre.app/">web.geolibre.app</a>, which is GeoLibre Web, in your browser.</li>
+      <li>Use the option there to open or load a project file, and choose the downloaded file.</li>
+      <li>Once the project loads, use the layer list to show or hide layers. On the observed wheat layer and on the model plan layer, select a governorate to see the values stored for that governorate.</li>
+    </ol>
+    <p class="note">The map is a reading aid for the study geography and its results. The numbers that carry the argument are the ones in the papers and in the results files in this repository, and the map does not add new numbers of its own. The project needs an internet connection, because GeoLibre Web and its background map load online.</p>
+  </section>
+
+  <hr class="thin">
+
+  <section aria-labelledby="papers">
+    <h2 id="papers">The paper set and the data sources</h2>
+    <ul>
+      <li><a href="../paper/Ministry_Brief.pdf">Ministry Brief (PDF)</a>: a two page brief for a policy reader.</li>
+      <li><a href="../paper/Academic_Paper.pdf">Academic Paper (PDF)</a>: the main paper, with the method, the results and the limits in full.</li>
+      <li><a href="../paper/User_Walkthrough.pdf">User Walkthrough (PDF)</a>: the project explained in plain language.</li>
+      <li><a href="../data/SOURCES.md">Data sources (SOURCES.md)</a>: what came from where, file by file. The inputs are public, drawn from Egyptian official statistics, FAOSTAT, the gauged Aswan inflow record, and FAO WaPOR satellite figures used as a comparison only.</li>
+    </ul>
+    <p>A source being official does not make a model output observed. The sources supply inputs. The ladder, the ceiling and the procurement figures are outputs calculated from those inputs.</p>
+  </section>
+
+  <hr class="thin">
+
+  <section aria-labelledby="status">
+    <h2 id="status">Status and limits, stated plainly</h2>
+    <p>I describe this work as an exploratory study whose model arithmetic has been checked by a separate routine. It is not proof of what Egypt will do or grow. Some figures on this page are observed inputs, such as national wheat use. The cost and planting figures are model outputs that follow from the stated assumptions and data. Treat the outputs as answers inside the model, not as measurements of Egypt.</p>
+    <p>My check routine for the core model, called check_v6, passes 15 of its 16 checks. The failed check is the robust pricing order check. At 20 percent cover and at 25 percent cover, the plan built to protect against bad water years does slightly worse in the worst cases than the ordinary plan. The difference is about 0.02 billion Egyptian pounds. A plan built for protection should not do worse in the worst cases, so I do not claim that the protective plan is better than the ordinary plan at any level in this study.</p>
+    <p>Three items remain open, and a reader should hold them in mind before quoting any figure:</p>
+    <ul>
+      <li><strong>The current rice decree.</strong> Rice has an upper limit set by a government order, and the order used in the model has not been confirmed as the order now in force. That limit also gives no useful check here, because every plan the model produced planted no rice, so no plan came close to the limit. A limit that no plan reaches cannot test the model.</li>
+      <li><strong>The berseem price.</strong> Berseem is a clover crop fed to animals that uses winter land that could grow wheat. No official series records its price. In plain words, the headline costs depend on an unmeasured fodder price. I set its price at one eighth of the maize price, based on its value as animal feed. That is an assumption I built, not a price observed in a market. At one tenth of the maize price the three ladder levels would cost 8.55 billion pounds, 13.34 billion and 19.25 billion. At 0.15 of the maize price they would cost 11.64 billion, 20.75 billion and 34.08 billion. Any result that compares wheat with berseem depends on that assumption, and the cost of the 25 percent level moves the most when the assumption changes.</li>
+      <li><strong>The inherited price and yield layers.</strong> The price and yield figures used to build the scenarios rest on few direct observations. Across those layers, direct observations cover between 0 percent and 22.2 percent of the values, while the method expected 50 percent to be direct observations. The rest were built by calculation. Every money result in the study inherits that weakness. The findings that a plan is possible or impossible, including the ceiling of 27.83 percent, do not depend on those money figures, because they are tested scenario by scenario.</li>
+    </ul>
+    <p>I am glad to receive criticism of the model and the data choices. Criticism that finds a real fault improves the next version more than agreement does.</p>
+  </section>
+
+  <footer>
+    <p>Mohamed Diallo. Nile Delta Wheat Study. This page works offline and loads no external fonts, scripts or images.</p>
+  </footer>
+
+</main>
+</body>
+</html>
