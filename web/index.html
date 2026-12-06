@@ -80,6 +80,9 @@
   #mapsvg{width:min(88vw,740px);height:auto;display:block;}
   #mapsvg path.gov{stroke:#ffffff;stroke-width:1.4;transition:fill .7s ease;cursor:pointer;}
   #mapsvg path.gov:hover{stroke:var(--navy);stroke-width:2.2;}
+  #mapsvg path.gov:focus{stroke:var(--accent);stroke-width:3;outline:none;}
+  .twrap{overflow-x:auto;}
+  .twrap table{min-width:640px;}
   #mapsvg text{font-family:var(--sans);font-size:15.5px;fill:var(--navy);pointer-events:none;}
   #mapsvg text.val{font-size:13.5px;fill:#33475e;}
   #canalsG path{fill:none;stroke-linecap:round;}
@@ -87,10 +90,10 @@
   .legend .sw{width:26px;height:12px;display:inline-block;border:1px solid #b9c2cc;}
   .steps{position:relative;z-index:2;}
   #mapscrolly{padding-bottom:52vh;}
-  @media (max-width:760px){ .step{min-height:0;margin:0 0 38vh;} .stepcard{box-shadow:0 1px 10px rgba(16,36,62,.14);} }
+  @media (max-width:760px){ .step{min-height:0;margin:0 0 38vh;} }
   .step{min-height:92vh;display:flex;align-items:center;justify-content:center;padding:20px;}
-  .stepcard{background:rgba(255,255,255,.96);border:1px solid var(--line);border-top:3px solid var(--accent);
-    max-width:520px;padding:26px 30px;box-shadow:0 10px 34px rgba(16,36,62,.10);}
+  .stepcard{background:rgba(255,255,255,.97);border:1px solid var(--line);border-top:3px solid var(--accent);
+    max-width:520px;padding:26px 30px;}
   .stepcard h4{font-family:var(--sans);font-weight:500;color:var(--navy);font-size:22px;margin:0 0 8px;}
   .stepcard p{font-size:18.5px;margin:0 0 10px;}
   .stepcard p:last-child{margin-bottom:0;}
@@ -210,7 +213,7 @@
     <div class="stage" aria-hidden="false">
       <h3 id="stagetitle">The eight governorates</h3>
       <p class="stagesub" id="stagesub">The study area. Select any governorate on the map to read its figures.</p>
-      <svg id="mapsvg" viewBox="0 0 920 660" role="img" aria-label="Map of the eight Nile Delta governorates in the study"></svg>
+      <svg id="mapsvg" viewBox="0 0 920 660" role="group" aria-label="Map of the eight Nile Delta governorates in the study. Each governorate can be selected to read its figures."></svg>
       <div class="legend" id="maplegend" style="visibility:hidden">
         <span>Wheat hectares per square kilometre:</span>
         <span class="sw" style="background:#EFF3FF"></span><span>under 15</span>
@@ -218,6 +221,7 @@
         <span class="sw" style="background:#6BAED6"></span><span>20 to 25</span>
         <span class="sw" style="background:#3182BD"></span><span>25 to 30</span>
         <span class="sw" style="background:#08519C"></span><span>30 and over</span>
+        <span id="canalkey" style="display:none">&nbsp;&middot;&nbsp; <span style="display:inline-block;width:26px;border-top:3px solid #7fb2dd;vertical-align:middle;"></span> canal &nbsp; <span style="display:inline-block;width:26px;border-top:3px dashed #7d8ea3;vertical-align:middle;"></span> drain</span>
       </div>
       <p class="stagesub" id="govdetail" aria-live="polite"></p>
     </div>
@@ -237,7 +241,7 @@
       <div class="step" data-step="2">
         <div class="stepcard">
           <h4>Then, the water that reaches the fields</h4>
-          <p>The blue lines are the canals and drains that OpenStreetMap contributors have mapped, 8,241 kilometres of them by the project's own count of the layer. The map is honest about its own gap. Menoufia shows the lowest mapped density, 3.43 kilometres per thousand cultivated hectares, and no mapped drains at all. The layer note warns that this gap may say more about who mapped what than about the real network, and drainage buried below the fields is exactly the kind a surface map would miss. Chapter 8 sends a visit to test that gap on the ground.</p>
+          <p>The dark solid lines are canals and the dashed grey lines are drains, as OpenStreetMap contributors have mapped them, 8,241 kilometres in all by the project's own count of the layer. The map is honest about its own gap. Menoufia shows the lowest mapped density, 3.43 kilometres per thousand cultivated hectares, and no mapped drains at all. The layer note warns that this gap may say more about who mapped what than about the real network, and drainage buried below the fields is exactly the kind a surface map would miss. Chapter 8 sends a visit to test that gap on the ground.</p>
         </div>
       </div>
       <div class="step" data-step="3">
@@ -250,16 +254,25 @@
   </div>
   <div class="wrap">
     <figure>
-      <table>
+      <div class="twrap"><table>
         <caption>The eight governorates: observed wheat, 2020 to 2021, and the model plan at 25 percent cover</caption>
         <thead><tr><th scope="col">Governorate</th><th scope="col" class="num">Observed wheat, hectares</th><th scope="col" class="num">Observed yield, tonnes per hectare</th><th scope="col" class="num">Observed density, hectares per km&sup2;</th><th scope="col" class="num">Plan wheat, hectares</th><th scope="col" class="num">Plan wheat share of winter land, percent</th><th scope="col" class="num">Plan density, hectares per km&sup2;</th></tr></thead>
-        <tbody id="govtable"></tbody>
-      </table>
+        <tbody id="govtable">
+        <tr><td>Beheira</td><td class="num">159,848</td><td class="num">6.84</td><td class="num">14.1</td><td class="num">193,770</td><td class="num">70.2</td><td class="num">17.1</td></tr>
+        <tr><td>Sharkia</td><td class="num">171,737</td><td class="num">7.34</td><td class="num">32.2</td><td class="num">187,637</td><td class="num">63.9</td><td class="num">35.2</td></tr>
+        <tr><td>Dakahlia</td><td class="num">101,766</td><td class="num">6.59</td><td class="num">29.1</td><td class="num">120,171</td><td class="num">54.6</td><td class="num">34.4</td></tr>
+        <tr><td>Kafr El Sheikh</td><td class="num">97,672</td><td class="num">6.31</td><td class="num">29.9</td><td class="num">104,241</td><td class="num">50.4</td><td class="num">31.9</td></tr>
+        <tr><td>Gharbia</td><td class="num">55,162</td><td class="num">6.88</td><td class="num">27.9</td><td class="num">53,113</td><td class="num">52.6</td><td class="num">26.9</td></tr>
+        <tr><td>Menoufia</td><td class="num">53,201</td><td class="num">7.04</td><td class="num">24.8</td><td class="num">70,544</td><td class="num">73.2</td><td class="num">32.9</td></tr>
+        <tr><td>Qalyubia</td><td class="num">21,123</td><td class="num">6.79</td><td class="num">18.7</td><td class="num">12,682</td><td class="num">29.7</td><td class="num">11.2</td></tr>
+        <tr><td>Damietta</td><td class="num">12,097</td><td class="num">6.57</td><td class="num">16.1</td><td class="num">8,727</td><td class="num">29.1</td><td class="num">11.6</td></tr>
+        </tbody>
+      </table></div>
       <figcaption>Observed figures are the Ministry of Agriculture and Land Reclamation bulletins, agricultural year 2020 to 2021. Plan figures are model output at the 25 percent cover floor, from the project's map layer. The plan total is 750,885 hectares.</figcaption>
     </figure>
     <div class="panel">
       <h3>See the plan in 3D, where height is the wheat share</h3>
-      <p class="readout">One view on this page uses depth for something real: each governorate rises in proportion to the share of its winter land the 25 percent plan gives to wheat, from 29.1 percent in Damietta to 73.2 percent in Menoufia. The Delta itself is almost flat, so the page draws no terrain; relief would be a lie told for effect. The view loads only if you ask for it, and the study reads in full without it.</p>
+      <p class="readout">One view on this page uses depth for something real: each governorate rises in proportion to the share of its winter land the 25 percent plan gives to wheat, from 29.1 percent in Damietta to 73.2 percent in Menoufia, with the height scaled up so the differences can be seen, and colour deepening on a continuous scale with the same share. The Delta itself is almost flat, so the page draws no terrain; relief would be a lie told for effect. The view loads only if you ask for it, and the study reads in full without it.</p>
       <div class="seg"><button type="button" id="open3d" aria-pressed="false">Open the 3D view</button></div>
       <div id="map3d" role="img" aria-label="3D view of the governorates extruded by plan wheat share"></div>
       <p class="readout" id="map3dnote" style="display:none">If the 3D view does not appear, your browser or network cannot run WebGL from the library host. Nothing is lost: the flat map above carries the same figures, and the table gives them exactly.</p>
@@ -312,7 +325,7 @@
       <button type="button" class="yrbtn" data-yr="normal" aria-pressed="true">Normal year</button>
       <button type="button" class="yrbtn" data-yr="high" aria-pressed="false">High water year</button>
     </div>
-    <p class="adaptnote" id="adaptnote"></p>
+    <p class="adaptnote" id="adaptnote" aria-live="polite"></p>
   </div>
   <p><span class="lead-in">The water anchor.</span> The scenarios are built on a Delta supply of 11.00 billion cubic metres, split across districts by land share. That split is a construction, stated as one wherever it is used: governorate level water readings inherit it, while the headline results, which are tested scenario by scenario, do not depend on it. The wheat water figure inside the model, 5,126 cubic metres per hectare, is verified in print, and Chapter 7 records the test that settled it against a rival figure twice its size.</p>
 </section>
@@ -334,21 +347,21 @@
       <button type="button" class="rungbtn" data-rung="20" aria-pressed="false">20 percent</button>
       <button type="button" class="rungbtn" data-rung="25" aria-pressed="false">25 percent</button>
     </div>
-    <p class="readout" id="rungread"></p>
+    <p class="readout" id="rungread" aria-live="polite"></p>
   </div>
   <p><span class="lead-in">The money buys certainty, not wheat.</span> In a normal year the planting settles the wheat question long before the water is known, so the guarantee changes little. What the margin buys is the bad year: the floor holds inside the model's scenarios because the winter plan was built to hold it. Whether history honours that design is a separate question, and it is the next chapter.</p>
   <p><span class="lead-in">One price inside the ladder is an assumption, and it is named.</span> Berseem, the clover crop fed to animals, competes with wheat for winter land, and no official series records its price. The headline sets it at one eighth of the maize price, a share of 0.125. The ladder moves with that share, and the top rung moves most:</p>
   <figure>
-    <table>
+    <div class="twrap"><table>
       <caption>The ladder under three berseem price shares, billion Egyptian pounds</caption>
       <thead><tr><th scope="col">Berseem share of the maize price</th><th scope="col" class="num">15 percent cover</th><th scope="col" class="num">20 percent cover</th><th scope="col" class="num">25 percent cover</th></tr></thead>
       <tbody>
-        <tr><td>0.10</td><td class="num">8.55</td><td class="num">13.34</td><td class="num">19.25</td></tr>
-        <tr><td>0.125, the headline</td><td class="num">8.89</td><td class="num">15.54</td><td class="num">23.88</td></tr>
-        <tr><td>0.15</td><td class="num">11.64</td><td class="num">20.75</td><td class="num">34.08</td></tr>
+        <tr><td>0.10, published basis</td><td class="num">8.55</td><td class="num">13.34</td><td class="num">19.25</td></tr>
+        <tr><td>0.125, the headline, corrected basis</td><td class="num">8.89</td><td class="num">15.54</td><td class="num">23.88</td></tr>
+        <tr><td>0.15, published basis</td><td class="num">11.64</td><td class="num">20.75</td><td class="num">34.08</td></tr>
       </tbody>
-    </table>
-    <figcaption>The 0.125 row is the corrected basis headline. The 0.10 and 0.15 rows were computed on the published basis in the underlying runs and are shown to give the size and direction of the movement; the full sensitivity on both bases is in the paper. A higher berseem value makes wheat land dearer to win, so the cost of the 25 percent level is the least firm number in the ladder, and the risk runs one way: if the true value is lower, the promise costs less than the headline.</figcaption>
+    </table></div>
+    <figcaption>The 0.125 row is the corrected basis headline. The 0.10 and 0.15 rows were computed on the published basis in the underlying runs and are shown to give the size and direction of the movement; the full sensitivity on both bases is in the paper. The movement runs both ways: a lower berseem value makes the promise cheaper and a higher one dearer, so the cost of the 25 percent level is the least firm number in the ladder, moving from 19.25 to 34.08 billion pounds across the two neighbouring shares.</figcaption>
   </figure>
 </section>
 
@@ -373,7 +386,7 @@
   <p><span class="lead-in">The observed pattern does better, and that is printed, not buried.</span> What farmers actually plant reaches 22.42 percent cover and held the 15 and 20 percent levels in all ten real years, because farmers plant for reasons margin alone does not capture: food for the house, rotation, and selling to the state. It held the 25 percent level in none of the ten. The highest level any replayed plan held in all ten years is 23.01 percent, the worst year the 25 percent plan ever produced. No rung of the ladder is a guarantee that history supports, and the 25 percent level is read in this study as a scenario conditional stretch level.</p>
   <div class="panel">
     <h3>The second test: 200 drawn years</h3>
-    <p class="readout">A second lens, kept apart from the record above: on 200 whole years drawn from the same price and yield history (a Monte Carlo simulation, not real years), each plan holds its floor in 18.5 percent of draws. The ten real years are the count that carries the argument; this panel only shows the same weakness in a larger mirror.</p>
+    <p class="readout">A second lens, kept apart from the record above: on 200 whole years drawn from the same price and yield history (a Monte Carlo simulation, not real years), each plan holds its floor in 18.5 percent of draws, 37 of the 200. The ten real years are the count that carries the argument; this panel only shows the same weakness in a larger mirror.</p>
     <div class="mcbar" role="img" aria-label="Bar showing 18.5 percent of 200 drawn years holding the floor"><i style="width:18.5%"></i></div>
     <p class="readout"><b>18.5 percent</b> of 200 drawn years hold the floor, at every rung.</p>
   </div>
@@ -395,7 +408,7 @@
       <button type="button" class="pricebtn" data-price="2800" aria-pressed="false">2,800 pounds</button>
       <button type="button" class="pricebtn" data-price="2850" aria-pressed="false">2,850 pounds</button>
     </div>
-    <p class="readout" id="priceread"></p>
+    <p class="readout" id="priceread" aria-live="polite"></p>
     <div class="mcbar" role="img" aria-label="Delivered tonnage against the 5.0 million tonne target"><i id="pricebar" style="width:88.4%;background:#10243e"></i></div>
     <p class="figcap" style="margin-top:6px;">Deliveries against the 5.0 million tonne target. The unfilled remainder of the bar is the shortfall the state covers with imports, at every price tested.</p>
     <p class="readout">The bar is deliveries against the target of 5.0 million tonnes. At every grade price, the target stands out of reach on the central reading of the record.</p>
@@ -439,9 +452,9 @@
 <section class="chapter wrap reveal" id="field">
   <p class="chnum">8</p>
   <h2>The last chapter has not happened yet: it is a Friday on farms</h2>
-  <p class="scope">Field research designed for Friday 11 December 2026, in Monufia inside the study area and Beni Suef outside it. Two governorates give ground truth and direction, not national proof.</p>
+  <p class="scope">Field research designed for Friday 11 December 2026, in Menoufia inside the study area and Beni Suef outside it. Two governorates give ground truth and direction, not national proof.</p>
   <p><span class="lead-in">The maths names its own weakest point.</span> When the methods in this study were stress tested, the result that mattered most was not a new technique. It was a measurement: the plans live or die on the water that actually arrives at the far end of a canal, and that is the one quantity no dataset in this study observes. So the study goes to look at it.</p>
-  <p><span class="lead-in">The visits follow one kit in both places.</span> Twelve core questions, identical wording in Monufia and Beni Suef, in English and Arabic, so the answers can be compared line by line: what was planted and when, what water arrived and when, what the state price changed, and what the farmer would plant if the price moved. A ten minute ground check walks the canal and drain at each farm, because Chapter 2's map showed no drains in Menoufia and a map is not evidence about the ground. Every "enough water" answer is split by source, canal, well or drain, since that split is the one capture that can kill or confirm the model's water story.</p>
+  <p><span class="lead-in">The visits follow one kit in both places.</span> Twelve core questions, identical wording in Menoufia and Beni Suef, in English and Arabic, so the answers can be compared line by line: what was planted and when, what water arrived and when, what the state price changed, and what the farmer would plant if the price moved. A ten minute ground check walks the canal and drain at each farm, because Chapter 2's map showed no drains in Menoufia and a map is not evidence about the ground. Every "enough water" answer is split by source, canal, well or drain, since that split is the one capture that can kill or confirm the model's water story.</p>
   <p><span class="lead-in">Three farms carry the argument.</span> A wheat farm that sold part of its crop to the government last season, for the delivery decision. A farm that grows wheat and berseem and keeps cows or buffalo, for the contest between the two crops that the whole ladder prices. And a farm at the far end of a water channel, where water arrives late and weak, for the tail of the system the model cannot see.</p>
   <p><span class="lead-in">Beni Suef is visited as a question, not as a ninth governorate.</span> It draws its water from a different system, the Ibrahimiya canal and Bahr Yussef, outside the Delta budget this model built, and nothing measured there changes any number in this study. What it tests is behaviour: whether farmers at the head of a different canal system also plant before they know their water, as Delta farmers do. If they do, the model's founding order of decisions is a fact about Egyptian farming and not only about the Delta.</p>
   <div class="callout">
@@ -468,7 +481,7 @@
 </main>
 
 <footer>
-  <p>Mohamed Diallo &middot; Nile Delta Wheat Study &middot; Status: a numerically verified exploratory study, not validated empirical evidence. check_v6 passes 15 of 16 checks as published; the failed check is the robust pricing order check, and the fresh rerun position is stated in Chapter 7.</p>
+  <p>Mohamed Diallo &middot; Nile Delta Wheat Study &middot; Status: a numerically verified exploratory study, not validated empirical evidence. check_v6 passes 15 of 16 checks as published and check_v7 13 of 13; the failed check is the robust pricing order check. Fresh reruns on 6 to 7 December 2026 read 13 of 16 and 10 of 13; Chapter 7 states the position in full.</p>
 </footer>
 
 <script>
@@ -552,7 +565,7 @@
     canalG.setAttribute("id", "canalsG");
     canalG.style.opacity = "0";
     canalG.style.transition = RM ? "none" : "opacity .8s ease";
-    [["canal","#10243e",0.85,1.5,null],["drain","#7d8ea3",0.8,1.0,"4,3"]].forEach(function(spec){
+    [["canal","#7fb2dd",0.95,1.7,null],["drain","#7d8ea3",0.85,1.1,"4,3"]].forEach(function(spec){
       var p = document.createElementNS(NS, "path");
       p.setAttribute("d", d._canals[spec[0]]);
       p.setAttribute("stroke", spec[1]); p.setAttribute("stroke-opacity", spec[2]);
@@ -586,7 +599,7 @@
       valEls[g] = v;
     });
     var tb = document.getElementById("govtable");
-    GOVS.forEach(function(g){
+    if (tb && tb.children.length === 0) GOVS.forEach(function(g){
       var dd = d[g];
       var tr = document.createElement("tr");
       tr.innerHTML = "<td>" + g + "</td><td class='num'>" + fmt(dd.obs_ha) + "</td><td class='num'>" +
@@ -600,7 +613,8 @@
     if (!data) return;
     stageTitle.textContent = STAGE[i].t;
     stageSub.textContent = STAGE[i].s;
-    legend.style.visibility = (i === 1 || i === 3) ? "visible" : "hidden";
+    legend.style.visibility = (i >= 1) ? "visible" : "hidden";
+    document.getElementById("canalkey").style.display = (i === 2) ? "inline" : "none";
     canalG.style.opacity = (i === 2) ? "1" : "0";
     GOVS.forEach(function(g){
       var dd = data[g];
@@ -617,7 +631,7 @@
   if ("IntersectionObserver" in window){
     var so = new IntersectionObserver(function(es){
       es.forEach(function(e){ if (e.isIntersecting) setStage(parseInt(e.target.getAttribute("data-step"), 10)); });
-    }, {rootMargin: "-45% 0px -45% 0px"});
+    }, {rootMargin: "-38% 0px -38% 0px"});
     document.querySelectorAll("#mapscrolly .step").forEach(function(s){ so.observe(s); });
   }
 
@@ -625,13 +639,15 @@
   var btn3d = document.getElementById("open3d");
   var box3d = document.getElementById("map3d");
   var note3d = document.getElementById("map3dnote");
-  function fail3d(){ note3d.style.display = "block"; box3d.style.display = "none"; btn3d.setAttribute("aria-pressed", "false"); }
+  function fail3d(){ window.__mlLoading = false; note3d.style.display = "block"; box3d.style.display = "none"; btn3d.setAttribute("aria-pressed", "false"); btn3d.textContent = "Open the 3D view"; }
   if (btn3d){
     btn3d.addEventListener("click", function(){
       if (btn3d.getAttribute("aria-pressed") === "true"){ box3d.style.display = "none"; btn3d.setAttribute("aria-pressed", "false"); btn3d.textContent = "Open the 3D view"; return; }
       btn3d.setAttribute("aria-pressed", "true"); btn3d.textContent = "Close the 3D view";
       box3d.style.display = "block";
       if (window.__ml) { window.__ml.resize(); return; }
+      if (window.__mlLoading) return;
+      window.__mlLoading = true;
       var css = document.createElement("link");
       css.rel = "stylesheet"; css.href = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css";
       document.head.appendChild(css);
@@ -670,8 +686,11 @@
     high: "A high water year arrives. The winter plan still does not move; abundance cannot add wheat that was never planted. Stage two spends the surplus on summer planting and water allocation, where the extra supply earns its margin. A good year rewards the summer choices. It never rewards the winter promise, which was already fixed."
   };
   var note = document.getElementById("adaptnote");
+  var s2box = document.getElementById("stage2box");
+  var YEARFILL = { dry: "#f3e3c2", normal: "#e9f0e2", high: "#d9e9f6" };
   function setYear(y){
     note.textContent = NOTES[y];
+    if (s2box) s2box.setAttribute("fill", YEARFILL[y]);
     document.querySelectorAll(".yrbtn").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-yr") === y ? "true" : "false"); });
   }
   document.querySelectorAll(".yrbtn").forEach(function(b){ b.addEventListener("click", function(){ setYear(b.getAttribute("data-yr")); }); });
@@ -696,11 +715,13 @@
     out += "<text x='" + X(35) + "' y='322' text-anchor='end' font-size='13' fill='#555b63'>billion pounds</text>";
     rows.forEach(function(r, i){
       var y = 34 + i * 92;
+      out += "<g class='rungrow' data-rung='" + r[0].split(" ")[0] + "'>";
       out += "<text x='0' y='" + (y + 20) + "' font-size='16.5' font-weight='600' fill='#10243e'>" + r[0] + "</text>";
       out += "<rect x='" + X0 + "' y='" + y + "' width='" + (X(r[1].c) - X0) + "' height='26' fill='#10243e'/>";
       out += "<text x='" + (X(r[1].c) + 8) + "' y='" + (y + 19) + "' font-size='15.5' fill='#10243e'>" + r[1].c.toFixed(2) + " corrected</text>";
       out += "<rect x='" + X0 + "' y='" + (y + 32) + "' width='" + (X(r[1].p) - X0) + "' height='26' fill='#9db8d2'/>";
       out += "<text x='" + (X(r[1].p) + 8) + "' y='" + (y + 51) + "' font-size='15.5' fill='#33475e'>" + r[1].p.toFixed(2) + " published</text>";
+      out += "</g>";
     });
     out += "<text x='0' y='348' font-size='13.5' fill='#555b63'>Ceiling under the caps: 27.83 percent. A 30 percent guarantee cannot be held.</text>";
     s.innerHTML = out;
@@ -713,6 +734,7 @@
       " billion pounds on the corrected basis, " + d.p.toFixed(2) + " billion as published. Expected margin left: " +
       d.left + " billion on the corrected basis. Held in 2 of the 10 real years." + extra;
     document.querySelectorAll(".rungbtn").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-rung") === r ? "true" : "false"); });
+    document.querySelectorAll("#laddersvg .rungrow").forEach(function(g){ g.style.opacity = g.getAttribute("data-rung") === r ? "1" : "0.42"; });
   }
   document.querySelectorAll(".rungbtn").forEach(function(b){ b.addEventListener("click", function(){ setRung(b.getAttribute("data-rung")); }); });
   setRung("15");
@@ -731,6 +753,7 @@
       " million tonnes</b>, " + d.pct + " percent of the target, at a total programme cost of <b>" + d.cost +
       " billion pounds</b>, counting the wheat bought, the imports that cover the shortfall, and the cost of holding the stock.";
     pbar.style.width = d.pct + "%";
+    pbar.parentElement.setAttribute("aria-label", "Deliveries of " + d.t + " million tonnes against the 5.0 million tonne target, " + d.pct + " percent");
     document.querySelectorAll(".pricebtn").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-price") === p ? "true" : "false"); });
   }
   document.querySelectorAll(".pricebtn").forEach(function(b){ b.addEventListener("click", function(){ setPrice(b.getAttribute("data-price")); }); });
