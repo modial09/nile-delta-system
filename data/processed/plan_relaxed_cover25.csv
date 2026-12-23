@@ -7,9 +7,9 @@ winter,Sharkia,Wheat,all,0,0.25
 winter,Sharkia,Sugar beet,all,0,0.25
 winter,Sharkia,Potatoes_winter,all,293888.53000000003,0.25
 winter,Sharkia,Berseem,all,0,0.25
-winter,Dakahlia,Wheat,all,218983.54000000001,0.25
+winter,Dakahlia,Wheat,all,219607.79000000001,0.25
 winter,Dakahlia,Sugar beet,all,0,0.25
-winter,Dakahlia,Potatoes_winter,all,993.74760000000003,0.25
+winter,Dakahlia,Potatoes_winter,all,369.49664000000001,0.25
 winter,Dakahlia,Berseem,all,0,0.25
 winter,Kafr El Sheikh,Wheat,all,0,0.25
 winter,Kafr El Sheikh,Sugar beet,all,0,0.25
@@ -139,15 +139,15 @@ summer,Dakahlia,Maize_summer,normal_high,0,0.25
 summer,Dakahlia,Maize_summer,high_dry,0,0.25
 summer,Dakahlia,Maize_summer,high_normal,0,0.25
 summer,Dakahlia,Maize_summer,high_high,0,0.25
-summer,Dakahlia,Potatoes_summer,low_dry,31049.561000000002,0.25
-summer,Dakahlia,Potatoes_summer,low_normal,81418.505000000005,0.25
-summer,Dakahlia,Potatoes_summer,low_high,120568.61,0.25
-summer,Dakahlia,Potatoes_summer,normal_dry,48415.197999999997,0.25
-summer,Dakahlia,Potatoes_summer,normal_normal,98784.142000000007,0.25
-summer,Dakahlia,Potatoes_summer,normal_high,120568.61,0.25
-summer,Dakahlia,Potatoes_summer,high_dry,71569.381999999998,0.25
-summer,Dakahlia,Potatoes_summer,high_normal,120568.61,0.25
-summer,Dakahlia,Potatoes_summer,high_high,120568.61,0.25
+summer,Dakahlia,Potatoes_summer,low_dry,30943.199000000001,0.25
+summer,Dakahlia,Potatoes_summer,low_normal,81312.142999999996,0.25
+summer,Dakahlia,Potatoes_summer,low_high,120462.25,0.25
+summer,Dakahlia,Potatoes_summer,normal_dry,48308.837,0.25
+summer,Dakahlia,Potatoes_summer,normal_normal,98677.781000000003,0.25
+summer,Dakahlia,Potatoes_summer,normal_high,120462.25,0.25
+summer,Dakahlia,Potatoes_summer,high_dry,71463.020000000004,0.25
+summer,Dakahlia,Potatoes_summer,high_normal,120462.25,0.25
+summer,Dakahlia,Potatoes_summer,high_high,120462.25,0.25
 nili,Dakahlia,Maize_nili,low_dry,0,0.25
 nili,Dakahlia,Maize_nili,low_normal,0,0.25
 nili,Dakahlia,Maize_nili,low_high,0,0.25
@@ -319,13 +319,13 @@ summer,Qalyubia,Maize_summer,normal_high,0,0.25
 summer,Qalyubia,Maize_summer,high_dry,0,0.25
 summer,Qalyubia,Maize_summer,high_normal,0,0.25
 summer,Qalyubia,Maize_summer,high_high,0,0.25
-summer,Qalyubia,Potatoes_summer,low_dry,22104.142,0.25
-summer,Qalyubia,Potatoes_summer,low_normal,34513.334999999999,0.25
+summer,Qalyubia,Potatoes_summer,low_dry,22585.974999999999,0.25
+summer,Qalyubia,Potatoes_summer,low_normal,34995.167000000001,0.25
 summer,Qalyubia,Potatoes_summer,low_high,43231.502,0.25
-summer,Qalyubia,Potatoes_summer,normal_dry,26382.444,0.25
-summer,Qalyubia,Potatoes_summer,normal_normal,38791.635999999999,0.25
+summer,Qalyubia,Potatoes_summer,normal_dry,26864.276000000002,0.25
+summer,Qalyubia,Potatoes_summer,normal_normal,39273.468999999997,0.25
 summer,Qalyubia,Potatoes_summer,normal_high,43231.502,0.25
-summer,Qalyubia,Potatoes_summer,high_dry,32086.846000000001,0.25
+summer,Qalyubia,Potatoes_summer,high_dry,32568.679,0.25
 summer,Qalyubia,Potatoes_summer,high_normal,43231.502,0.25
 summer,Qalyubia,Potatoes_summer,high_high,43231.502,0.25
 nili,Qalyubia,Maize_nili,low_dry,0,0.25
@@ -366,13 +366,13 @@ summer,Damietta,Maize_summer,high_normal,0,0.25
 summer,Damietta,Maize_summer,high_high,0,0.25
 summer,Damietta,Potatoes_summer,low_dry,12354.775,0.25
 summer,Damietta,Potatoes_summer,low_normal,21136.185000000001,0.25
-summer,Damietta,Potatoes_summer,low_high,28919.392,0.25
+summer,Damietta,Potatoes_summer,low_high,27961.682000000001,0.25
 summer,Damietta,Potatoes_summer,normal_dry,15382.331,0.25
 summer,Damietta,Potatoes_summer,normal_normal,24163.741000000002,0.25
-summer,Damietta,Potatoes_summer,normal_high,28919.392,0.25
+summer,Damietta,Potatoes_summer,normal_high,27961.682000000001,0.25
 summer,Damietta,Potatoes_summer,high_dry,19419.072,0.25
-summer,Damietta,Potatoes_summer,high_normal,28919.392,0.25
-summer,Damietta,Potatoes_summer,high_high,28919.392,0.25
+summer,Damietta,Potatoes_summer,high_normal,27961.682000000001,0.25
+summer,Damietta,Potatoes_summer,high_high,27961.682000000001,0.25
 nili,Damietta,Maize_nili,low_dry,0,0.25
 nili,Damietta,Maize_nili,low_normal,0,0.25
 nili,Damietta,Maize_nili,low_high,0,0.25

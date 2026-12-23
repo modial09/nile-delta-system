@@ -1,0 +1,224 @@
+{
+ "0.15": {
+  "water_duals_per_1000_m3": {
+   "Beheira": {
+    "max_over_scenarios": 1367.371,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 852.1358760625
+   },
+   "Sharkia": {
+    "max_over_scenarios": 1891.5851,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 925.693725125
+   },
+   "Dakahlia": {
+    "max_over_scenarios": 1767.1352,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 1010.5508042916666
+   },
+   "Kafr El Sheikh": {
+    "max_over_scenarios": 2055.3423,
+    "binding_scenarios": 26,
+    "probability_weighted_mean": 968.4194744875
+   },
+   "Gharbia": {
+    "max_over_scenarios": 1868.0256,
+    "binding_scenarios": 25,
+    "probability_weighted_mean": 827.5866554999999
+   },
+   "Menoufia": {
+    "max_over_scenarios": 1552.2758,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 951.1607550416666
+   },
+   "Qalyubia": {
+    "max_over_scenarios": 1852.0421,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 939.431372
+   },
+   "Damietta": {
+    "max_over_scenarios": 1900.0746,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 954.3512951666667
+   }
+  },
+  "floor_shadow_cost_per_tonne": 5993.7202480000005,
+  "floor_duals_by_scenario_raw": {
+   "low_dry_low": -0.0,
+   "low_dry_expected": -0.0,
+   "low_dry_high": -0.0,
+   "low_normal_low": -5975.8967,
+   "low_normal_expected": -0.0,
+   "low_normal_high": -0.0,
+   "low_high_low": -0.0,
+   "low_high_expected": -0.0,
+   "low_high_high": -0.0,
+   "normal_dry_low": -0.0,
+   "normal_dry_expected": -0.0,
+   "normal_dry_high": -0.0,
+   "normal_normal_low": -0.0,
+   "normal_normal_expected": -0.0,
+   "normal_normal_high": -0.0,
+   "normal_high_low": -0.0,
+   "normal_high_expected": -0.0,
+   "normal_high_high": -0.0,
+   "high_dry_low": -17.823548,
+   "high_dry_expected": -0.0,
+   "high_dry_high": -0.0,
+   "high_normal_low": -0.0,
+   "high_normal_expected": -0.0,
+   "high_normal_high": -0.0,
+   "high_high_low": -0.0,
+   "high_high_expected": -0.0,
+   "high_high_high": -0.0
+  }
+ },
+ "0.20": {
+  "water_duals_per_1000_m3": {
+   "Beheira": {
+    "max_over_scenarios": 1404.4446,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 845.1165428333334
+   },
+   "Sharkia": {
+    "max_over_scenarios": 1694.3948,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 904.1815242083334
+   },
+   "Dakahlia": {
+    "max_over_scenarios": 1797.4984,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 1088.911378625
+   },
+   "Kafr El Sheikh": {
+    "max_over_scenarios": 1719.1697,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 1012.4809943749999
+   },
+   "Gharbia": {
+    "max_over_scenarios": 1771.5636,
+    "binding_scenarios": 26,
+    "probability_weighted_mean": 802.03517275
+   },
+   "Menoufia": {
+    "max_over_scenarios": 1921.7098,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 946.1853969583333
+   },
+   "Qalyubia": {
+    "max_over_scenarios": 1403.4274,
+    "binding_scenarios": 26,
+    "probability_weighted_mean": 920.291433375
+   },
+   "Damietta": {
+    "max_over_scenarios": 1606.4289,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 957.4634301666666
+   }
+  },
+  "floor_shadow_cost_per_tonne": 7466.237857,
+  "floor_duals_by_scenario_raw": {
+   "low_dry_low": -83.021157,
+   "low_dry_expected": -168.99016,
+   "low_dry_high": -0.0,
+   "low_normal_low": -0.0,
+   "low_normal_expected": -0.0,
+   "low_normal_high": -0.0,
+   "low_high_low": -0.0,
+   "low_high_expected": -0.0,
+   "low_high_high": -0.0,
+   "normal_dry_low": -33.21354,
+   "normal_dry_expected": -0.0,
+   "normal_dry_high": -0.0,
+   "normal_normal_low": -0.0,
+   "normal_normal_expected": -0.0,
+   "normal_normal_high": -0.0,
+   "normal_high_low": -0.0,
+   "normal_high_expected": -0.0,
+   "normal_high_high": -0.0,
+   "high_dry_low": -7181.013,
+   "high_dry_expected": -0.0,
+   "high_dry_high": -0.0,
+   "high_normal_low": -0.0,
+   "high_normal_expected": -0.0,
+   "high_normal_high": -0.0,
+   "high_high_low": -0.0,
+   "high_high_expected": -0.0,
+   "high_high_high": -0.0
+  }
+ },
+ "0.25": {
+  "water_duals_per_1000_m3": {
+   "Beheira": {
+    "max_over_scenarios": 1367.371,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 851.27045175
+   },
+   "Sharkia": {
+    "max_over_scenarios": 1694.3948,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 834.4587379999999
+   },
+   "Dakahlia": {
+    "max_over_scenarios": 2106.9492,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 1090.7049922916667
+   },
+   "Kafr El Sheikh": {
+    "max_over_scenarios": 2229.3593,
+    "binding_scenarios": 26,
+    "probability_weighted_mean": 1160.7955024999999
+   },
+   "Gharbia": {
+    "max_over_scenarios": 1351.1918,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 796.841172625
+   },
+   "Menoufia": {
+    "max_over_scenarios": 1996.3629,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 971.6749504999999
+   },
+   "Qalyubia": {
+    "max_over_scenarios": 2315.0526,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 974.6970688724999
+   },
+   "Damietta": {
+    "max_over_scenarios": 1900.0746,
+    "binding_scenarios": 27,
+    "probability_weighted_mean": 951.4504905416667
+   }
+  },
+  "floor_shadow_cost_per_tonne": 9895.219048,
+  "floor_duals_by_scenario_raw": {
+   "low_dry_low": -9119.5414,
+   "low_dry_expected": -168.99016,
+   "low_dry_high": -51.332427,
+   "low_normal_low": -0.0,
+   "low_normal_expected": -0.0,
+   "low_normal_high": -0.0,
+   "low_high_low": -0.0,
+   "low_high_expected": -0.0,
+   "low_high_high": -0.0,
+   "normal_dry_low": -83.021157,
+   "normal_dry_expected": -168.99016,
+   "normal_dry_high": -51.332427,
+   "normal_normal_low": -0.0,
+   "normal_normal_expected": -0.0,
+   "normal_normal_high": -0.0,
+   "normal_high_low": -0.0,
+   "normal_high_expected": -0.0,
+   "normal_high_high": -0.0,
+   "high_dry_low": -83.021157,
+   "high_dry_expected": -168.99016,
+   "high_dry_high": -0.0,
+   "high_normal_low": -0.0,
+   "high_normal_expected": -0.0,
+   "high_normal_high": -0.0,
+   "high_high_low": -0.0,
+   "high_high_expected": -0.0,
+   "high_high_high": -0.0
+  }
+ }
+}

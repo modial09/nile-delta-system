@@ -1,0 +1,32 @@
+{
+ "ceiling_caps_primary_split": 0.2781176601941747,
+ "ceiling_caps_winter_first_split": 0.2781176601941747,
+ "frontier_caps_primary_split": {
+  "0.00": {
+   "margin": 280360366888.08356,
+   "cvar": 244896386018.31296,
+   "wheat_min": 661823.1428386308,
+   "wheat_expected": 667365.1099916412
+  },
+  "0.20": {
+   "margin": 266879643181.53772,
+   "cvar": 229735579981.3334,
+   "wheat_min": 4119999.9818257443,
+   "wheat_expected": 4151050.000129374
+  }
+ },
+ "frontier_caps_winter_first_split": {
+  "0.00": {
+   "margin": 280360366888.08356,
+   "cvar": 244896386018.31296,
+   "wheat_min": 661823.1428386308,
+   "wheat_expected": 667365.1099916412
+  },
+  "0.20": {
+   "margin": 266720560940.81625,
+   "cvar": 229649898280.94818,
+   "wheat_min": 4119999.9864818114,
+   "wheat_expected": 4151050.0048134844
+  }
+ }
+}

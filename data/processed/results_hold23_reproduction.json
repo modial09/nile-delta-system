@@ -1,0 +1,20 @@
+{
+ "cover": 0.23,
+ "guarantee_cost_pounds": 18415726381.767914,
+ "backtest_holds": 2,
+ "min_capacity_t": 4363419.9,
+ "min_capacity_cover": 0.21181650000000002,
+ "capacity_ratio_vs_cover25": [
+  0.9199999830889712,
+  0.9199999943963137,
+  0.9199999938092082,
+  0.9199999839758721,
+  0.9199999934669206,
+  0.920000012507356,
+  0.9199999953506706,
+  0.92,
+  0.9200000015666078,
+  0.9200000062656912
+ ],
+ "note": "Recomputed 23 December 2026 in the reconciliation with allocation_model.frontier and methods.replay_year; the script that produced the original results_hold23.json is not in the repository."
+}

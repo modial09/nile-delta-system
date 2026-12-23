@@ -1,9 +1,4 @@
 {
- "entry_threshold": {
-  "blended_price_t": 19026.74053030303,
-  "state_price_t": 20398.184334979414,
-  "state_price_ardeb": 3059.727650246912
- },
  "response": {
   "central": {
    "intercept": 0.26106409007131026,
@@ -14,8 +9,8 @@
    "slope": 0.1351374153500272
   },
   "high": {
-   "intercept": 0.24644238675848998,
-   "slope": 0.19889355770857006
+   "intercept": 0.4001279885379551,
+   "slope": 0.02141388039491335
   },
   "se_intercept": 0.02857623060664258,
   "se_slope": 0.03309756650531574,
@@ -30,44 +25,44 @@
   },
   "validation": {
    "2025": {
-    "ratio": 0.8197528378007596,
-    "predicted_share": 0.39897519386458696,
+    "ratio": 0.6077692077871658,
+    "predicted_share": 0.36331213171562027,
     "actual_share": 0.4301
    },
    "2026": {
-    "ratio": 0.9315372902771238,
-    "predicted_share": 0.41778124919865756,
+    "ratio": 0.6906468081950519,
+    "predicted_share": 0.3772550433164553,
     "actual_share": 0.4804
    }
   }
  },
- "pattern_floor_cover": 0.22382064563106796,
+ "pattern_floor_cover": 0.22364219417475728,
  "grid": {
   "2200": {
    "ardeb": 2200,
    "price_t": 14666.666666666668,
-   "ratio": 0.8197526514933388,
-   "share_low": 0.40009487576328073,
-   "share_central": 0.3989751625211614,
-   "share_high": 0.4094859080550337,
-   "delivered_t": 4069546.6577158463,
-   "delivered_low_t": 4080967.7327854633,
-   "delivered_high_t": 4176756.262161344,
-   "cover": 0.19755080862698282,
-   "months": 2.370609703523794,
+   "ratio": 0.6077690696578318,
+   "share_low": 0.3714479624173893,
+   "share_central": 0.3633121084774343,
+   "share_high": 0.4131426827033357,
+   "delivered_t": 3705783.5064698295,
+   "delivered_low_t": 3788769.216657371,
+   "delivered_high_t": 4214055.363574024,
+   "cover": 0.17989240322669076,
+   "months": 2.158708838720289,
    "finance": {
-    "bill": 59686684313.16575,
-    "gap_t": 930453.3422841537,
-    "gap_cost": 16090562261.45544,
-    "carrying": 7438226946.602854,
-    "total": 83215473521.22404
+    "bill": 54351491428.22417,
+    "gap_t": 1294216.4935301705,
+    "gap_cost": 22381209376.740623,
+    "carrying": 6773348742.380967,
+    "total": 83506049547.34575
    },
-   "total_low_curve": 83206350303.00801,
-   "total_high_curve": 83129833893.58408,
+   "total_low_curve": 83439760101.01624,
+   "total_high_curve": 83100039164.1584,
    "step_cost_per_extra_tonne": null,
    "extrapolated": false,
    "free": {
-    "margin": 221699177649.90744,
+    "margin": 279669868415.7241,
     "wheat_area_ha": 0.0,
     "wheat_expected_t": 0.0,
     "planted": {
@@ -76,56 +71,56 @@
      "Potatoes_winter": 251487.054,
      "Berseem": 502974.112,
      "Rice": 0.0,
-     "Maize_summer": 164291.74755,
+     "Maize_summer": 265083.53447,
      "Potatoes_summer": 251487.054,
-     "Maize_nili": 197591.580455,
-     "Potatoes_nili": 215958.90959999998
+     "Maize_nili": 249952.66317999997,
+     "Potatoes_nili": 0.0
     }
    },
    "floor": {
-    "margin": 191490439607.90204,
-    "wheat_area_ha": 670547.5427999999,
-    "wheat_expected_t": 4654406.723453203,
+    "margin": 246710693008.66513,
+    "wheat_area_ha": 670777.279,
+    "wheat_expected_t": 4638257.218813504,
     "planted": {
-     "Wheat": 670547.5427999999,
+     "Wheat": 670777.279,
      "Sugar beet": 0.0,
-     "Potatoes_winter": 186291.251,
-     "Berseem": 402652.5763,
+     "Potatoes_winter": 141188.04,
+     "Berseem": 440352.155,
      "Rice": 0.0,
-     "Maize_summer": 47134.41858,
-     "Potatoes_summer": 250099.259,
-     "Maize_nili": 62519.505753,
-     "Potatoes_nili": 166242.236885
+     "Maize_summer": 119703.18974999999,
+     "Potatoes_summer": 245829.47209999998,
+     "Maize_nili": 97732.072684,
+     "Potatoes_nili": 0.0
     }
    },
-   "guarantee_cost_at_price": 30208738042.0054,
-   "plan_deliveries_t": 1856992.678929328
+   "guarantee_cost_at_price": 32959175407.05899,
+   "plan_deliveries_t": 1685135.0098278145
   },
   "2350": {
    "ardeb": 2350,
    "price_t": 15666.666666666668,
-   "ratio": 0.875644877731521,
-   "share_low": 0.40764800675526763,
-   "share_central": 0.4083781901881967,
-   "share_high": 0.420602511779798,
-   "delivered_t": 4165457.5399196064,
-   "delivered_low_t": 4158009.66890373,
-   "delivered_high_t": 4290145.620153939,
-   "cover": 0.2022066766951265,
-   "months": 2.4264801203415183,
+   "ratio": 0.6492078698617748,
+   "share_low": 0.3770478947721564,
+   "share_central": 0.3702835642778518,
+   "share_high": 0.41403004821461165,
+   "delivered_t": 3776892.3556340886,
+   "delivered_low_t": 3845888.526675995,
+   "delivered_high_t": 4223106.491789039,
+   "cover": 0.1833442891084509,
+   "months": 2.200131469301411,
    "finance": {
-    "bill": 65258834792.07384,
-    "gap_t": 834542.4600803936,
-    "gap_cost": 14431951397.785267,
-    "carrying": 8047432552.816907,
-    "total": 87738218742.67601
+    "bill": 59171313571.60072,
+    "gap_t": 1223107.6443659114,
+    "gap_cost": 21151506270.930794,
+    "carrying": 7296746203.731969,
+    "total": 87619566046.26349
    },
-   "total_low_curve": 87735944452.5072,
-   "total_high_curve": 87776293633.39867,
-   "step_cost_per_extra_tonne": 47155.70451998882,
+   "total_low_curve": 87640634793.71526,
+   "total_high_curve": 87755822490.67325,
+   "step_cost_per_extra_tonne": 57848.16583679549,
    "extrapolated": false,
    "free": {
-    "margin": 221699177649.90744,
+    "margin": 279669868415.7241,
     "wheat_area_ha": 0.0,
     "wheat_expected_t": 0.0,
     "planted": {
@@ -134,56 +129,56 @@
      "Potatoes_winter": 251487.054,
      "Berseem": 502974.112,
      "Rice": 0.0,
-     "Maize_summer": 164291.74755,
+     "Maize_summer": 265083.53447,
      "Potatoes_summer": 251487.054,
-     "Maize_nili": 197591.580455,
-     "Potatoes_nili": 215958.90959999998
+     "Maize_nili": 249952.66317999997,
+     "Potatoes_nili": 0.0
     }
    },
    "floor": {
-    "margin": 193241911594.5453,
-    "wheat_area_ha": 670547.5427999999,
-    "wheat_expected_t": 4654406.723453203,
+    "margin": 248114692467.3931,
+    "wheat_area_ha": 670777.279,
+    "wheat_expected_t": 4638257.218813504,
     "planted": {
-     "Wheat": 670547.5427999999,
+     "Wheat": 670777.279,
      "Sugar beet": 0.0,
-     "Potatoes_winter": 186291.251,
-     "Berseem": 402652.5763,
+     "Potatoes_winter": 141188.04,
+     "Berseem": 440352.155,
      "Rice": 0.0,
-     "Maize_summer": 47134.41858,
-     "Potatoes_summer": 250099.259,
-     "Maize_nili": 62519.505753,
-     "Potatoes_nili": 166242.236885
+     "Maize_summer": 119703.18974999999,
+     "Potatoes_summer": 245829.47209999998,
+     "Maize_nili": 97732.072684,
+     "Potatoes_nili": 0.0
     }
    },
-   "guarantee_cost_at_price": 28457266055.362152,
-   "plan_deliveries_t": 1900758.1941235936
+   "guarantee_cost_at_price": 31555175948.331024,
+   "plan_deliveries_t": 1717470.4150197404
   },
   "2500": {
    "ardeb": 2500,
    "price_t": 16666.666666666668,
-   "ratio": 0.9315371039697031,
-   "share_low": 0.41520113774725453,
-   "share_central": 0.41778121785523203,
-   "share_high": 0.4317191155045623,
-   "delivered_t": 4261368.422123367,
-   "delivered_low_t": 4235051.605021996,
-   "delivered_high_t": 4403534.978146535,
-   "cover": 0.20686254476327023,
-   "months": 2.4823505371592427,
+   "ratio": 0.6906466700657179,
+   "share_low": 0.3826478271269234,
+   "share_central": 0.3772550200782694,
+   "share_high": 0.4149174137258876,
+   "delivered_t": 3848001.204798348,
+   "delivered_low_t": 3903007.8366946187,
+   "delivered_high_t": 4232157.620004053,
+   "cover": 0.18679617499021106,
+   "months": 2.2415540998825327,
    "finance": {
-    "bill": 71022807035.38945,
-    "gap_t": 738631.577876633,
-    "gap_cost": 12773340534.115086,
-    "carrying": 8676619592.823412,
-    "total": 92472767162.32794
+    "bill": 64133353413.3058,
+    "gap_t": 1151998.7952016522,
+    "gap_cost": 19921803165.12097,
+    "carrying": 7834958008.658859,
+    "total": 91890114587.08563
    },
-   "total_low_curve": 92435672877.60086,
-   "total_high_curve": 92673154872.11362,
-   "step_cost_per_extra_tonne": 49364.037853321875,
+   "total_low_curve": 91967647962.70541,
+   "total_high_curve": 92431593725.32962,
+   "step_cost_per_extra_tonne": 60056.499170128795,
    "extrapolated": false,
    "free": {
-    "margin": 221699177649.90744,
+    "margin": 279669868415.7241,
     "wheat_area_ha": 0.0,
     "wheat_expected_t": 0.0,
     "planted": {
@@ -192,56 +187,56 @@
      "Potatoes_winter": 251487.054,
      "Berseem": 502974.112,
      "Rice": 0.0,
-     "Maize_summer": 164291.74755,
+     "Maize_summer": 265083.53447,
      "Potatoes_summer": 251487.054,
-     "Maize_nili": 197591.580455,
-     "Potatoes_nili": 215958.90959999998
+     "Maize_nili": 249952.66317999997,
+     "Potatoes_nili": 0.0
     }
    },
    "floor": {
-    "margin": 195080914611.57706,
-    "wheat_area_ha": 670547.5427999999,
-    "wheat_expected_t": 4654406.723453203,
+    "margin": 249583362736.50494,
+    "wheat_area_ha": 670777.279,
+    "wheat_expected_t": 4638257.218813504,
     "planted": {
-     "Wheat": 670547.5427999999,
+     "Wheat": 670777.279,
      "Sugar beet": 0.0,
-     "Potatoes_winter": 186291.251,
-     "Berseem": 402652.5763,
+     "Potatoes_winter": 141188.04,
+     "Berseem": 440352.155,
      "Rice": 0.0,
-     "Maize_summer": 47134.41858,
-     "Potatoes_summer": 250099.259,
-     "Maize_nili": 62519.505753,
-     "Potatoes_nili": 166242.236885
+     "Maize_summer": 119703.18974999999,
+     "Potatoes_summer": 245829.47209999998,
+     "Maize_nili": 97732.072684,
+     "Potatoes_nili": 0.0
     }
    },
-   "guarantee_cost_at_price": 26618263038.330383,
-   "plan_deliveries_t": 1944523.7093178595
+   "guarantee_cost_at_price": 30086505679.219177,
+   "plan_deliveries_t": 1749805.8202116664
   },
   "2650": {
    "ardeb": 2650,
    "price_t": 17666.666666666668,
-   "ratio": 0.9874293302078854,
-   "share_low": 0.4227542687392415,
-   "share_central": 0.4271842455222673,
-   "share_high": 0.44283571922932674,
-   "delivered_t": 4357279.304327127,
-   "delivered_low_t": 4312093.541140263,
-   "delivered_high_t": 4516924.336139133,
-   "cover": 0.2115184128314139,
-   "months": 2.5382209539769667,
+   "ratio": 0.732085470269661,
+   "share_low": 0.38824775948169044,
+   "share_central": 0.3842264758786869,
+   "share_high": 0.4158047792371635,
+   "delivered_t": 3919110.0539626065,
+   "delivered_low_t": 3960127.1467132424,
+   "delivered_high_t": 4241208.748219068,
+   "cover": 0.1902480608719712,
+   "months": 2.282976730463654,
    "finance": {
-    "bill": 76978601043.11258,
-    "gap_t": 642720.6956728734,
-    "gap_cost": 11114729670.444918,
-    "carrying": 9325788066.622366,
-    "total": 97419118780.17986
+    "bill": 69237610953.33939,
+    "gap_t": 1080889.9460373935,
+    "gap_cost": 18692100059.311157,
+    "carrying": 8387984157.161636,
+    "total": 96317695169.81218
    },
-   "total_low_curve": 97305535578.28906,
-   "total_high_curve": 97820417609.72887,
-   "step_cost_per_extra_tonne": 51572.37118665582,
+   "total_low_curve": 96420799607.98671,
+   "total_high_curve": 97127352868.12746,
+   "step_cost_per_extra_tonne": 62264.83250346251,
    "extrapolated": false,
    "free": {
-    "margin": 221699177649.90744,
+    "margin": 279669868415.7241,
     "wheat_area_ha": 0.0,
     "wheat_expected_t": 0.0,
     "planted": {
@@ -250,56 +245,56 @@
      "Potatoes_winter": 251487.054,
      "Berseem": 502974.112,
      "Rice": 0.0,
-     "Maize_summer": 164291.74755,
+     "Maize_summer": 265083.53447,
      "Potatoes_summer": 251487.054,
-     "Maize_nili": 197591.580455,
-     "Potatoes_nili": 215958.90959999998
+     "Maize_nili": 249952.66317999997,
+     "Potatoes_nili": 0.0
     }
    },
    "floor": {
-    "margin": 197007448658.99738,
-    "wheat_area_ha": 670547.5427999999,
-    "wheat_expected_t": 4654406.723453203,
+    "margin": 251116703816.00064,
+    "wheat_area_ha": 670777.279,
+    "wheat_expected_t": 4638257.218813504,
     "planted": {
-     "Wheat": 670547.5427999999,
+     "Wheat": 670777.279,
      "Sugar beet": 0.0,
-     "Potatoes_winter": 186291.251,
-     "Berseem": 402652.5763,
+     "Potatoes_winter": 141188.04,
+     "Berseem": 440352.155,
      "Rice": 0.0,
-     "Maize_summer": 47134.41858,
-     "Potatoes_summer": 250099.259,
-     "Maize_nili": 62519.505753,
-     "Potatoes_nili": 166242.236885
+     "Maize_summer": 119703.18974999999,
+     "Potatoes_summer": 245829.47209999998,
+     "Maize_nili": 97732.072684,
+     "Potatoes_nili": 0.0
     }
    },
-   "guarantee_cost_at_price": 24691728990.910065,
-   "plan_deliveries_t": 1988289.224512125
+   "guarantee_cost_at_price": 28553164599.72348,
+   "plan_deliveries_t": 1782141.2254035922
   },
   "2800": {
    "ardeb": 2800,
    "price_t": 18666.666666666668,
-   "ratio": 1.0433215564460676,
-   "share_low": 0.4303073997312284,
-   "share_central": 0.4365872731893026,
-   "share_high": 0.45395232295409105,
-   "delivered_t": 4453190.186530887,
-   "delivered_low_t": 4389135.4772585295,
-   "delivered_high_t": 4630313.694131728,
-   "cover": 0.21617428089955762,
-   "months": 2.5940913707946915,
+   "ratio": 0.7735242704736041,
+   "share_low": 0.3938476918364575,
+   "share_central": 0.39119793167910444,
+   "share_high": 0.41669214474843946,
+   "delivered_t": 3990218.903126865,
+   "delivered_low_t": 4017246.4567318666,
+   "delivered_high_t": 4250259.876434082,
+   "cover": 0.1936999467537313,
+   "months": 2.3243993610447755,
    "finance": {
-    "bill": 83126216815.24323,
-    "gap_t": 546809.8134691129,
-    "gap_cost": 9456118806.774736,
-    "carrying": 9994937974.213768,
-    "total": 102577273596.23172
+    "bill": 74484086191.70149,
+    "gap_t": 1009781.0968731348,
+    "gap_cost": 17462396953.50134,
+    "carrying": 8955824649.240297,
+    "total": 100902307794.44313
    },
-   "total_low_curve": 102345532554.57175,
-   "total_high_curve": 103218081846.24443,
-   "step_cost_per_extra_tonne": 53780.704519988445,
-   "extrapolated": true,
+   "total_low_curve": 101000089729.55913,
+   "total_high_curve": 101843099919.06679,
+   "step_cost_per_extra_tonne": 64473.16583679583,
+   "extrapolated": false,
    "free": {
-    "margin": 221699177649.90744,
+    "margin": 279669868415.7241,
     "wheat_area_ha": 0.0,
     "wheat_expected_t": 0.0,
     "planted": {
@@ -308,204 +303,204 @@
      "Potatoes_winter": 251487.054,
      "Berseem": 502974.112,
      "Rice": 0.0,
-     "Maize_summer": 164291.74755,
+     "Maize_summer": 265083.53447,
      "Potatoes_summer": 251487.054,
-     "Maize_nili": 197591.580455,
-     "Potatoes_nili": 215958.90959999998
+     "Maize_nili": 249952.66317999997,
+     "Potatoes_nili": 0.0
     }
    },
    "floor": {
-    "margin": 199021517140.85855,
-    "wheat_area_ha": 670539.0298,
-    "wheat_expected_t": 4654425.941974447,
+    "margin": 252714715705.88016,
+    "wheat_area_ha": 670777.279,
+    "wheat_expected_t": 4638257.218813504,
     "planted": {
-     "Wheat": 670539.0298,
+     "Wheat": 670777.279,
      "Sugar beet": 0.0,
-     "Potatoes_winter": 186188.652,
-     "Berseem": 402652.5763,
+     "Potatoes_winter": 141188.04,
+     "Berseem": 440352.155,
      "Rice": 0.0,
-     "Maize_summer": 47128.06923,
-     "Potatoes_summer": 250097.5109,
-     "Maize_nili": 62550.156553,
-     "Potatoes_nili": 166263.92495
+     "Maize_summer": 119703.18974999999,
+     "Potatoes_summer": 245829.47209999998,
+     "Maize_nili": 97732.072684,
+     "Potatoes_nili": 0.0
     }
    },
-   "guarantee_cost_at_price": 22677660509.04889,
-   "plan_deliveries_t": 2032063.1302681752
+   "guarantee_cost_at_price": 26955152709.843964,
+   "plan_deliveries_t": 1814476.630595518
   },
   "3000": {
    "ardeb": 3000,
    "price_t": 20000.0,
-   "ratio": 1.1178445247636437,
-   "share_low": 0.4403782410538776,
-   "share_central": 0.44912464341201636,
-   "share_high": 0.46877446125377686,
-   "delivered_t": 4581071.362802567,
-   "delivered_low_t": 4491858.058749551,
-   "delivered_high_t": 4781499.5047885245,
-   "cover": 0.22238210499041589,
-   "months": 2.66858525988499,
+   "ratio": 0.8287760040788614,
+   "share_low": 0.40131426830948025,
+   "share_central": 0.40049320607966116,
+   "share_high": 0.41787529876347407,
+   "delivered_t": 4085030.702012544,
+   "delivered_low_t": 4093405.5367566985,
+   "delivered_high_t": 4262328.047387435,
+   "cover": 0.19830246126274487,
+   "months": 2.379629535152938,
    "finance": {
-    "bill": 91621427256.05135,
-    "gap_t": 418928.63719743304,
-    "gap_cost": 7244637655.214509,
-    "carrying": 10918220081.346119,
-    "total": 109784284992.61197
+    "bill": 81700614040.25089,
+    "gap_t": 914969.297987456,
+    "gap_cost": 15822792812.421572,
+    "carrying": 9735989839.796564,
+    "total": 107259396692.46902
    },
-   "total_low_curve": 109330181840.5401,
-   "total_high_curve": 110804480937.66565,
-   "step_cost_per_extra_tonne": 56357.093408877976,
-   "extrapolated": true,
+   "total_low_curve": 107302025299.21967,
+   "total_high_curve": 108161854955.206,
+   "step_cost_per_extra_tonne": 67049.55472568424,
+   "extrapolated": false,
    "free": {
-    "margin": 221699212867.5793,
-    "wheat_area_ha": 22920.705,
-    "wheat_expected_t": 169948.9865175415,
+    "margin": 279669868415.7241,
+    "wheat_area_ha": 0.0,
+    "wheat_expected_t": 0.0,
     "planted": {
-     "Wheat": 22920.705,
+     "Wheat": 0.0,
      "Sugar beet": 0.0,
      "Potatoes_winter": 251487.054,
      "Berseem": 502974.112,
      "Rice": 0.0,
-     "Maize_summer": 151665.03775,
+     "Maize_summer": 265083.53447,
      "Potatoes_summer": 251487.054,
-     "Maize_nili": 197591.580455,
-     "Potatoes_nili": 215958.90959999998
+     "Maize_nili": 249952.66317999997,
+     "Potatoes_nili": 0.0
     }
    },
    "floor": {
-    "margin": 201843108127.3992,
-    "wheat_area_ha": 670539.0298,
-    "wheat_expected_t": 4654425.941974447,
+    "margin": 254945997264.09442,
+    "wheat_area_ha": 670777.279,
+    "wheat_expected_t": 4638257.218813504,
     "planted": {
-     "Wheat": 670539.0298,
+     "Wheat": 670777.279,
      "Sugar beet": 0.0,
-     "Potatoes_winter": 186188.652,
-     "Berseem": 402652.5763,
+     "Potatoes_winter": 141188.04,
+     "Berseem": 440352.155,
      "Rice": 0.0,
-     "Maize_summer": 47128.06923,
-     "Potatoes_summer": 250097.5109,
-     "Maize_nili": 62550.156553,
-     "Potatoes_nili": 166263.92495
+     "Maize_summer": 119703.18974999999,
+     "Potatoes_summer": 245829.47209999998,
+     "Maize_nili": 97732.072684,
+     "Potatoes_nili": 0.0
     }
    },
-   "guarantee_cost_at_price": 19856104740.180115,
-   "plan_deliveries_t": 2090417.391476912
+   "guarantee_cost_at_price": 24723871151.6297,
+   "plan_deliveries_t": 1857590.5041847527
   },
   "3250": {
    "ardeb": 3250,
    "price_t": 21666.666666666668,
-   "ratio": 1.2109982351606141,
-   "share_low": 0.4529667927071891,
-   "share_central": 0.46479635619040854,
-   "share_high": 0.4873021341283841,
-   "delivered_t": 4740922.833142167,
-   "delivered_low_t": 4620261.285613329,
-   "delivered_high_t": 4970481.768109517,
-   "cover": 0.2301418851039887,
-   "months": 2.761702621247864,
+   "ratio": 0.8978406710854333,
+   "share_low": 0.41064748890075864,
+   "share_central": 0.41211229908035707,
+   "share_high": 0.41935424128226734,
+   "delivered_t": 4203545.450619642,
+   "delivered_low_t": 4188604.386787738,
+   "delivered_high_t": 4277413.261079127,
+   "cover": 0.20405560439901174,
+   "months": 2.4486672527881406,
    "finance": {
-    "bill": 102719994718.08029,
-    "gap_t": 259077.16685783304,
-    "gap_cost": 4480286215.764221,
-    "carrying": 12122276299.742682,
-    "total": 119322557233.58719
+    "bill": 91076818096.75891,
+    "gap_t": 796454.5493803583,
+    "gap_cost": 13773287636.071882,
+    "carrying": 10748232186.931614,
+    "total": 115598337919.7624
    },
-   "total_low_curve": 118486329136.98685,
-   "total_high_curve": 120913483549.193,
-   "step_cost_per_extra_tonne": 59669.593408877794,
-   "extrapolated": true,
+   "total_low_curve": 115494790952.02316,
+   "total_high_curve": 116110268520.73373,
+   "step_cost_per_extra_tonne": 70362.0547256848,
+   "extrapolated": false,
    "free": {
-    "margin": 222040964183.72122,
+    "margin": 279669868415.7241,
+    "wheat_area_ha": 0.0,
+    "wheat_expected_t": 0.0,
+    "planted": {
+     "Wheat": 0.0,
+     "Sugar beet": 0.0,
+     "Potatoes_winter": 251487.054,
+     "Berseem": 502974.112,
+     "Rice": 0.0,
+     "Maize_summer": 265083.53447,
+     "Potatoes_summer": 251487.054,
+     "Maize_nili": 249952.66317999997,
+     "Potatoes_nili": 0.0
+    }
+   },
+   "floor": {
+    "margin": 257896776237.82187,
+    "wheat_area_ha": 670777.279,
+    "wheat_expected_t": 4638257.218813504,
+    "planted": {
+     "Wheat": 670777.279,
+     "Sugar beet": 0.0,
+     "Potatoes_winter": 141188.04,
+     "Berseem": 440352.155,
+     "Rice": 0.0,
+     "Maize_summer": 119703.18974999999,
+     "Potatoes_summer": 245829.47209999998,
+     "Maize_nili": 97732.072684,
+     "Potatoes_nili": 0.0
+    }
+   },
+   "guarantee_cost_at_price": 21773092177.902252,
+   "plan_deliveries_t": 1911482.846171296
+  },
+  "3500": {
+   "ardeb": 3500,
+   "price_t": 23333.333333333336,
+   "ratio": 0.9669053380920052,
+   "share_low": 0.4199807094920371,
+   "share_central": 0.42373139208105304,
+   "share_high": 0.42083318380106055,
+   "delivered_t": 4322060.199226741,
+   "delivered_low_t": 4283803.236818778,
+   "delivered_high_t": 4292498.474770818,
+   "cover": 0.20980874753527867,
+   "months": 2.517704970423344,
+   "finance": {
+    "bill": 100848071315.29063,
+    "gap_t": 677939.8007732593,
+    "gap_cost": 11723782459.722166,
+    "carrying": 11801625488.44413,
+    "total": 124373479263.45694
+   },
+   "total_low_curve": 124037941261.1909,
+   "total_high_curve": 124114204053.3212,
+   "step_cost_per_extra_tonne": 74042.61028123973,
+   "extrapolated": false,
+   "free": {
+    "margin": 280069510349.71747,
     "wheat_area_ha": 90401.975,
-    "wheat_expected_t": 670298.9620257149,
+    "wheat_expected_t": 667365.1099916412,
     "planted": {
      "Wheat": 90401.975,
      "Sugar beet": 0.0,
      "Potatoes_winter": 251487.054,
      "Berseem": 502974.112,
      "Rice": 0.0,
-     "Maize_summer": 120350.73588,
+     "Maize_summer": 215282.29502,
      "Potatoes_summer": 251487.054,
-     "Maize_nili": 197591.580455,
-     "Potatoes_nili": 207085.1239
+     "Maize_nili": 249952.66317999997,
+     "Potatoes_nili": 0.0
     }
    },
    "floor": {
-    "margin": 205590155453.6363,
-    "wheat_area_ha": 670457.0798,
-    "wheat_expected_t": 4656813.18121581,
+    "margin": 261027196351.50446,
+    "wheat_area_ha": 670777.279,
+    "wheat_expected_t": 4638257.218813504,
     "planted": {
-     "Wheat": 670457.0798,
+     "Wheat": 670777.279,
      "Sugar beet": 0.0,
-     "Potatoes_winter": 185201.22,
-     "Berseem": 402652.5763,
+     "Potatoes_winter": 141188.04,
+     "Berseem": 440352.155,
      "Rice": 0.0,
-     "Maize_summer": 47066.96093,
-     "Potatoes_summer": 250080.6867,
-     "Maize_nili": 62845.145993,
-     "Potatoes_nili": 166472.65531499998
+     "Maize_summer": 119703.18974999999,
+     "Potatoes_summer": 245829.47209999998,
+     "Maize_nili": 97732.072684,
+     "Potatoes_nili": 0.0
     }
    },
-   "guarantee_cost_at_price": 16450808730.08493,
-   "plan_deliveries_t": 2164469.798088573
-  },
-  "3500": {
-   "ardeb": 3500,
-   "price_t": 23333.333333333336,
-   "ratio": 1.3041519455575845,
-   "share_low": 0.46555534436050067,
-   "share_central": 0.48046806896880073,
-   "share_high": 0.5058298070029913,
-   "delivered_t": 4900774.303481768,
-   "delivered_low_t": 4748664.512477106,
-   "delivered_high_t": 5159464.031430511,
-   "cover": 0.23790166521756154,
-   "months": 2.8548199826107385,
-   "finance": {
-    "bill": 114351400414.5746,
-    "gap_t": 99225.69651823211,
-    "gap_cost": 1715934776.3139174,
-    "carrying": 13381836500.896051,
-    "total": 129449171691.78458
-   },
-   "total_low_curve": 128115071643.41833,
-   "total_high_curve": 134475697241.42358,
-   "step_cost_per_extra_tonne": 63350.14896443316,
-   "extrapolated": true,
-   "free": {
-    "margin": 222642346312.24597,
-    "wheat_area_ha": 116250.2137,
-    "wheat_expected_t": 857408.5974927077,
-    "planted": {
-     "Wheat": 116250.2137,
-     "Sugar beet": 0.0,
-     "Potatoes_winter": 251487.054,
-     "Berseem": 502974.112,
-     "Rice": 0.0,
-     "Maize_summer": 108773.74953999999,
-     "Potatoes_summer": 251487.054,
-     "Maize_nili": 197591.580455,
-     "Potatoes_nili": 204397.3873
-    }
-   },
-   "floor": {
-    "margin": 209586597386.41373,
-    "wheat_area_ha": 670457.0798,
-    "wheat_expected_t": 4666030.350098707,
-    "planted": {
-     "Wheat": 670457.0798,
-     "Sugar beet": 0.0,
-     "Potatoes_winter": 185201.22,
-     "Berseem": 402652.5763,
-     "Rice": 0.0,
-     "Maize_summer": 47066.96093,
-     "Potatoes_summer": 250080.6867,
-     "Maize_nili": 62845.145993,
-     "Potatoes_nili": 166472.65531499998
-    }
-   },
-   "guarantee_cost_at_price": 13055748925.832245,
-   "plan_deliveries_t": 2241878.5920617427
+   "guarantee_cost_at_price": 19042313998.213013,
+   "plan_deliveries_t": 1965375.1881578395
   }
  }
 }

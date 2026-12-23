@@ -1,19 +1,21 @@
 {
- "cvar_lift_1bn": "not run to completion within the loop clock; the binding fact is the max CVaR run above, which caps any CVaR lift at about 1.22 billion pounds",
+ "cvar_lift_1bn": null,
  "cvar_summary": {
-  "lift_3bn_feasible": false,
-  "max_cvar_expected_cost_bn": 17.219,
-  "max_cvar_gain_bn": 1.22
+  "max_cvar_gain_bn": 0.9095753524360657,
+  "max_cvar_expected_cost_bn": 23.86579040104779,
+  "lift_1bn_feasible": false
  },
  "max_cvar": {
-  "cvar": 165407427243.0,
-  "margin": 175576471665.0,
-  "note": "as printed by the cycle 5 max CVaR solve, rounded to the nearest pound; solve took 490.8 seconds"
+  "margin": 234090049572.11212,
+  "cvar": 220947051752.55225,
+  "wheat_min": 5149999.99147709,
+  "wheat_expected": 5157872.240284698
  },
  "nominal": {
-  "cvar": 164187153199.44434,
-  "margin": 192795390204.091,
-  "note": "exact values from results_caps.json frontier_caps 0.25, reproduced by the cycle 5 nominal solve in 18.3 seconds"
+  "margin": 257955839973.1599,
+  "cvar": 220037476400.11618,
+  "wheat_min": 5149999.982423246,
+  "wheat_expected": 5182207.955406378
  },
  "empirical": {
   "band_shares": {
@@ -23,24 +25,24 @@
   },
   "rungs": {
    "0.00": {
-    "margin": 224129322532.527,
-    "cvar": 198704236880.84402,
-    "wheat_min": 0.0,
-    "wheat_expected": 0.0
+    "margin": 284096055150.6789,
+    "cvar": 249474612206.08203,
+    "wheat_min": 872809.1623246308,
+    "wheat_expected": 880117.8818228683
    },
    "0.25": {
-    "margin": 195558677246.34384,
-    "cvar": 168174869047.70032,
-    "wheat_min": 5149999.990315095,
-    "wheat_expected": 5200699.990043414
+    "margin": 261900673626.01932,
+    "cvar": 225559068536.22498,
+    "wheat_min": 5149999.9854766615,
+    "wheat_expected": 5182734.635326601
    }
   },
-  "guarantee_cost_25": 28570645286.183167
+  "guarantee_cost_25": 22195381524.659576
  },
  "decomposition": {
-  "margin_abs_diff": 85770745.44595337,
-  "wheat_min_abs_diff": 497048.0716352463,
-  "seconds_27_subproblems": 1.3930606842041016,
+  "margin_abs_diff": 97355886.1298523,
+  "wheat_min_abs_diff": 336087.8333697757,
+  "seconds_27_subproblems": 0.8803195953369141,
   "all_feasible": true
  }
 }

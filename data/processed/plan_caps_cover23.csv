@@ -1,0 +1,393 @@
+kind,district,crop,water_state,area,floor_cover
+winter,Beheira,Wheat,all,159693.23999999999,0.23000000000000001
+winter,Beheira,Sugar beet,all,0,0.23000000000000001
+winter,Beheira,Potatoes_winter,all,0,0.23000000000000001
+winter,Beheira,Berseem,all,116262.22,0.23000000000000001
+winter,Sharkia,Wheat,all,187637.10000000001,0.23000000000000001
+winter,Sharkia,Sugar beet,all,0,0.23000000000000001
+winter,Sharkia,Potatoes_winter,all,56291.129999999997,0.23000000000000001
+winter,Sharkia,Berseem,all,49960.303,0.23000000000000001
+winter,Dakahlia,Wheat,all,97992.532999999996,0.23000000000000001
+winter,Dakahlia,Sugar beet,all,0,0.23000000000000001
+winter,Dakahlia,Potatoes_winter,all,40661.586000000003,0.23000000000000001
+winter,Dakahlia,Berseem,all,81323.172000000006,0.23000000000000001
+winter,Kafr El Sheikh,Wheat,all,95829.487999999998,0.23000000000000001
+winter,Kafr El Sheikh,Sugar beet,all,0,0.23000000000000001
+winter,Kafr El Sheikh,Potatoes_winter,all,34217.694000000003,0.23000000000000001
+winter,Kafr El Sheikh,Berseem,all,68435.388000000006,0.23000000000000001
+winter,Gharbia,Wheat,all,53112.919000000002,0.23000000000000001
+winter,Gharbia,Sugar beet,all,0,0.23000000000000001
+winter,Gharbia,Potatoes_winter,all,0,0.23000000000000001
+winter,Gharbia,Berseem,all,47831.616000000002,0.23000000000000001
+winter,Menoufia,Wheat,all,67269.649000000005,0.23000000000000001
+winter,Menoufia,Sugar beet,all,0,0.23000000000000001
+winter,Menoufia,Potatoes_winter,all,0,0.23000000000000001
+winter,Menoufia,Berseem,all,29063.651000000002,0.23000000000000001
+winter,Qalyubia,Wheat,all,12681.92,0.23000000000000001
+winter,Qalyubia,Sugar beet,all,0,0.23000000000000001
+winter,Qalyubia,Potatoes_winter,all,10017.629999999999,0.23000000000000001
+winter,Qalyubia,Berseem,all,20035.259999999998,0.23000000000000001
+winter,Damietta,Wheat,all,15816.361999999999,0.23000000000000001
+winter,Damietta,Sugar beet,all,0,0.23000000000000001
+winter,Damietta,Potatoes_winter,all,0,0.23000000000000001
+winter,Damietta,Berseem,all,14178.023999999999,0.23000000000000001
+summer,Beheira,Rice,low_dry,0,0.23000000000000001
+summer,Beheira,Rice,low_normal,0,0.23000000000000001
+summer,Beheira,Rice,low_high,0,0.23000000000000001
+summer,Beheira,Rice,normal_dry,0,0.23000000000000001
+summer,Beheira,Rice,normal_normal,0,0.23000000000000001
+summer,Beheira,Rice,normal_high,0,0.23000000000000001
+summer,Beheira,Rice,high_dry,0,0.23000000000000001
+summer,Beheira,Rice,high_normal,0,0.23000000000000001
+summer,Beheira,Rice,high_high,0,0.23000000000000001
+summer,Beheira,Maize_summer,low_dry,0,0.23000000000000001
+summer,Beheira,Maize_summer,low_normal,36493.555999999997,0.23000000000000001
+summer,Beheira,Maize_summer,low_high,73456.172999999995,0.23000000000000001
+summer,Beheira,Maize_summer,normal_dry,5334.2883000000002,0.23000000000000001
+summer,Beheira,Maize_summer,normal_normal,52888.900000000001,0.23000000000000001
+summer,Beheira,Maize_summer,normal_high,73456.172999999995,0.23000000000000001
+summer,Beheira,Maize_summer,high_dry,27194.746999999999,0.23000000000000001
+summer,Beheira,Maize_summer,high_normal,73456.172999999995,0.23000000000000001
+summer,Beheira,Maize_summer,high_high,73456.172999999995,0.23000000000000001
+summer,Beheira,Potatoes_summer,low_dry,41382.023999999998,0.23000000000000001
+summer,Beheira,Potatoes_summer,low_normal,58131.108,0.23000000000000001
+summer,Beheira,Potatoes_summer,low_high,58131.108,0.23000000000000001
+summer,Beheira,Potatoes_summer,normal_dry,58131.108,0.23000000000000001
+summer,Beheira,Potatoes_summer,normal_normal,58131.108,0.23000000000000001
+summer,Beheira,Potatoes_summer,normal_high,58131.108,0.23000000000000001
+summer,Beheira,Potatoes_summer,high_dry,58131.108,0.23000000000000001
+summer,Beheira,Potatoes_summer,high_normal,58131.108,0.23000000000000001
+summer,Beheira,Potatoes_summer,high_high,58131.108,0.23000000000000001
+nili,Beheira,Maize_nili,low_dry,0,0.23000000000000001
+nili,Beheira,Maize_nili,low_normal,0,0.23000000000000001
+nili,Beheira,Maize_nili,low_high,0,0.23000000000000001
+nili,Beheira,Maize_nili,normal_dry,0,0.23000000000000001
+nili,Beheira,Maize_nili,normal_normal,0,0.23000000000000001
+nili,Beheira,Maize_nili,normal_high,0,0.23000000000000001
+nili,Beheira,Maize_nili,high_dry,0,0.23000000000000001
+nili,Beheira,Maize_nili,high_normal,0,0.23000000000000001
+nili,Beheira,Maize_nili,high_high,0,0.23000000000000001
+nili,Beheira,Potatoes_nili,low_dry,0,0.23000000000000001
+nili,Beheira,Potatoes_nili,low_normal,0,0.23000000000000001
+nili,Beheira,Potatoes_nili,low_high,0,0.23000000000000001
+nili,Beheira,Potatoes_nili,normal_dry,0,0.23000000000000001
+nili,Beheira,Potatoes_nili,normal_normal,0,0.23000000000000001
+nili,Beheira,Potatoes_nili,normal_high,0,0.23000000000000001
+nili,Beheira,Potatoes_nili,high_dry,0,0.23000000000000001
+nili,Beheira,Potatoes_nili,high_normal,0,0.23000000000000001
+nili,Beheira,Potatoes_nili,high_high,0,0.23000000000000001
+summer,Sharkia,Rice,low_dry,0,0.23000000000000001
+summer,Sharkia,Rice,low_normal,0,0.23000000000000001
+summer,Sharkia,Rice,low_high,0,0.23000000000000001
+summer,Sharkia,Rice,normal_dry,0,0.23000000000000001
+summer,Sharkia,Rice,normal_normal,0,0.23000000000000001
+summer,Sharkia,Rice,normal_high,0,0.23000000000000001
+summer,Sharkia,Rice,high_dry,0,0.23000000000000001
+summer,Sharkia,Rice,high_normal,0,0.23000000000000001
+summer,Sharkia,Rice,high_high,0,0.23000000000000001
+summer,Sharkia,Maize_summer,low_dry,0,0.23000000000000001
+summer,Sharkia,Maize_summer,low_normal,39398.184999999998,0.23000000000000001
+summer,Sharkia,Maize_summer,low_high,75190.853000000003,0.23000000000000001
+summer,Sharkia,Maize_summer,normal_dry,9225.1761999999999,0.23000000000000001
+summer,Sharkia,Maize_summer,normal_normal,55274.580000000002,0.23000000000000001
+summer,Sharkia,Maize_summer,normal_high,75190.853000000003,0.23000000000000001
+summer,Sharkia,Maize_summer,high_dry,30393.703000000001,0.23000000000000001
+summer,Sharkia,Maize_summer,high_normal,75190.853000000003,0.23000000000000001
+summer,Sharkia,Maize_summer,high_high,75190.853000000003,0.23000000000000001
+summer,Sharkia,Potatoes_summer,low_dry,56291.129999999997,0.23000000000000001
+summer,Sharkia,Potatoes_summer,low_normal,56291.129999999997,0.23000000000000001
+summer,Sharkia,Potatoes_summer,low_high,56291.129999999997,0.23000000000000001
+summer,Sharkia,Potatoes_summer,normal_dry,56291.129999999997,0.23000000000000001
+summer,Sharkia,Potatoes_summer,normal_normal,56291.129999999997,0.23000000000000001
+summer,Sharkia,Potatoes_summer,normal_high,56291.129999999997,0.23000000000000001
+summer,Sharkia,Potatoes_summer,high_dry,56291.129999999997,0.23000000000000001
+summer,Sharkia,Potatoes_summer,high_normal,56291.129999999997,0.23000000000000001
+summer,Sharkia,Potatoes_summer,high_high,56291.129999999997,0.23000000000000001
+nili,Sharkia,Maize_nili,low_dry,0,0.23000000000000001
+nili,Sharkia,Maize_nili,low_normal,0,0.23000000000000001
+nili,Sharkia,Maize_nili,low_high,0,0.23000000000000001
+nili,Sharkia,Maize_nili,normal_dry,0,0.23000000000000001
+nili,Sharkia,Maize_nili,normal_normal,0,0.23000000000000001
+nili,Sharkia,Maize_nili,normal_high,0,0.23000000000000001
+nili,Sharkia,Maize_nili,high_dry,0,0.23000000000000001
+nili,Sharkia,Maize_nili,high_normal,0,0.23000000000000001
+nili,Sharkia,Maize_nili,high_high,0,0.23000000000000001
+nili,Sharkia,Potatoes_nili,low_dry,0,0.23000000000000001
+nili,Sharkia,Potatoes_nili,low_normal,0,0.23000000000000001
+nili,Sharkia,Potatoes_nili,low_high,0,0.23000000000000001
+nili,Sharkia,Potatoes_nili,normal_dry,0,0.23000000000000001
+nili,Sharkia,Potatoes_nili,normal_normal,0,0.23000000000000001
+nili,Sharkia,Potatoes_nili,normal_high,0,0.23000000000000001
+nili,Sharkia,Potatoes_nili,high_dry,0,0.23000000000000001
+nili,Sharkia,Potatoes_nili,high_normal,0,0.23000000000000001
+nili,Sharkia,Potatoes_nili,high_high,0,0.23000000000000001
+summer,Dakahlia,Rice,low_dry,0,0.23000000000000001
+summer,Dakahlia,Rice,low_normal,0,0.23000000000000001
+summer,Dakahlia,Rice,low_high,0,0.23000000000000001
+summer,Dakahlia,Rice,normal_dry,0,0.23000000000000001
+summer,Dakahlia,Rice,normal_normal,0,0.23000000000000001
+summer,Dakahlia,Rice,normal_high,0,0.23000000000000001
+summer,Dakahlia,Rice,high_dry,0,0.23000000000000001
+summer,Dakahlia,Rice,high_normal,0,0.23000000000000001
+summer,Dakahlia,Rice,high_high,0,0.23000000000000001
+summer,Dakahlia,Maize_summer,low_dry,0,0.23000000000000001
+summer,Dakahlia,Maize_summer,low_normal,0,0.23000000000000001
+summer,Dakahlia,Maize_summer,low_high,0,0.23000000000000001
+summer,Dakahlia,Maize_summer,normal_dry,0,0.23000000000000001
+summer,Dakahlia,Maize_summer,normal_normal,0,0.23000000000000001
+summer,Dakahlia,Maize_summer,normal_high,0,0.23000000000000001
+summer,Dakahlia,Maize_summer,high_dry,0,0.23000000000000001
+summer,Dakahlia,Maize_summer,high_normal,0,0.23000000000000001
+summer,Dakahlia,Maize_summer,high_high,0,0.23000000000000001
+summer,Dakahlia,Potatoes_summer,low_dry,13391.460999999999,0.23000000000000001
+summer,Dakahlia,Potatoes_summer,low_normal,40661.586000000003,0.23000000000000001
+summer,Dakahlia,Potatoes_summer,low_high,40661.586000000003,0.23000000000000001
+summer,Dakahlia,Potatoes_summer,normal_dry,30757.098000000002,0.23000000000000001
+summer,Dakahlia,Potatoes_summer,normal_normal,40661.586000000003,0.23000000000000001
+summer,Dakahlia,Potatoes_summer,normal_high,40661.586000000003,0.23000000000000001
+summer,Dakahlia,Potatoes_summer,high_dry,40661.586000000003,0.23000000000000001
+summer,Dakahlia,Potatoes_summer,high_normal,40661.586000000003,0.23000000000000001
+summer,Dakahlia,Potatoes_summer,high_high,40661.586000000003,0.23000000000000001
+nili,Dakahlia,Maize_nili,low_dry,0,0.23000000000000001
+nili,Dakahlia,Maize_nili,low_normal,19096.224999999999,0.23000000000000001
+nili,Dakahlia,Maize_nili,low_high,51462.347000000002,0.23000000000000001
+nili,Dakahlia,Maize_nili,normal_dry,0,0.23000000000000001
+nili,Dakahlia,Maize_nili,normal_normal,33452.722000000002,0.23000000000000001
+nili,Dakahlia,Maize_nili,normal_high,51462.347000000002,0.23000000000000001
+nili,Dakahlia,Maize_nili,high_dry,10953.771000000001,0.23000000000000001
+nili,Dakahlia,Maize_nili,high_normal,51462.347000000002,0.23000000000000001
+nili,Dakahlia,Maize_nili,high_high,51462.347000000002,0.23000000000000001
+nili,Dakahlia,Potatoes_nili,low_dry,0,0.23000000000000001
+nili,Dakahlia,Potatoes_nili,low_normal,0,0.23000000000000001
+nili,Dakahlia,Potatoes_nili,low_high,0,0.23000000000000001
+nili,Dakahlia,Potatoes_nili,normal_dry,0,0.23000000000000001
+nili,Dakahlia,Potatoes_nili,normal_normal,0,0.23000000000000001
+nili,Dakahlia,Potatoes_nili,normal_high,0,0.23000000000000001
+nili,Dakahlia,Potatoes_nili,high_dry,0,0.23000000000000001
+nili,Dakahlia,Potatoes_nili,high_normal,0,0.23000000000000001
+nili,Dakahlia,Potatoes_nili,high_high,0,0.23000000000000001
+summer,Kafr El Sheikh,Rice,low_dry,0,0.23000000000000001
+summer,Kafr El Sheikh,Rice,low_normal,0,0.23000000000000001
+summer,Kafr El Sheikh,Rice,low_high,0,0.23000000000000001
+summer,Kafr El Sheikh,Rice,normal_dry,0,0.23000000000000001
+summer,Kafr El Sheikh,Rice,normal_normal,0,0.23000000000000001
+summer,Kafr El Sheikh,Rice,normal_high,0,0.23000000000000001
+summer,Kafr El Sheikh,Rice,high_dry,0,0.23000000000000001
+summer,Kafr El Sheikh,Rice,high_normal,0,0.23000000000000001
+summer,Kafr El Sheikh,Rice,high_high,0,0.23000000000000001
+summer,Kafr El Sheikh,Maize_summer,low_dry,0,0.23000000000000001
+summer,Kafr El Sheikh,Maize_summer,low_normal,0,0.23000000000000001
+summer,Kafr El Sheikh,Maize_summer,low_high,0,0.23000000000000001
+summer,Kafr El Sheikh,Maize_summer,normal_dry,0,0.23000000000000001
+summer,Kafr El Sheikh,Maize_summer,normal_normal,0,0.23000000000000001
+summer,Kafr El Sheikh,Maize_summer,normal_high,0,0.23000000000000001
+summer,Kafr El Sheikh,Maize_summer,high_dry,0,0.23000000000000001
+summer,Kafr El Sheikh,Maize_summer,high_normal,0,0.23000000000000001
+summer,Kafr El Sheikh,Maize_summer,high_high,0,0.23000000000000001
+summer,Kafr El Sheikh,Potatoes_summer,low_dry,34217.694000000003,0.23000000000000001
+summer,Kafr El Sheikh,Potatoes_summer,low_normal,34217.694000000003,0.23000000000000001
+summer,Kafr El Sheikh,Potatoes_summer,low_high,34217.694000000003,0.23000000000000001
+summer,Kafr El Sheikh,Potatoes_summer,normal_dry,34217.694000000003,0.23000000000000001
+summer,Kafr El Sheikh,Potatoes_summer,normal_normal,34217.694000000003,0.23000000000000001
+summer,Kafr El Sheikh,Potatoes_summer,normal_high,34217.694000000003,0.23000000000000001
+summer,Kafr El Sheikh,Potatoes_summer,high_dry,34217.694000000003,0.23000000000000001
+summer,Kafr El Sheikh,Potatoes_summer,high_normal,34217.694000000003,0.23000000000000001
+summer,Kafr El Sheikh,Potatoes_summer,high_high,34217.694000000003,0.23000000000000001
+nili,Kafr El Sheikh,Maize_nili,low_dry,0,0.23000000000000001
+nili,Kafr El Sheikh,Maize_nili,low_normal,6852.0694000000003,0.23000000000000001
+nili,Kafr El Sheikh,Maize_nili,low_high,34088.932000000001,0.23000000000000001
+nili,Kafr El Sheikh,Maize_nili,normal_dry,0,0.23000000000000001
+nili,Kafr El Sheikh,Maize_nili,normal_normal,18933.403999999999,0.23000000000000001
+nili,Kafr El Sheikh,Maize_nili,normal_high,34088.932000000001,0.23000000000000001
+nili,Kafr El Sheikh,Maize_nili,high_dry,0,0.23000000000000001
+nili,Kafr El Sheikh,Maize_nili,high_normal,34088.932000000001,0.23000000000000001
+nili,Kafr El Sheikh,Maize_nili,high_high,34088.932000000001,0.23000000000000001
+nili,Kafr El Sheikh,Potatoes_nili,low_dry,0,0.23000000000000001
+nili,Kafr El Sheikh,Potatoes_nili,low_normal,0,0.23000000000000001
+nili,Kafr El Sheikh,Potatoes_nili,low_high,0,0.23000000000000001
+nili,Kafr El Sheikh,Potatoes_nili,normal_dry,0,0.23000000000000001
+nili,Kafr El Sheikh,Potatoes_nili,normal_normal,0,0.23000000000000001
+nili,Kafr El Sheikh,Potatoes_nili,normal_high,0,0.23000000000000001
+nili,Kafr El Sheikh,Potatoes_nili,high_dry,0,0.23000000000000001
+nili,Kafr El Sheikh,Potatoes_nili,high_normal,0,0.23000000000000001
+nili,Kafr El Sheikh,Potatoes_nili,high_high,0,0.23000000000000001
+summer,Gharbia,Rice,low_dry,0,0.23000000000000001
+summer,Gharbia,Rice,low_normal,0,0.23000000000000001
+summer,Gharbia,Rice,low_high,0,0.23000000000000001
+summer,Gharbia,Rice,normal_dry,0,0.23000000000000001
+summer,Gharbia,Rice,normal_normal,0,0.23000000000000001
+summer,Gharbia,Rice,normal_high,0,0.23000000000000001
+summer,Gharbia,Rice,high_dry,0,0.23000000000000001
+summer,Gharbia,Rice,high_normal,0,0.23000000000000001
+summer,Gharbia,Rice,high_high,0,0.23000000000000001
+summer,Gharbia,Maize_summer,low_dry,2383.2093,0.23000000000000001
+summer,Gharbia,Maize_summer,low_normal,21947.724999999999,0.23000000000000001
+summer,Gharbia,Maize_summer,low_high,37154.571000000004,0.23000000000000001
+summer,Gharbia,Maize_summer,normal_dry,9128.4426999999996,0.23000000000000001
+summer,Gharbia,Maize_summer,normal_normal,28692.957999999999,0.23000000000000001
+summer,Gharbia,Maize_summer,normal_high,37154.571000000004,0.23000000000000001
+summer,Gharbia,Maize_summer,high_dry,18122.087,0.23000000000000001
+summer,Gharbia,Maize_summer,high_normal,37154.571000000004,0.23000000000000001
+summer,Gharbia,Maize_summer,high_high,37154.571000000004,0.23000000000000001
+summer,Gharbia,Potatoes_summer,low_dry,23915.808000000001,0.23000000000000001
+summer,Gharbia,Potatoes_summer,low_normal,23915.808000000001,0.23000000000000001
+summer,Gharbia,Potatoes_summer,low_high,23915.808000000001,0.23000000000000001
+summer,Gharbia,Potatoes_summer,normal_dry,23915.808000000001,0.23000000000000001
+summer,Gharbia,Potatoes_summer,normal_normal,23915.808000000001,0.23000000000000001
+summer,Gharbia,Potatoes_summer,normal_high,23915.808000000001,0.23000000000000001
+summer,Gharbia,Potatoes_summer,high_dry,23915.808000000001,0.23000000000000001
+summer,Gharbia,Potatoes_summer,high_normal,23915.808000000001,0.23000000000000001
+summer,Gharbia,Potatoes_summer,high_high,23915.808000000001,0.23000000000000001
+nili,Gharbia,Maize_nili,low_dry,0,0.23000000000000001
+nili,Gharbia,Maize_nili,low_normal,0,0.23000000000000001
+nili,Gharbia,Maize_nili,low_high,0,0.23000000000000001
+nili,Gharbia,Maize_nili,normal_dry,0,0.23000000000000001
+nili,Gharbia,Maize_nili,normal_normal,0,0.23000000000000001
+nili,Gharbia,Maize_nili,normal_high,0,0.23000000000000001
+nili,Gharbia,Maize_nili,high_dry,0,0.23000000000000001
+nili,Gharbia,Maize_nili,high_normal,0,0.23000000000000001
+nili,Gharbia,Maize_nili,high_high,0,0.23000000000000001
+nili,Gharbia,Potatoes_nili,low_dry,0,0.23000000000000001
+nili,Gharbia,Potatoes_nili,low_normal,0,0.23000000000000001
+nili,Gharbia,Potatoes_nili,low_high,0,0.23000000000000001
+nili,Gharbia,Potatoes_nili,normal_dry,0,0.23000000000000001
+nili,Gharbia,Potatoes_nili,normal_normal,0,0.23000000000000001
+nili,Gharbia,Potatoes_nili,normal_high,0,0.23000000000000001
+nili,Gharbia,Potatoes_nili,high_dry,0,0.23000000000000001
+nili,Gharbia,Potatoes_nili,high_normal,0,0.23000000000000001
+nili,Gharbia,Potatoes_nili,high_high,0,0.23000000000000001
+summer,Menoufia,Rice,low_dry,0,0.23000000000000001
+summer,Menoufia,Rice,low_normal,0,0.23000000000000001
+summer,Menoufia,Rice,low_high,0,0.23000000000000001
+summer,Menoufia,Rice,normal_dry,0,0.23000000000000001
+summer,Menoufia,Rice,normal_normal,0,0.23000000000000001
+summer,Menoufia,Rice,normal_high,0,0.23000000000000001
+summer,Menoufia,Rice,high_dry,0,0.23000000000000001
+summer,Menoufia,Rice,high_normal,0,0.23000000000000001
+summer,Menoufia,Rice,high_high,0,0.23000000000000001
+summer,Menoufia,Maize_summer,low_dry,0,0.23000000000000001
+summer,Menoufia,Maize_summer,low_normal,0,0.23000000000000001
+summer,Menoufia,Maize_summer,low_high,0,0.23000000000000001
+summer,Menoufia,Maize_summer,normal_dry,0,0.23000000000000001
+summer,Menoufia,Maize_summer,normal_normal,0,0.23000000000000001
+summer,Menoufia,Maize_summer,normal_high,0,0.23000000000000001
+summer,Menoufia,Maize_summer,high_dry,0,0.23000000000000001
+summer,Menoufia,Maize_summer,high_normal,0,0.23000000000000001
+summer,Menoufia,Maize_summer,high_high,0,0.23000000000000001
+summer,Menoufia,Potatoes_summer,low_dry,21163.085999999999,0.23000000000000001
+summer,Menoufia,Potatoes_summer,low_normal,21163.085999999999,0.23000000000000001
+summer,Menoufia,Potatoes_summer,low_high,21163.085999999999,0.23000000000000001
+summer,Menoufia,Potatoes_summer,normal_dry,21163.085999999999,0.23000000000000001
+summer,Menoufia,Potatoes_summer,normal_normal,21163.085999999999,0.23000000000000001
+summer,Menoufia,Potatoes_summer,normal_high,21163.085999999999,0.23000000000000001
+summer,Menoufia,Potatoes_summer,high_dry,21163.085999999999,0.23000000000000001
+summer,Menoufia,Potatoes_summer,high_normal,21163.085999999999,0.23000000000000001
+summer,Menoufia,Potatoes_summer,high_high,21163.085999999999,0.23000000000000001
+nili,Menoufia,Maize_nili,low_dry,1099.4294,0.23000000000000001
+nili,Menoufia,Maize_nili,low_normal,22772.241999999998,0.23000000000000001
+nili,Menoufia,Maize_nili,low_high,39617.798000000003,0.23000000000000001
+nili,Menoufia,Maize_nili,normal_dry,8571.5378999999994,0.23000000000000001
+nili,Menoufia,Maize_nili,normal_normal,30244.350999999999,0.23000000000000001
+nili,Menoufia,Maize_nili,normal_high,39617.798000000003,0.23000000000000001
+nili,Menoufia,Maize_nili,high_dry,18534.348999999998,0.23000000000000001
+nili,Menoufia,Maize_nili,high_normal,39617.798000000003,0.23000000000000001
+nili,Menoufia,Maize_nili,high_high,39617.798000000003,0.23000000000000001
+nili,Menoufia,Potatoes_nili,low_dry,0,0.23000000000000001
+nili,Menoufia,Potatoes_nili,low_normal,0,0.23000000000000001
+nili,Menoufia,Potatoes_nili,low_high,0,0.23000000000000001
+nili,Menoufia,Potatoes_nili,normal_dry,0,0.23000000000000001
+nili,Menoufia,Potatoes_nili,normal_normal,0,0.23000000000000001
+nili,Menoufia,Potatoes_nili,normal_high,0,0.23000000000000001
+nili,Menoufia,Potatoes_nili,high_dry,0,0.23000000000000001
+nili,Menoufia,Potatoes_nili,high_normal,0,0.23000000000000001
+nili,Menoufia,Potatoes_nili,high_high,0,0.23000000000000001
+summer,Qalyubia,Rice,low_dry,0,0.23000000000000001
+summer,Qalyubia,Rice,low_normal,0,0.23000000000000001
+summer,Qalyubia,Rice,low_high,0,0.23000000000000001
+summer,Qalyubia,Rice,normal_dry,0,0.23000000000000001
+summer,Qalyubia,Rice,normal_normal,0,0.23000000000000001
+summer,Qalyubia,Rice,normal_high,0,0.23000000000000001
+summer,Qalyubia,Rice,high_dry,0,0.23000000000000001
+summer,Qalyubia,Rice,high_normal,0,0.23000000000000001
+summer,Qalyubia,Rice,high_high,0,0.23000000000000001
+summer,Qalyubia,Maize_summer,low_dry,0,0.23000000000000001
+summer,Qalyubia,Maize_summer,low_normal,0,0.23000000000000001
+summer,Qalyubia,Maize_summer,low_high,0,0.23000000000000001
+summer,Qalyubia,Maize_summer,normal_dry,0,0.23000000000000001
+summer,Qalyubia,Maize_summer,normal_normal,0,0.23000000000000001
+summer,Qalyubia,Maize_summer,normal_high,0,0.23000000000000001
+summer,Qalyubia,Maize_summer,high_dry,0,0.23000000000000001
+summer,Qalyubia,Maize_summer,high_normal,0,0.23000000000000001
+summer,Qalyubia,Maize_summer,high_high,0,0.23000000000000001
+summer,Qalyubia,Potatoes_summer,low_dry,10017.629999999999,0.23000000000000001
+summer,Qalyubia,Potatoes_summer,low_normal,10017.629999999999,0.23000000000000001
+summer,Qalyubia,Potatoes_summer,low_high,10017.629999999999,0.23000000000000001
+summer,Qalyubia,Potatoes_summer,normal_dry,10017.629999999999,0.23000000000000001
+summer,Qalyubia,Potatoes_summer,normal_normal,10017.629999999999,0.23000000000000001
+summer,Qalyubia,Potatoes_summer,normal_high,10017.629999999999,0.23000000000000001
+summer,Qalyubia,Potatoes_summer,high_dry,10017.629999999999,0.23000000000000001
+summer,Qalyubia,Potatoes_summer,high_normal,10017.629999999999,0.23000000000000001
+summer,Qalyubia,Potatoes_summer,high_high,10017.629999999999,0.23000000000000001
+nili,Qalyubia,Maize_nili,low_dry,2348.9486000000002,0.23000000000000001
+nili,Qalyubia,Maize_nili,low_normal,12607.860000000001,0.23000000000000001
+nili,Qalyubia,Maize_nili,low_high,20581.77,0.23000000000000001
+nili,Qalyubia,Maize_nili,normal_dry,5885.9004999999997,0.23000000000000001
+nili,Qalyubia,Maize_nili,normal_normal,16144.812,0.23000000000000001
+nili,Qalyubia,Maize_nili,normal_high,20581.77,0.23000000000000001
+nili,Qalyubia,Maize_nili,high_dry,10601.835999999999,0.23000000000000001
+nili,Qalyubia,Maize_nili,high_normal,20581.77,0.23000000000000001
+nili,Qalyubia,Maize_nili,high_high,20581.77,0.23000000000000001
+nili,Qalyubia,Potatoes_nili,low_dry,0,0.23000000000000001
+nili,Qalyubia,Potatoes_nili,low_normal,0,0.23000000000000001
+nili,Qalyubia,Potatoes_nili,low_high,0,0.23000000000000001
+nili,Qalyubia,Potatoes_nili,normal_dry,0,0.23000000000000001
+nili,Qalyubia,Potatoes_nili,normal_normal,0,0.23000000000000001
+nili,Qalyubia,Potatoes_nili,normal_high,0,0.23000000000000001
+nili,Qalyubia,Potatoes_nili,high_dry,0,0.23000000000000001
+nili,Qalyubia,Potatoes_nili,high_normal,0,0.23000000000000001
+nili,Qalyubia,Potatoes_nili,high_high,0,0.23000000000000001
+summer,Damietta,Rice,low_dry,0,0.23000000000000001
+summer,Damietta,Rice,low_normal,0,0.23000000000000001
+summer,Damietta,Rice,low_high,0,0.23000000000000001
+summer,Damietta,Rice,normal_dry,0,0.23000000000000001
+summer,Damietta,Rice,normal_normal,0,0.23000000000000001
+summer,Damietta,Rice,normal_high,0,0.23000000000000001
+summer,Damietta,Rice,high_dry,0,0.23000000000000001
+summer,Damietta,Rice,high_normal,0,0.23000000000000001
+summer,Damietta,Rice,high_high,0,0.23000000000000001
+summer,Damietta,Maize_summer,low_dry,0,0.23000000000000001
+summer,Damietta,Maize_summer,low_normal,0,0.23000000000000001
+summer,Damietta,Maize_summer,low_high,0,0.23000000000000001
+summer,Damietta,Maize_summer,normal_dry,0,0.23000000000000001
+summer,Damietta,Maize_summer,normal_normal,0,0.23000000000000001
+summer,Damietta,Maize_summer,normal_high,0,0.23000000000000001
+summer,Damietta,Maize_summer,high_dry,0,0.23000000000000001
+summer,Damietta,Maize_summer,high_normal,0,0.23000000000000001
+summer,Damietta,Maize_summer,high_high,0,0.23000000000000001
+summer,Damietta,Potatoes_summer,low_dry,7089.0119999999997,0.23000000000000001
+summer,Damietta,Potatoes_summer,low_normal,7089.0119999999997,0.23000000000000001
+summer,Damietta,Potatoes_summer,low_high,7089.0119999999997,0.23000000000000001
+summer,Damietta,Potatoes_summer,normal_dry,7089.0119999999997,0.23000000000000001
+summer,Damietta,Potatoes_summer,normal_normal,7089.0119999999997,0.23000000000000001
+summer,Damietta,Potatoes_summer,normal_high,7089.0119999999997,0.23000000000000001
+summer,Damietta,Potatoes_summer,high_dry,7089.0119999999997,0.23000000000000001
+summer,Damietta,Potatoes_summer,high_normal,7089.0119999999997,0.23000000000000001
+summer,Damietta,Potatoes_summer,high_high,7089.0119999999997,0.23000000000000001
+nili,Damietta,Maize_nili,low_dry,834.07244000000003,0.23000000000000001
+nili,Damietta,Maize_nili,low_normal,8093.8280000000004,0.23000000000000001
+nili,Damietta,Maize_nili,low_high,13736.593999999999,0.23000000000000001
+nili,Damietta,Maize_nili,normal_dry,3337.0092,0.23000000000000001
+nili,Damietta,Maize_nili,normal_normal,10596.764999999999,0.23000000000000001
+nili,Damietta,Maize_nili,normal_high,13736.593999999999,0.23000000000000001
+nili,Damietta,Maize_nili,high_dry,6674.2583000000004,0.23000000000000001
+nili,Damietta,Maize_nili,high_normal,13736.593999999999,0.23000000000000001
+nili,Damietta,Maize_nili,high_high,13736.593999999999,0.23000000000000001
+nili,Damietta,Potatoes_nili,low_dry,0,0.23000000000000001
+nili,Damietta,Potatoes_nili,low_normal,0,0.23000000000000001
+nili,Damietta,Potatoes_nili,low_high,0,0.23000000000000001
+nili,Damietta,Potatoes_nili,normal_dry,0,0.23000000000000001
+nili,Damietta,Potatoes_nili,normal_normal,0,0.23000000000000001
+nili,Damietta,Potatoes_nili,normal_high,0,0.23000000000000001
+nili,Damietta,Potatoes_nili,high_dry,0,0.23000000000000001
+nili,Damietta,Potatoes_nili,high_normal,0,0.23000000000000001
+nili,Damietta,Potatoes_nili,high_high,0,0.23000000000000001

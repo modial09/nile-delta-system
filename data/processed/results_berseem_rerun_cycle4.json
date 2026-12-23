@@ -1,141 +1,141 @@
 {
- "berseem_price_egp_per_tonne_expected": 2566.617424242424,
+ "berseem_price_egp_per_tonne_expected": 3464.6666507924388,
  "berseem_yield_t_per_ha": 68.18333333333334,
  "wheat_cost_egp_per_ha_both_bases": 82066.66666666667,
- "wheat_farm_gate_egp_per_tonne_expected": 17891.575757575756,
+ "wheat_farm_gate_egp_per_tonne_expected": 24131.972814812478,
  "wheat_factor_form_b": 2.1743626918221532,
  "published_reproduction_max_abs_diff_egp_per_ardeb": 0.0,
  "published": {
   "berseem_cost_egp_per_ha": 45673.5977933413,
-  "berseem_margin_egp_per_ha": 129326.93358292134,
-  "needed_wheat_revenue_egp_per_ha": 211393.60024958802,
+  "berseem_margin_egp_per_ha": 190558.92334652317,
+  "needed_wheat_revenue_egp_per_ha": 272625.5900131898,
   "blended_range": {
-   "min": 5411.517733155056,
+   "min": 6960.822542588848,
    "min_governorate": "Sharkia",
-   "max": 6261.428953952565,
+   "max": 8100.786358532152,
    "max_governorate": "Kafr El Sheikh"
   },
   "full_delivery_range": {
-   "min": 4321.210144104416,
+   "min": 5572.886140907396,
    "min_governorate": "Sharkia",
-   "max": 5022.02091185274,
+   "max": 6476.692825780563,
    "max_governorate": "Kafr El Sheikh"
   },
   "by_governorate": {
    "Beheira": {
     "yield_t_ha": 6.838,
-    "needed_value_per_tonne": 30914.536450656335,
-    "breakeven_ardeb_blended": 5808.381002520389,
-    "breakeven_ardeb_full_delivery": 4637.18046759845
+    "needed_value_per_tonne": 39869.20006042554,
+    "breakeven_ardeb_blended": 7493.755200271063,
+    "breakeven_ardeb_full_delivery": 5980.380009063831
    },
    "Sharkia": {
     "yield_t_ha": 7.338,
-    "needed_value_per_tonne": 28808.067627362772,
-    "breakeven_ardeb_blended": 5411.517733155056,
-    "breakeven_ardeb_full_delivery": 4321.210144104416
+    "needed_value_per_tonne": 37152.574272715974,
+    "breakeven_ardeb_blended": 6960.822542588848,
+    "breakeven_ardeb_full_delivery": 5572.886140907396
    },
    "Dakahlia": {
     "yield_t_ha": 6.593,
-    "needed_value_per_tonne": 32063.339943817387,
-    "breakeven_ardeb_blended": 6015.000420272718,
-    "breakeven_ardeb_full_delivery": 4809.500991572608
+    "needed_value_per_tonne": 41350.76444914149,
+    "breakeven_ardeb_blended": 7770.763020565824,
+    "breakeven_ardeb_full_delivery": 6202.614667371224
    },
    "Kafr El Sheikh": {
     "yield_t_ha": 6.314,
-    "needed_value_per_tonne": 33480.1394123516,
-    "breakeven_ardeb_blended": 6261.428953952565,
-    "breakeven_ardeb_full_delivery": 5022.02091185274
+    "needed_value_per_tonne": 43177.95217187042,
+    "breakeven_ardeb_blended": 8100.786358532152,
+    "breakeven_ardeb_full_delivery": 6476.692825780563
    },
    "Gharbia": {
     "yield_t_ha": 6.876,
-    "needed_value_per_tonne": 30743.688227107043,
-    "breakeven_ardeb_blended": 5777.093405143315,
-    "breakeven_ardeb_full_delivery": 4611.553234066057
+    "needed_value_per_tonne": 39648.864167130574,
+    "breakeven_ardeb_blended": 7451.783448569851,
+    "breakeven_ardeb_full_delivery": 5947.329625069586
    },
    "Menoufia": {
     "yield_t_ha": 7.045,
-    "needed_value_per_tonne": 30006.188821801,
-    "breakeven_ardeb_blended": 5640.274168120021,
-    "breakeven_ardeb_full_delivery": 4500.92832327015
+    "needed_value_per_tonne": 38697.74166262453,
+    "breakeven_ardeb_blended": 7268.159291757634,
+    "breakeven_ardeb_full_delivery": 5804.66124939368
    },
    "Qalyubia": {
     "yield_t_ha": 6.786,
-    "needed_value_per_tonne": 31151.429450278225,
-    "breakeven_ardeb_blended": 5851.517740151663,
-    "breakeven_ardeb_full_delivery": 4672.714417541733
+    "needed_value_per_tonne": 40174.71117199968,
+    "breakeven_ardeb_blended": 7551.611079205259,
+    "breakeven_ardeb_full_delivery": 6026.206675799952
    },
    "Damietta": {
     "yield_t_ha": 6.569,
-    "needed_value_per_tonne": 32180.48412994185,
-    "breakeven_ardeb_blended": 6035.715559200026,
-    "breakeven_ardeb_full_delivery": 4827.072619491278
+    "needed_value_per_tonne": 41501.840464787616,
+    "breakeven_ardeb_blended": 7798.5196223612975,
+    "breakeven_ardeb_full_delivery": 6225.276069718142
    }
   }
  },
  "form_b": {
   "berseem_cost_egp_per_ha": 50693.71304362506,
-  "berseem_margin_egp_per_ha": 124306.81833263757,
-  "needed_wheat_revenue_egp_per_ha": 206373.48499930423,
+  "berseem_margin_egp_per_ha": 185538.8080962394,
+  "needed_wheat_revenue_egp_per_ha": 267605.4747629061,
   "blended_range": {
-   "min": 5276.998860986443,
+   "min": 6820.891502715529,
    "min_governorate": "Sharkia",
-   "max": 6124.227978680886,
+   "max": 7958.675480597922,
    "max_governorate": "Kafr El Sheikh"
   },
   "full_delivery_range": {
-   "min": 4218.591271449392,
+   "min": 5470.2672682523735,
    "min_governorate": "Sharkia",
-   "max": 4902.759383892245,
+   "max": 6357.431297820068,
    "max_governorate": "Kafr El Sheikh"
   },
   "by_governorate": {
    "Beheira": {
     "yield_t_ha": 6.838,
-    "needed_value_per_tonne": 30180.386808906733,
-    "breakeven_ardeb_blended": 5672.854290301173,
-    "breakeven_ardeb_full_delivery": 4527.05802133601
+    "needed_value_per_tonne": 39135.05041867594,
+    "breakeven_ardeb_blended": 7353.0877269644525,
+    "breakeven_ardeb_full_delivery": 5870.257562801391
    },
    "Sharkia": {
     "yield_t_ha": 7.338,
-    "needed_value_per_tonne": 28123.94180966261,
-    "breakeven_ardeb_blended": 5276.998860986443,
-    "breakeven_ardeb_full_delivery": 4218.591271449392
+    "needed_value_per_tonne": 36468.44845501582,
+    "breakeven_ardeb_blended": 6820.891502715529,
+    "breakeven_ardeb_full_delivery": 5470.2672682523735
    },
    "Dakahlia": {
     "yield_t_ha": 6.593,
-    "needed_value_per_tonne": 31301.908842606437,
-    "breakeven_ardeb_blended": 5878.773097820489,
-    "breakeven_ardeb_full_delivery": 4695.286326390966
+    "needed_value_per_tonne": 40589.333347930544,
+    "breakeven_ardeb_blended": 7629.509263400658,
+    "breakeven_ardeb_full_delivery": 6088.400002189582
    },
    "Kafr El Sheikh": {
     "yield_t_ha": 6.314,
-    "needed_value_per_tonne": 32685.062559281632,
-    "breakeven_ardeb_blended": 6124.227978680886,
-    "breakeven_ardeb_full_delivery": 4902.759383892245
+    "needed_value_per_tonne": 42382.875318800456,
+    "breakeven_ardeb_blended": 7958.675480597922,
+    "breakeven_ardeb_full_delivery": 6357.431297820068
    },
    "Gharbia": {
     "yield_t_ha": 6.876,
-    "needed_value_per_tonne": 30013.595840503815,
-    "breakeven_ardeb_blended": 5641.662883069288,
-    "breakeven_ardeb_full_delivery": 4502.039376075572
+    "needed_value_per_tonne": 38918.77178052735,
+    "breakeven_ardeb_blended": 7311.19338081025,
+    "breakeven_ardeb_full_delivery": 5837.815767079102
    },
    "Menoufia": {
     "yield_t_ha": 7.045,
-    "needed_value_per_tonne": 29293.610361860075,
-    "breakeven_ardeb_blended": 5505.231858889895,
-    "breakeven_ardeb_full_delivery": 4394.0415542790115
+    "needed_value_per_tonne": 37985.163202683616,
+    "breakeven_ardeb_blended": 7127.870329078885,
+    "breakeven_ardeb_full_delivery": 5697.774480402542
    },
    "Qalyubia": {
     "yield_t_ha": 6.786,
-    "needed_value_per_tonne": 30411.65414077575,
-    "breakeven_ardeb_blended": 5715.85403101652,
-    "breakeven_ardeb_full_delivery": 4561.748121116362
+    "needed_value_per_tonne": 39434.935862497216,
+    "breakeven_ardeb_blended": 7410.831848499094,
+    "breakeven_ardeb_full_delivery": 5915.2403793745825
    },
    "Damietta": {
     "yield_t_ha": 6.569,
-    "needed_value_per_tonne": 31416.27112183045,
-    "breakeven_ardeb_blended": 5899.411974718887,
-    "breakeven_ardeb_full_delivery": 4712.4406682745675
+    "needed_value_per_tonne": 40737.62745667622,
+    "breakeven_ardeb_blended": 7657.200187076247,
+    "breakeven_ardeb_full_delivery": 6110.644118501433
    }
   }
  }

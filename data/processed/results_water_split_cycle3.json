@@ -55,82 +55,82 @@
   "land_share_published": {
    "frontier_cover0": {
     "status": "Optimal",
-    "margin": 221699177649.90744,
-    "cvar": 195645625197.83737,
-    "wheat_min": 0.0,
-    "wheat_expected": 0.0,
+    "margin": 280360366888.08356,
+    "cvar": 244896386018.31296,
+    "wheat_min": 661823.1428386308,
+    "wheat_expected": 667365.1099916412,
     "planted": {
-     "Wheat": 0.0,
+     "Wheat": 90401.975,
      "Sugar beet": 0.0,
      "Potatoes_winter": 251487.054,
      "Berseem": 502974.112,
      "Rice": 0.0,
-     "Maize_summer": 164291.74755,
+     "Maize_summer": 215282.29502,
      "Potatoes_summer": 251487.054,
-     "Maize_nili": 197591.580455,
-     "Potatoes_nili": 215958.90959999998
+     "Maize_nili": 249952.66317999997,
+     "Potatoes_nili": 0.0
     }
    },
    "frontier_cover25": {
     "status": "Optimal",
-    "margin": 192795390204.091,
-    "cvar": 164187153199.44434,
-    "wheat_min": 5149999.990922955,
-    "wheat_expected": 5197586.550927262,
+    "margin": 257955839973.1599,
+    "cvar": 220037476400.11618,
+    "wheat_min": 5149999.982423246,
+    "wheat_expected": 5182207.955406378,
     "planted": {
-     "Wheat": 750884.8587999999,
+     "Wheat": 752279.271,
      "Sugar beet": 0.0,
-     "Potatoes_winter": 169440.138,
-     "Berseem": 346396.9863,
+     "Potatoes_winter": 141188.04,
+     "Berseem": 374779.48,
      "Rice": 0.0,
-     "Maize_summer": 50536.936324999995,
-     "Potatoes_summer": 250835.2912,
-     "Maize_nili": 64928.999833,
-     "Potatoes_nili": 165904.8255
+     "Maize_summer": 119703.18974999999,
+     "Potatoes_summer": 247836.1555,
+     "Maize_nili": 104246.365204,
+     "Potatoes_nili": 0.0
     }
    },
-   "ladder_cost_at_25_bn_egp": 28.903787445816437,
+   "ladder_cost_at_25_bn_egp": 22.404526914923647,
    "ceiling": {
     "status": "Optimal",
-    "cover": 0.2783395776699029,
-    "wheat_t": 5733795.3,
-    "months": 3.3400749320388345
+    "cover": 0.2781176601941747,
+    "wheat_t": 5729223.8,
+    "months": 3.3374119223300966
    },
    "shadow_prices_cover25_relaxed": {
     "status": "Optimal",
-    "margin_relaxed": 192809467940.18323,
+    "margin_relaxed": 257969793538.87573,
     "by_governorate": {
      "Beheira": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 14.063015940000001,
+      "shadow_price_egp_per_m3_sum_over_scenarios": 19.350174806,
       "binding_scenarios_of_27": 27
      },
      "Sharkia": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 13.542789139999998,
-      "binding_scenarios_of_27": 26
+      "shadow_price_egp_per_m3_sum_over_scenarios": 19.220225949999996,
+      "binding_scenarios_of_27": 27
      },
      "Dakahlia": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 17.735752060000003,
+      "shadow_price_egp_per_m3_sum_over_scenarios": 25.087133889999997,
       "binding_scenarios_of_27": 27
      },
      "Kafr El Sheikh": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 18.114555919999997,
-      "binding_scenarios_of_27": 23
+      "shadow_price_egp_per_m3_sum_over_scenarios": 26.34404142,
+      "binding_scenarios_of_27": 26
      },
      "Gharbia": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 12.43543533,
+      "shadow_price_egp_per_m3_sum_over_scenarios": 18.115139669999998,
       "binding_scenarios_of_27": 27
      },
      "Menoufia": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 14.000771989999999,
-      "binding_scenarios_of_27": 25
+      "shadow_price_egp_per_m3_sum_over_scenarios": 21.54444438,
+      "binding_scenarios_of_27": 27
      },
      "Qalyubia": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 14.11356132,
-      "binding_scenarios_of_27": 26
+      "shadow_price_egp_per_m3_sum_over_scenarios": 21.5444442866,
+      "binding_scenarios_of_27": 27
      },
      "Damietta": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 14.113561369999998,
-      "binding_scenarios_of_27": 26
+      "shadow_price_egp_per_m3_sum_over_scenarios": 21.544444430000002,
+      "binding_scenarios_of_27": 27
      }
     }
    },
@@ -138,107 +138,107 @@
     "Kafr El Sheikh",
     "Dakahlia",
     "Damietta",
+    "Menoufia",
     "Qalyubia",
     "Beheira",
-    "Menoufia",
     "Sharkia",
     "Gharbia"
    ],
-   "seconds": 12.262989521026611
+   "seconds": 9.453964710235596
   },
   "duty_weighted_alternative": {
    "frontier_cover0": {
     "status": "Optimal",
-    "margin": 222872613220.2545,
-    "cvar": 196698854985.61896,
-    "wheat_min": 0.0,
-    "wheat_expected": 0.0,
+    "margin": 281631581777.2048,
+    "cvar": 246871899947.7851,
+    "wheat_min": 623546.4577645764,
+    "wheat_expected": 628767.9040447494,
     "planted": {
-     "Wheat": 0.0,
+     "Wheat": 85173.558,
      "Sugar beet": 0.0,
      "Potatoes_winter": 251487.054,
      "Berseem": 502974.112,
      "Rice": 0.0,
-     "Maize_summer": 140926.00553,
+     "Maize_summer": 221544.86971,
      "Potatoes_summer": 251487.054,
-     "Maize_nili": 213110.579955,
-     "Potatoes_nili": 232767.11366499998
+     "Maize_nili": 245882.77484399997,
+     "Potatoes_nili": 0.0
     }
    },
    "frontier_cover25": {
     "status": "Optimal",
-    "margin": 194100228222.2395,
-    "cvar": 164927167816.2986,
-    "wheat_min": 5149999.989314044,
-    "wheat_expected": 5207074.164285801,
+    "margin": 260630656507.53342,
+    "cvar": 222069860920.22195,
+    "wheat_min": 5149999.992353857,
+    "wheat_expected": 5191247.576368209,
     "planted": {
-     "Wheat": 750374.0348,
+     "Wheat": 751257.799,
      "Sugar beet": 0.0,
-     "Potatoes_winter": 227571.246,
-     "Berseem": 293096.3326,
+     "Potatoes_winter": 141188.04,
+     "Berseem": 378700.3468,
      "Rice": 0.0,
-     "Maize_summer": 23007.00125,
-     "Potatoes_summer": 246497.9026,
-     "Maize_nili": 123979.688858,
-     "Potatoes_nili": 156368.9328
+     "Maize_summer": 75356.50915215,
+     "Potatoes_summer": 237737.63856,
+     "Maize_nili": 161815.682585,
+     "Potatoes_nili": 0.0
     }
    },
-   "ladder_cost_at_25_bn_egp": 28.772384998014985,
+   "ladder_cost_at_25_bn_egp": 21.000925269671356,
    "ceiling": {
     "status": "Optimal",
-    "cover": 0.2783395776699029,
-    "wheat_t": 5733795.3,
-    "months": 3.3400749320388345
+    "cover": 0.2781176601941747,
+    "wheat_t": 5729223.8,
+    "months": 3.3374119223300966
    },
    "shadow_prices_cover25_relaxed": {
     "status": "Optimal",
-    "margin_relaxed": 194109442550.2203,
+    "margin_relaxed": 260634244460.04214,
     "by_governorate": {
      "Beheira": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 15.952300549999999,
-      "binding_scenarios_of_27": 23
+      "shadow_price_egp_per_m3_sum_over_scenarios": 21.640572230999997,
+      "binding_scenarios_of_27": 27
      },
      "Sharkia": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 14.08686103,
+      "shadow_price_egp_per_m3_sum_over_scenarios": 19.220226019999995,
       "binding_scenarios_of_27": 27
      },
      "Dakahlia": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 15.45690977,
+      "shadow_price_egp_per_m3_sum_over_scenarios": 22.59884724,
       "binding_scenarios_of_27": 27
      },
      "Kafr El Sheikh": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 14.113561279999999,
-      "binding_scenarios_of_27": 25
-     },
-     "Gharbia": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 15.814522260000004,
+      "shadow_price_egp_per_m3_sum_over_scenarios": 21.54444433,
       "binding_scenarios_of_27": 27
      },
+     "Gharbia": {
+      "shadow_price_egp_per_m3_sum_over_scenarios": 21.28001316,
+      "binding_scenarios_of_27": 25
+     },
      "Menoufia": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 15.945281300000001,
-      "binding_scenarios_of_27": 24
+      "shadow_price_egp_per_m3_sum_over_scenarios": 22.088696669999997,
+      "binding_scenarios_of_27": 27
      },
      "Qalyubia": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 19.988497949999996,
+      "shadow_price_egp_per_m3_sum_over_scenarios": 26.557850359999996,
       "binding_scenarios_of_27": 27
      },
      "Damietta": {
-      "shadow_price_egp_per_m3_sum_over_scenarios": 15.210876557999999,
-      "binding_scenarios_of_27": 25
+      "shadow_price_egp_per_m3_sum_over_scenarios": 22.751009410000005,
+      "binding_scenarios_of_27": 27
      }
     }
    },
    "shadow_price_ranking": [
     "Qalyubia",
-    "Beheira",
-    "Menoufia",
-    "Gharbia",
-    "Dakahlia",
     "Damietta",
+    "Dakahlia",
+    "Menoufia",
+    "Beheira",
     "Kafr El Sheikh",
+    "Gharbia",
     "Sharkia"
    ],
-   "seconds": 14.697484731674194
+   "seconds": 25.171306133270264
   }
  }
 }
