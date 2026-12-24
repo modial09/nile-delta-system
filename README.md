@@ -2,6 +2,8 @@
 
 I am Mohamed Diallo. This repository holds my applied project for graduate study in business analytics: a study of the wheat promise in the Nile Delta, built on a two stage stochastic programme.
 
+This study is the analytical core of a wider field research programme of mine, Agricultural Systems and Water Allocation in Egypt. The programme pairs field visits across Egyptian governorates with modelling: I visit farms and irrigation systems in person, trace how water reaches the land and how produce reaches a buyer, and then ask which parts of what I saw a model can price. Two visits are complete, to Beni Suef and Ismailia, and Section 10 of the paper reports them. Visits to Mansoura, Menoufia and Kafr El Sheikh come next, and Siwa, Sinai and Aswan follow later. This repository holds the modelling half of the programme. No field number from the visits enters the model.
+
 ## The study in brief
 
 Egypt consumes about 20.6 million tonnes of wheat a year and grows roughly half of it at home. The subsidised baladi loaf makes wheat the one promise the Egyptian state cannot break, and two decisions decide how much of that promise is kept at home. The first is a promise about land: what share of national wheat consumption should the Delta be required to grow, in a bad water year as well as a good one? The second is a price: what should the state announce, each autumn, as the price it will pay farmers for the coming harvest? This study prices both decisions, and reports the weak results with the strong ones.
