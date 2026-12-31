@@ -43,6 +43,8 @@ The full pipeline was rerun end to end on 23 December 2026, on the frozen data a
 - `FORMULAS.md`, in the repository root, lists every formula the code uses, matched function by function.
 - `data_loading.py` and `routing_model.py` are earlier working files I keep for reference.
 
+One note on the language bar: GitHub counts bytes, not work. The model is the Python in `src/`. The HTML in this repository is presentation only, the papers rendered for the web and the interactive study page, and the rendered papers are marked as generated files, which is what they are.
+
 ## How to run
 
 Install the packages in `requirements.txt` in the environment at `.venv`, then from the project root run, in this order:
