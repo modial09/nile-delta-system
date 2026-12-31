@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the Numbers Come From: An Interactive Field Journey in Egypt</title>
+<meta name="description" content="The field journey behind a study of Egypt's wheat promise: an interactive map, a working guarantee ladder, a greenhouse you can look inside, and the nights and lunches of Beni Suef, Ismailia, Mansoura and Kafr El Sheikh. By Mohamed Diallo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#10243e; --accent:#2251FF; --ink:#1c1c1c; --muted:#555b63;
+    --line:#c9ced4; --paper:#ffffff; --wash:#f4f6f8; --water:#7fa8c9;
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Jost", "Segoe UI", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+    font-size:20px;line-height:1.68;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  ::selection{background:#dbe4f5;}
+  a{color:var(--accent);}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+
+  #progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:80;}
+
+  /* journey rail: the route itself, filling as you travel */
+  #rail{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:70;width:150px;}
+  #rail .track{position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line);}
+  #rail .fill{position:absolute;left:5px;top:8px;width:2px;background:var(--accent);height:0;}
+  #rail a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);
+    font-family:var(--sans);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:7px 0;position:relative;line-height:1.2;}
+  #rail a i{width:12px;height:12px;border-radius:50%;border:2px solid var(--navy);background:#fff;flex:none;z-index:1;}
+  #rail a.on{color:var(--navy);font-weight:600;}
+  #rail a.on i{background:var(--accent);border-color:var(--accent);}
+  @media (max-width:1180px){ #rail{display:none;} }
+
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+  .wide{max-width:1060px;margin:0 auto;padding:0 24px;}
+
+  header.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding:52px 24px 40px;position:relative;background:#08182c;overflow:hidden;}
+  #herocanvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  header.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg, rgba(8,24,44,.94) 26%, rgba(8,24,44,.55) 52%, rgba(8,24,44,0) 78%);}
+  @media (max-width:819px){ header.hero::after{background:linear-gradient(180deg, rgba(8,24,44,.88), rgba(8,24,44,.72));} }
+  .hero-inner{position:relative;z-index:2;max-width:920px;margin:0 auto;width:100%;}
+  @media (min-width:820px){
+    header.hero h1{max-width:660px;}
+    header.hero .lede{max-width:590px;}
+  }
+  header.hero h1{color:#f4f8fc;}
+  header.hero .lede{color:#e6eef6;}
+  header.hero .author{color:#9fb6ca;}
+  header.hero .scrollcue{color:#9fb6ca;}
+  header.hero .scrollcue::after{background:#e6eef6;}
+  header.hero .hero-rule{border-top-color:var(--accent);}
+  .kicker{font-family:var(--sans);color:var(--accent);font-size:15px;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px;}
+  h1{font-family:var(--serif);font-weight:600;color:var(--navy);
+    font-size:clamp(46px,7.5vw,80px);line-height:1.04;margin:0 0 22px;}
+  .lede{font-size:clamp(21px,2.6vw,26px);line-height:1.5;margin:0 0 16px;max-width:36em;}
+  .author{font-family:var(--sans);color:var(--muted);font-size:16px;letter-spacing:.04em;margin:0 0 30px;}
+  .hero-rule{border:none;border-top:2.5px solid var(--accent);margin:0 0 26px;width:100%;}
+  #routeline{width:100%;height:74px;display:block;}
+  #routeline path{fill:none;stroke:var(--accent);stroke-width:2.5;}
+  #routeline circle{fill:#fff;stroke:var(--navy);stroke-width:2;}
+  #routeline text{font-family:var(--sans);font-size:13px;fill:var(--navy);letter-spacing:.06em;}
+  .scrollcue{font-family:var(--sans);font-size:14px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);display:flex;align-items:center;gap:10px;margin-top:18px;}
+  .scrollcue::after{content:"";display:block;width:1.5px;height:44px;background:var(--navy);
+    animation:cue 2.2s ease-in-out infinite;}
+  @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top;}50%{transform:scaleY(1);}}
+  @media (prefers-reduced-motion: reduce){ .scrollcue::after{animation:none;} }
+
+  section.chapter{padding:100px 0 20px;position:relative;}
+  .bignum{font-family:var(--sans);font-weight:600;color:var(--accent);opacity:.16;
+    font-size:clamp(96px,17vw,190px);line-height:.8;margin:0;user-select:none;}
+  .chnum{font-family:var(--sans);color:var(--accent);font-weight:600;font-size:19px;margin:0;}
+  h2{font-family:var(--sans);font-weight:500;color:var(--navy);
+    font-size:clamp(28px,4.2vw,40px);line-height:1.22;margin:6px 0 10px;}
+  .scope{color:var(--muted);font-size:18px;margin:0 0 26px;font-style:italic;}
+  p{margin:0 0 18px;}
+  .lead-in{font-weight:600;color:var(--navy);}
+  .callout{border-left:3px solid var(--accent);background:var(--wash);
+    padding:18px 22px;margin:26px 0;font-size:19px;}
+  .callout p:last-child{margin-bottom:0;}
+  figure{margin:30px 0;}
+  figure img{width:100%;height:auto;display:block;}
+  figcaption{color:var(--muted);font-size:16.5px;margin-top:10px;line-height:1.45;}
+
+  .exhibit{border:1px solid var(--line);border-top:3px solid var(--navy);padding:26px 28px;margin:34px 0;background:#fff;}
+  .exhibit .xlabel{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 10px;}
+  .exhibit .xline{font-size:clamp(25px,3.6vw,34px);line-height:1.3;color:var(--navy);font-weight:600;margin:0 0 8px;}
+  .exhibit .xattr{color:var(--muted);font-size:17px;margin:0;}
+
+  .slot{border:2px dashed var(--line);background:var(--wash);padding:34px 28px;margin:30px 0;text-align:center;}
+  .slot b{display:block;font-family:var(--sans);font-weight:600;color:var(--navy);
+    font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px;}
+  .slot p{font-size:17.5px;color:var(--muted);margin:0;}
+
+  .seg{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+  .seg button{font-family:var(--sans);font-size:16.5px;padding:10px 20px;border:1.5px solid var(--navy);
+    background:#fff;color:var(--navy);cursor:pointer;border-radius:2px;}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff;}
+  .seg button:hover{border-color:var(--accent);}
+  .seglabel{font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);margin:22px 0 0;}
+
+  /* map */
+  .mapbox{border:1px solid var(--line);background:#fbfcfd;padding:10px 6px 4px;}
+  #routemap{width:100%;height:auto;display:block;}
+  #routemap path.gov{fill:#e8eef4;stroke:#fff;stroke-width:1.2;}
+  #routemap path.route{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;}
+  #routemap text.glabel{font-family:var(--sans);font-size:12.5px;fill:#41546c;pointer-events:none;}
+  #routemap .marker{cursor:pointer;}
+  #routemap .marker circle.core{fill:var(--accent);stroke:#fff;stroke-width:2;}
+  #routemap .marker circle.pulse{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:.55;}
+  #routemap .marker text{font-family:var(--sans);font-size:15px;font-weight:600;fill:var(--navy);pointer-events:none;}
+  #routemap .marker:focus{outline:none;}
+  #routemap .marker:focus circle.core{stroke:var(--navy);stroke-width:3;}
+  .placepanel{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--wash);
+    padding:20px 24px;margin:18px 0 6px;}
+  .placepanel h3{font-family:var(--sans);font-weight:600;color:var(--navy);font-size:21px;margin:0 0 6px;}
+  .placepanel p{font-size:18.5px;margin:0 0 10px;}
+  .placepanel p:last-child{margin-bottom:0;}
+
+  /* water door pinned scene */
+  .pintrack{height:280vh;position:relative;}
+  .pinstage{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 0;}
+  #doorsvg{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fbfcfd;}
+  #doorstep{font-family:var(--sans);font-size:clamp(19px,2.6vw,25px);color:var(--navy);font-weight:500;
+    min-height:2.4em;margin:16px 0 0;text-align:center;}
+  #doorhint{font-family:var(--sans);font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);text-align:center;margin:6px 0 0;}
+
+  /* ladder instrument */
+  .instrument{border:1px solid var(--line);padding:26px 28px;background:#fff;margin:26px 0;}
+  .bignum-out{font-family:var(--sans);font-weight:600;color:var(--navy);
+    font-size:clamp(52px,9vw,92px);line-height:1;margin:8px 0 2px;}
+  .bignum-out small{display:block;font-size:19px;font-weight:500;color:var(--muted);letter-spacing:.04em;margin-top:8px;}
+  .barwrap{background:var(--wash);height:30px;position:relative;margin:20px 0 8px;}
+  .barfill{background:var(--accent);height:100%;width:0;transition:width .7s ease;}
+  .scaleline{display:flex;justify-content:space-between;font-family:var(--sans);font-size:13.5px;color:var(--muted);}
+  .gauge{margin:46px 0 6px;}
+  .gauge .gtrack{position:relative;height:14px;background:linear-gradient(to right,#dbe7f2,#b9d2e8);border:1px solid var(--line);}
+  .gauge .gmark{position:absolute;top:-7px;width:3px;height:28px;background:var(--navy);}
+  .gauge .gwall{position:absolute;top:-12px;bottom:-12px;width:6px;background:var(--navy);}
+  .gauge .gwall::after{content:"";position:absolute;top:-12px;left:-4px;right:-4px;height:6px;background:var(--navy);}
+  .gauge .glab{position:absolute;top:-32px;transform:translateX(-50%);font-family:var(--sans);
+    font-size:13.5px;font-weight:600;color:var(--navy);white-space:nowrap;text-align:center;}
+  .gauge .gwallab{position:absolute;top:22px;transform:translateX(-88%);font-family:var(--sans);
+    font-size:13.5px;font-weight:600;color:var(--navy);white-space:nowrap;text-align:right;}
+  .honest{font-size:17.5px;color:var(--muted);margin-top:52px;}
+  .honest p{margin:0 0 10px;}
+
+  /* greenhouse 3D */
+  #ghwrap{position:relative;border:1px solid var(--line);background:#0e1a26;}
+  #gh3d{width:100%;height:520px;display:block;touch-action:none;cursor:grab;}
+  #gh3d:active{cursor:grabbing;}
+  @media (max-width:700px){ #gh3d{height:400px;} }
+  .ghlabels{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;
+    padding:12px 16px;pointer-events:none;font-family:var(--sans);font-size:13px;
+    letter-spacing:.12em;text-transform:uppercase;color:#dfe9f2;}
+  #ghfallback{display:none;padding:22px;font-family:var(--sans);font-size:16.5px;color:#dfe9f2;}
+
+  /* kafr night scene */
+  #nightwrap{position:relative;border:1px solid var(--line);background:#08131f;}
+  #night{width:100%;height:460px;display:block;}
+  @media (max-width:700px){ #night{height:360px;} }
+  #nightquote{position:absolute;left:0;right:0;bottom:0;padding:20px 28px 24px;opacity:0;
+    transition:opacity 1.2s ease;background:linear-gradient(to top,rgba(4,10,17,.88),rgba(4,10,17,0));}
+  #nightquote.on{opacity:1;}
+  #nightquote .xline{color:#f2f6fa;font-size:clamp(24px,3.4vw,33px);font-weight:600;line-height:1.3;margin:0 0 4px;}
+  #nightquote .xattr{color:#aebfd0;font-size:16.5px;margin:0;}
+
+  .explore{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0;}
+  @media (max-width:700px){ .explore{grid-template-columns:1fr;} }
+  .explore a{display:block;border:1px solid var(--line);padding:18px 20px;text-decoration:none;color:var(--ink);background:#fff;}
+  .explore a:hover{border-color:var(--accent);}
+  .explore b{font-family:var(--sans);font-weight:500;color:var(--navy);display:block;font-size:18.5px;margin-bottom:3px;}
+  .explore span{font-size:16.5px;color:var(--muted);}
+
+  footer{border-top:1px solid var(--line);margin-top:70px;padding:26px 24px 44px;text-align:center;
+    color:var(--muted);font-size:16.5px;}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .barfill{transition:none;}
+    #nightquote{transition:none;}
+  }
+  @media print{
+    #progress, #rail, .scrollcue, .pintrack{height:auto;}
+    .pinstage{position:static;min-height:0;}
+    body{font-size:13.5pt;line-height:1.55;}
+    .reveal{opacity:1 !important;transform:none !important;transition:none !important;}
+    #nightquote{opacity:1 !important;}
+    a{color:var(--ink);text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<nav id="rail" aria-label="The journey">
+  <div class="track" aria-hidden="true"></div><div class="fill" id="railfill" aria-hidden="true"></div>
+  <a href="#question" data-ch="question"><i></i><span>The question</span></a>
+  <a href="#benisuef" data-ch="benisuef"><i></i><span>Beni Suef</span></a>
+  <a href="#ismailia" data-ch="ismailia"><i></i><span>Ismailia</span></a>
+  <a href="#mansoura" data-ch="mansoura"><i></i><span>Mansoura</span></a>
+  <a href="#kafr" data-ch="kafr"><i></i><span>Kafr El Sheikh</span></a>
+  <a href="#changed" data-ch="changed"><i></i><span>What changed</span></a>
+  <a href="#door" data-ch="door"><i></i><span>The study</span></a>
+</nav>
+
+<header class="hero">
+  <canvas id="herocanvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+  <p class="kicker">Agricultural Systems and Water Allocation in Egypt</p>
+  <h1>Where the Numbers Come From</h1>
+  <p class="lede">A farmer some distance away needed the water door opened, so the water could travel to his land. He did not walk over, and he did not telephone. He shouted a name across the fields, the name of the man I was standing with, and the man beside me opened the door at once, without a question and without a price. If the turn had been reversed, he told me later, the other man would have done the same for him.</p>
+  <p class="lede">I am a student of data. In December 2026 I went to the farms of Egypt to see where the numbers in my study come from. This page is that journey, and it is built to be travelled: touch the map, work the ladder, step inside the greenhouse, go out on the river at night.</p>
+  <p class="author">Mohamed Diallo · Field visits in Egypt, December 2026</p>
+  <hr class="hero-rule">
+  <p class="scrollcue">The journey, in the order it happened</p>
+  </div>
+</header>
+
+<main>
+<!-- CHAPTER 1 : THE QUESTION, THE MAP, THE DOOR, THE LADDER -->
+<section class="chapter" id="question">
+  <div class="wrap">
+    <p class="bignum" aria-hidden="true">01</p>
+    <p class="chnum">Chapter 1</p>
+    <h2>One question took me to the farms: what does it cost Egypt to keep its wheat promise?</h2>
+    <p class="scope">The study behind the journey, in plain words. Everything on this page that can be touched, can be worked.</p>
+    <p><span class="lead-in">Egypt eats about 20.6 million tonnes of wheat a year</span> and grows roughly half of it at home. The subsidised baladi loaf makes wheat the one promise the Egyptian state cannot break, and the promise has a price. What share of the wheat the country eats should the Nile Delta be required to grow, in a bad water year as well as a good one, and what does holding that share cost?</p>
+    <p>I built a model to price that question: a two stage stochastic programme over the eight Delta governorates, which plants its winter plan in November, before anyone knows the water year, and then adapts when the water is known, in the same order as the farmer and the ministry decide.</p>
+    <p><span class="lead-in">The map below is the study area, drawn from the project's own map layers.</span> The pale shapes are the eight governorates of the model. The four marked places are where I went. Two of them, Beni Suef and Ismailia, stand outside the eight, and the map says so by showing them outside the shaded fan. Select any marker to read what happened there, then travel on to its chapter.</p>
+  </div>
+  <div class="wide">
+    <div class="mapbox">
+      <svg id="routemap" viewBox="0 0 920 700" role="group" aria-label="Map of Egypt's Nile Delta with the eight study governorates shaded and the four field visit places marked. Each marker can be selected."></svg>
+    </div>
+    <div class="placepanel" id="placepanel" aria-live="polite">
+      <h3 id="placetitle">The four journeys</h3>
+      <p id="placebody">Beni Suef on 11 December, Ismailia on 15 December, Mansoura and Kafr El Sheikh on 25 December 2026. Select a marker on the map, and the blue line draws the journey in the order it happened.</p>
+      <p><a href="#benisuef" id="placelink">Begin with the first visit, Beni Suef</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p style="margin-top:26px;"><span class="lead-in">Why I went to the farms at all.</span> A model reads formal records: planted areas, published yields, announced prices. But the records do not show how water actually reaches a field, who opens the gate, or what a farmer does when the water does not come. I did not trust an answer I had never stood inside. So before I trusted the model, I went to look at the system it claims to describe. The first thing that system showed me was a door.</p>
+  </div>
+
+  <div class="pintrack" id="doortrack">
+    <div class="pinstage">
+      <div class="wide">
+        <svg id="doorsvg" viewBox="0 0 920 380" role="img" aria-label="A canal, a water door between two fields, and a basin. As you scroll, the door opens and the water travels through to the neighbour's field.">
+          <rect x="0" y="0" width="920" height="380" fill="#fbfcfd"></rect>
+          <rect x="0" y="300" width="920" height="80" fill="#e9e2d2"></rect>
+          <text x="30" y="46" font-family="Jost, sans-serif" font-size="15" fill="#555b63" letter-spacing="2">THE CANAL</text>
+          <rect x="30" y="70" width="330" height="200" fill="#dcebf6"></rect>
+          <g id="doorflow" stroke="#7fa8c9" stroke-width="3" stroke-linecap="round">
+            <line x1="52" y1="110" x2="330" y2="110"></line>
+            <line x1="52" y1="160" x2="330" y2="160"></line>
+            <line x1="52" y1="210" x2="330" y2="210"></line>
+            <line x1="52" y1="250" x2="330" y2="250"></line>
+          </g>
+          <rect x="560" y="70" width="330" height="200" fill="#f1ecdd"></rect>
+          <rect id="doorbasin" x="560" y="270" width="330" height="0" fill="#7fa8c9" opacity="0.75"></rect>
+          <g id="doorstream" opacity="0">
+            <polygon points="388,148 560,148 560,214 388,214" fill="#7fa8c9" opacity="0.45"></polygon>
+            <path d="M392,168 C450,150 500,186 560,168" fill="none" stroke="#5b8ab5" stroke-width="6" stroke-linecap="round"></path>
+            <path d="M392,196 C450,182 500,210 560,196" fill="none" stroke="#5b8ab5" stroke-width="5" stroke-linecap="round" opacity="0.7"></path>
+          </g>
+          <rect x="368" y="52" width="14" height="236" fill="#10243e"></rect>
+          <g id="doorgate">
+            <rect x="382" y="70" width="150" height="200" fill="#8a6f4d"></rect>
+            <line x1="382" y1="120" x2="532" y2="120" stroke="#6f573c" stroke-width="4"></line>
+            <line x1="382" y1="180" x2="532" y2="180" stroke="#6f573c" stroke-width="4"></line>
+            <line x1="382" y1="240" x2="532" y2="240" stroke="#6f573c" stroke-width="4"></line>
+          </g>
+          <text x="600" y="46" font-family="Jost, sans-serif" font-size="15" fill="#555b63" letter-spacing="2">THE NEIGHBOUR'S FIELD</text>
+          <text id="doorshout" x="460" y="345" text-anchor="middle" font-family="Jost, sans-serif" font-size="21" font-weight="600" fill="#2251FF" opacity="0">A name, shouted across the fields</text>
+        </svg>
+        <p id="doorstep">Keep scrolling. A farmer some distance away needs this door opened.</p>
+        <p id="doorhint">Scroll to open the door</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p><span class="lead-in">That door is the whole study in one object.</span> Behind it stands a price, and the price can be worked, not just read. The instrument below is the model's guarantee ladder. Choose a cover level, choose a price basis, and watch what the promise costs. The wall at the right is real: it is the highest cover the Delta can hold in every water year at once.</p>
+    <div class="instrument" id="ladder">
+      <p class="seglabel">Cover: the share of national wheat use the Delta must grow in every water year</p>
+      <div class="seg" role="group" aria-label="Cover level">
+        <button type="button" class="rungbtn" data-rung="15" aria-pressed="true">15 percent</button>
+        <button type="button" class="rungbtn" data-rung="20" aria-pressed="false">20 percent</button>
+        <button type="button" class="rungbtn" data-rung="25" aria-pressed="false">25 percent</button>
+      </div>
+      <p class="seglabel">Price basis</p>
+      <div class="seg" role="group" aria-label="Price basis">
+        <button type="button" class="basisbtn" data-basis="pub" aria-pressed="true">Published basis</button>
+        <button type="button" class="basisbtn" data-basis="cor" aria-pressed="false">Corrected basis</button>
+      </div>
+      <p class="bignum-out"><span id="costnum">6.6</span> <small>billion pounds, the cost of the guarantee</small></p>
+      <div class="barwrap"><div class="barfill" id="costbar"></div></div>
+      <div class="scaleline"><span>0</span><span id="baselab">against a baseline of 280.4 billion pounds with no guarantee</span><span>25 billion</span></div>
+      <div class="gauge" aria-hidden="true">
+        <div class="gtrack">
+          <div class="gmark" id="gmark" style="left:50%"></div>
+          <div class="gwall" id="gwall" style="left:92.7%"></div>
+          <div class="glab" id="gmarklab" style="left:50%">20 percent cover</div>
+          <div class="gwallab" style="left:92.7%">The ceiling, 27.81 percent</div>
+        </div>
+      </div>
+      <div class="honest">
+        <p id="robustnote" style="display:none">At 15 percent cover, one honest gap stands open. The robust version of the model, built to protect against the worst water years, returned no plan at this level: a numerical failure of the solve, recorded rather than repaired quietly. No robust figure at 15 percent exists, and none is claimed.</p>
+        <p>These are the model's answers, and a model is only as honest as its label. This study is exploratory. Its check routines pass sixteen of sixteen for the land programme and twelve of thirteen for the price analysis, and the one failure is printed in the study, not buried under it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 2 : BENI SUEF -->
+<section class="chapter wrap reveal" id="benisuef">
+  <p class="bignum" aria-hidden="true">02</p>
+  <p class="chnum">Chapter 2 · 11 December 2026</p>
+  <h2>In Beni Suef I learned that the farmer plants first and learns his water later</h2>
+  <p class="scope">Beni Suef, outside the Delta · The first visit of the programme, made with my Arabic professor</p>
+  <p><span class="lead-in">I asked the farmer to begin with the water itself,</span> and to trace its route from the start. He walked me along it point by point. Water travels from the Nile into a main canal, and from there into branch canals that split under the irrigation authority, which gives the branches their names, so people can say which branch to open. A developed irrigation project pumps water into pipes that bring it to the plot, and from there the water moves gate after gate, open here and it enters here, open here and it enters here, until the field itself floods. Water is present for five days and then absent for ten, and the whole farm lives inside that turn.</p>
+  <p>The winter ground I walked carried wheat and clover. The wheat goes in once a year, in November, and comes out in May, and it asks for water only about once a month. The clover beside it feeds the livestock: it sprouts in three days, takes its first cut after forty days, and is cut monthly through the season. A small grower here does not carry his wheat to a mill himself. He sells to a trader, who collects small lots from many farmers and carries the gathered crop onward, and part of what is grown never leaves the household at all: food for the family, feed for its animals.</p>
+  <p><span class="lead-in">Nobody meters the water at the farm gate.</span> Asked how much water one irrigation takes, the farmer answered that it is not fixed. It differs from farmer to farmer. A greedy farmer floods deep, while a careful one opens less, and the water level does not rise above a mark that he showed us. Skill takes the place of measurement: knowing how far to open, and when to stop, is the control system.</p>
+  <div class="exhibit">
+    <p class="xlabel">Exhibit · The first lesson</p>
+    <p class="xline">The plan is planted in November. The water year is learned afterwards. That order is not a modelling convenience. It is a fact about Egyptian farming.</p>
+    <p class="xattr">The reason the model plants first and adapts second, seen at the head of a canal system that is not even the Delta's.</p>
+  </div>
+</section>
+
+<!-- CHAPTER 3 : ISMAILIA AND THE GREENHOUSE -->
+<section class="chapter" id="ismailia">
+  <div class="wrap">
+    <p class="bignum" aria-hidden="true">03</p>
+    <p class="chnum">Chapter 3 · 15 December 2026</p>
+    <h2>In Ismailia a greenhouse stands on wire, string and hands, and on nothing else</h2>
+    <p class="scope">Ismailia · About four vegetable farms, and one greenhouse I have not stopped thinking about</p>
+    <p><span class="lead-in">There is no Nile at Ismailia,</span> yet the farms run on Nile water, carried east by canal from the Cairo area and joined to water from the farms' own wells. Inside one greenhouse, the whole structure of the work is overhead. A permanent grid of wire crosses the roof space. From the wire, one string drops to each plant. The cucumber climbs its string by itself. The pepper does not climb, so a hand winds it around its string, week after week, as it grows. Along both sides of each row, white strings run level and hold the bush in, so the plants stand upright and the fruit stays off the wet soil.</p>
+    <p>Before the photographs, step inside. The room below is that greenhouse, rebuilt to its real proportions: the wire grid overhead, one string per plant, the rows running away from where you stand. Drag to look around it.</p>
+  </div>
+  <div class="wide">
+    <div id="ghwrap">
+      <canvas id="gh3d" aria-label="A three dimensional view inside the Ismailia greenhouse: an overhead wire grid, one string hanging to each plant, and plant rows running away from the viewer. Drag to look around."></canvas>
+      <div class="ghlabels"><span>Wire grid overhead</span><span>One string per plant</span><span>Drag to look around</span></div>
+      <div id="ghfallback">The three dimensional view could not start in this browser. Nothing is lost: the photographs below show the same room, taken by the author inside it.</div>
+    </div>
+    <p style="color:var(--muted);font-size:16.5px;margin-top:10px;">The greenhouse at Ismailia, rebuilt as a room you can look around. Wire, string and plants only, in the proportions of the real house. The photographs that follow are the room itself.</p>
+  </div>
+  <div class="wrap">
+    <figure>
+      <img src="images/ismailia_winding.jpg" alt="A farmer winding a pepper plant by hand around the string that carries it, inside a greenhouse in Ismailia" loading="lazy">
+      <figcaption>The farmer winding a plant by hand around its string, the weekly work that carries the plant as it grows. Photograph by the author, Ismailia, 15 December 2026.</figcaption>
+    </figure>
+    <p>The climate system is the same kind of thinking, and it has no machine in it. The plastic itself holds a big difference between inside and outside. In cold weather the curtains come down. In summer the curtains go up, and the farmer paints white whitewash on the plastic, so it makes a share of shade, because the heat left alone will bring disease and the fly. Seedlings are hardened before they go to the field by moving them out of the plastic and under a shade net, so the move does not shock them. When I asked what device runs all of this, the answer came back plainly: without a device. Some growers buy a machine for the tying and winding. These farmers did not buy any machine for it.</p>
+    <figure>
+      <img src="images/ismailia_overhead.jpg" alt="The overhead wire grid above the rows in a greenhouse in Ismailia, with strings from earlier cycles stored on the wires" loading="lazy">
+      <figcaption>The overhead wire grid the strings hang from, with the strings of earlier cycles kept stored on the wires. Photograph by the author, Ismailia, 15 December 2026.</figcaption>
+    </figure>
+    <p>Nothing in the greenhouse was bought as a kit, and the knowledge in it was not bought either. The farmer learned the twining by watching a neighbour. He had opened a nursery and did not know how to twine the cucumber, so he went and watched how his neighbour did it, and he learned, and now he teaches it by hand to others. The strings of earlier cycles are not thrown away when a crop ends. They stay bundled on the wires, kept for the next planting.</p>
+    <figure>
+      <img src="images/ismailia_rows.jpg" alt="Rows of pepper plants carried by strings in a greenhouse in Ismailia" loading="lazy">
+      <figcaption>Pepper rows carried by the strings, so the plants stand and the fruit stays off the wet soil. Photograph by the author, Ismailia, 15 December 2026.</figcaption>
+    </figure>
+    <div class="exhibit">
+      <p class="xlabel">Exhibit · The judgement this room forces</p>
+      <p class="xline">A formal record would class this farm as low technology. Standing inside it, I read engineering built from what a man has. The binding constraint here is cash, not knowledge.</p>
+      <p class="xattr">Any model of Egyptian farming that cannot see that difference will price this farm wrong.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 4 : MANSOURA -->
+<section class="chapter wrap reveal" id="mansoura">
+  <p class="bignum" aria-hidden="true">04</p>
+  <p class="chnum">Chapter 4 · 25 December 2026</p>
+  <h2>In Mansoura the day began at Omar's table, and the field came after lunch</h2>
+  <p class="scope">Mansoura, Dakahlia Governorate · A first meeting that began with a meal</p>
+  <p><span class="lead-in">Omar met us after Friday prayer.</span> It was the first time he had ever met us, and at his home a blanket was spread full of food, a lot of food, really good food, and then desserts and all sorts of things. Among it was a tomato I will not forget: the freshest tomato of my life. Even as a foreigner, everywhere on these visits, people invite you into their house and want you to share a meal with them. Every visit I made ended that way, with an invitation in and at least a tea. This one became a lunch I will remember when I am old.</p>
+  <div class="slot" role="img" aria-label="Space held for a photograph of the lunch at Omar's home">
+    <b>Photograph to come</b>
+    <p>The lunch at Omar's home in Mansoura: the blanket of food prepared for guests he had never met. The author will add his own photograph of this day here.</p>
+  </div>
+  <p>Then we went out to his farm, which is very close by. Omar reads his wheat the way you read a face. Asked how he knows when the crop needs water, he did not give a calendar. The crop turns dark and its leaves curl when it is thirsty, he said, the way a fasting man wilts. The water itself moves by turns, from a group pump station that draws from the Nile side and serves the farmers around it as a group, and one named man, Mohamed Abu Yahya, is responsible for the gate and for the turn. Inside the plot, the craft is level land: the field divided into basins, a low ridge of soil holding the water in, and a drain carrying away what the soil cannot take. If the land is not level, one corner drowns and the other stays thirsty, so the levelling is not decoration. It is the irrigation system itself, built from soil.</p>
+  <p><span class="lead-in">It was during that walk that the shout came,</span> the one this page opened with, and the one you opened yourself, scrolling, at the top of this page. A farmer some distance away needed the water door opened so the water could travel to his land. He shouted Omar's name, and Omar opened it immediately, without asking anything, with love. He told me they help each other, and if it were the other way round, that man would have helped him.</p>
+  <div class="slot" role="img" aria-label="Space held for a photograph of the fields at Mansoura">
+    <b>Photograph to come</b>
+    <p>The fields at Mansoura: the level basins, the ridge that holds the water, and the water door between neighbours. The author will add his own photograph of this day here.</p>
+  </div>
+  <p>The farmers themselves named the principle behind that open door, and they named it to me plainly: a neighbour is not only someone you love. You carry duties toward your neighbour. When these men say you are their brother, they mean it, and they are openly ready to help with basic needs. The village carries the same idea at full size. These are men who feel their work is feeding their people, feeding Egypt, feeding the world, and they built the village to match that purpose: a school, a Quran memorisation institute, Azhar institutes, preparatory and secondary schools, and a hospital, so that people stay. In Guinea, where I grew up, a young person leaves the village for the big city, because the opportunity is not there. Here, people built a village worth staying in, and translated the gap into a higher purpose: let us feed those who are in the cities.</p>
+  <div class="exhibit">
+    <p class="xlabel">Exhibit · A principle of my own</p>
+    <p class="xline">Honor has no price.</p>
+    <p class="xattr">I state this as mine, because no farmer said it to me. It is what I carried away from that day.</p>
+  </div>
+</section>
+
+<!-- CHAPTER 5 : KAFR EL SHEIKH -->
+<section class="chapter" id="kafr">
+  <div class="wrap">
+    <p class="bignum" aria-hidden="true">05</p>
+    <p class="chnum">Chapter 5 · Night of 25 December 2026</p>
+    <h2>In Kafr El Sheikh the farm is not beside the river; it stands in it</h2>
+    <p class="scope">Kafr El Sheikh Governorate · A fish farm of wooden cages on the Nile itself</p>
+    <p><span class="lead-in">We arrived very late, and it was a first meeting, and we were welcomed anyway.</span> Small boats took us out in the dark to the farm, which is not beside the Nile. It is in it: wooden cages standing in the river itself. Ahmed, the farmer who works them, explained his whole trade to us for hours, from the first beginnings to the last detail, and he began where he always begins. Before the fish, the house. The cage comes first, then the wood, then the net, and only then the fry.</p>
+    <p>Here the water is not allocated, and nobody waits for a turn. The cage hangs in the current, and the river runs through the net day and night, carrying oxygen in and waste away. There is no water change and no aerator. The only input Ahmed adds every day is feed. Where the Delta farmer's problem is getting his turn of water, this farmer's problem is what the water carries, and what it costs to feed what swims in it. This is the river that night, drawn as it felt from the boat.</p>
+  </div>
+  <div class="wide">
+    <div id="nightwrap">
+      <canvas id="night" aria-label="A drawn night scene on the Nile: dark water, wooden fish cages standing in the current, and moonlight on the river."></canvas>
+      <div id="nightquote">
+        <p class="xline">"A life on the water is a life above life."</p>
+        <p class="xattr">Ahmed's own words, said of the life he has built on the river. They are placed at the end of this scene because that is where he put them in mine: after the work, not before it.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="slot" role="img" aria-label="Space held for a photograph of the fish cages at night">
+      <b>Photograph to come</b>
+      <p>The wooden cages standing in the Nile at night, reached by boat. The author will add his own photograph of this night here.</p>
+    </div>
+    <p>His rules are a working economics, learned standing on the wood. Buy used wood, not new: the money saved on the frame buys fry and feed, because the expenses never stop. The wood is only the frame. The net is the foundation of the whole work, because twenty men will haul on it with one to three tonnes of fish inside, and it must not tear. And in one cage, two harvests live one above the other: sea bass swim above, and tilapia below them eat the waste of the fish above, so one cycle gives two harvests on one feed bill. He sells at the water. Buyers come to the cage, and a man whose fish is known to be clean has buyers waiting for him from the dawn.</p>
+    <div class="slot" role="img" aria-label="Space held for a video of the boat ride to the cages">
+      <b>Video to come</b>
+      <p>The boat ride out to the cages, and the farm as it looks from the water at night. The author will add his own video of this night here.</p>
+    </div>
+    <p>His rule for anyone starting in a new place was not about money at all. In every country, he said, have a friend. If trouble comes to you in that country, your friend is the one who stands between you and it. He had been an Azhar student until the second year of secondary school, and then the fish took him, and everything he knows he learned standing on the wood of those cages. We came back to shore in the dark, taught from the first beginnings to the last detail by a man we had met that night.</p>
+  </div>
+</section>
+
+<!-- CHAPTER 6 : WHAT CHANGED -->
+<section class="chapter wrap reveal" id="changed">
+  <p class="bignum" aria-hidden="true">06</p>
+  <p class="chnum">Chapter 6</p>
+  <h2>The model assumes, the field corrects, and no field number enters the model</h2>
+  <p class="scope">What the journey did to the study, and what it was never allowed to do</p>
+  <p><span class="lead-in">My model treats the water rotation as a schedule of gates and volumes.</span> Mansoura showed me what that schedule rests on: a group pump, a named keeper of the gate, level basins, and neighbours who open the water door for each other on a shout, because next week the turn is theirs. The allocation is social before it is hydraulic. A model that prices water and land for the Delta has to know that the numbers move inside a system of duties, or it will price a fiction.</p>
+  <p>The corrections came from every visit. At Beni Suef, judgment fills the space where a dataset expects a number, because nobody meters the water at the farm gate. At Ismailia, the buyer, not the farmer, decides which pepper colour is grown: orange and purple pepper can produce better, but this market does not want them, so they are not grown. A better plant that nobody buys is not a better business, and that sentence stayed with me. At Kafr El Sheikh, the model met a second water logic entirely: on the river, water is free and flowing, and the scarce things are oxygen, feed, working capital and trust.</p>
+  <div class="callout">
+    <p><span class="lead-in">The rule, stated proudly and not hidden:</span> no number from any visit enters the model. Not a yield, not a price, not a cost. The visits gave me qualitative learning only: how water moves, what people grow and build, who makes which decision, and how problems get solved with the tools at hand. The field work sharpens the questions. The numbers still have to earn their place in the model.</p>
+  </div>
+  <p>What stays open, I leave open. The robust version of the model, the version built to protect against the worst water years, returned no plan at all at 15 percent cover: a numerical failure of the solve, which I record rather than repair quietly, so no robust figure at that level exists and none is claimed. And the journey is not finished. Menoufia, inside the model's own eight governorates, is still to come, and Siwa, Sinai and Aswan after it, each visit on the same rule as the first four.</p>
+</section>
+
+<!-- CHAPTER 7 : THE DOOR ONWARD -->
+<section class="chapter wrap reveal" id="door">
+  <p class="bignum" aria-hidden="true">07</p>
+  <p class="chnum">Chapter 7</p>
+  <h2>The story ends here; the study stands open behind it</h2>
+  <p class="scope">Everything behind this page, for the reader who wants the argument in full</p>
+  <p>If you remember one thing from this page in two years, let it be the sound of a name shouted across a field in Mansoura, and a man opening a water door for his neighbour without a question. That is where the numbers come from. Behind this story stands the other half of the work: the model, the map, the ladders and the checks, with every figure priced and every weak place marked. It is one click away, and it is the same work, told the other way around.</p>
+  <div class="explore">
+    <a href="index.html"><b>The full interactive study</b><span>What a Wheat Price Buys: the map of the eight governorates, the guarantee ladder, the price analysis and the checks, in eight chapters you can work through yourself.</span></a>
+    <a href="https://github.com/modial09/nile-delta-system"><b>The repository</b><span>Code, data, papers and check routines, versioned together, including the field reports this story is drawn from.</span></a>
+  </div>
+  <p>A closing word on what this is. The visits are reported as they happened, from recordings and from my own notes of the same nights, and their limits are stated in the reports themselves. The study behind them is a numerically verified exploratory study, not validated empirical evidence. Criticism that finds a real fault improves the next version more than agreement does, and it is gladly received.</p>
+</section>
+</main>
+
+<footer>
+  <p>Mohamed Diallo · Agricultural Systems and Water Allocation in Egypt · The field visits change the questions. They change no number in the model.</p>
+</footer>
+
+<script src="vendor/three.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var NS = "http://www.w3.org/2000/svg";
+
+  /* progress bar and rail fill */
+  var prog = document.getElementById("progress");
+  var railfill = document.getElementById("railfill");
+  function onScrollBar(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) : 0;
+    prog.style.width = (p * 100) + "%";
+    if (railfill) railfill.style.height = "calc(" + (p * 100) + "% - 16px)";
+  }
+  document.addEventListener("scroll", onScrollBar, {passive:true}); onScrollBar();
+
+  /* reveal on scroll */
+  if ("IntersectionObserver" in window && !RM){
+    var ro = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); ro.unobserve(e.target); } });
+    }, {threshold: 0.06});
+    document.querySelectorAll(".reveal").forEach(function(el){ ro.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* rail highlight */
+  var links = {};
+  document.querySelectorAll("#rail a").forEach(function(a){ links[a.getAttribute("data-ch")] = a; });
+  if ("IntersectionObserver" in window){
+    var so = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting){
+          Object.keys(links).forEach(function(k){ links[k].classList.remove("on"); });
+          var a = links[e.target.id];
+          if (a) a.classList.add("on");
+        }
+      });
+    }, {rootMargin: "-40% 0px -50% 0px"});
+    document.querySelectorAll("section.chapter").forEach(function(s){ so.observe(s); });
+  }
+
+  /* hero route line draws itself on load */
+  var rp = document.getElementById("routepath");
+  if (rp){
+    var len = rp.getTotalLength();
+    rp.style.strokeDasharray = len; rp.style.strokeDashoffset = RM ? 0 : len;
+    if (!RM){
+      requestAnimationFrame(function(){
+        rp.style.transition = "stroke-dashoffset 2.6s ease .3s";
+        rp.style.strokeDashoffset = 0;
+      });
+    }
+  }
+
+  /* shared geography */
+  var VISITS = [
+    {id:"benisuef", name:"Beni Suef", lon:31.10, lat:29.07, date:"11 December 2026",
+     body:"The first visit, made with my Arabic professor, outside the Delta. Water present for five days and absent for ten, no meter at the farm gate, and the lesson the whole model is built on: the farmer plants in November and learns his water afterwards.",
+     link:"#benisuef", linktext:"Read the Beni Suef chapter"},
+    {id:"ismailia", name:"Ismailia", lon:32.27, lat:30.60, date:"15 December 2026",
+     body:"About four vegetable farms, and one greenhouse held up by a wire grid, one string per plant and a weekly discipline of hands, with no device running any of it. Cash, not knowledge, is the binding constraint.",
+     link:"#ismailia", linktext:"Read the Ismailia chapter, and step inside the greenhouse"},
+    {id:"mansoura", name:"Mansoura", lon:31.38, lat:31.04, date:"25 December 2026",
+     body:"Lunch at Omar's home first, then the field: wheat read by its colour, a named keeper of the gate, and the water door opened on a shout, because a neighbour carries duties, not only love.",
+     link:"#mansoura", linktext:"Read the Mansoura chapter"},
+    {id:"kafr", name:"Kafr El Sheikh", lon:30.94, lat:31.11, side:"l", date:"Night of 25 December 2026",
+     body:"Boats in the dark to wooden cages standing in the Nile itself, and Ahmed's teaching from the cage to the wood to the net to the fry. Two harvests in one cage, on one feed bill.",
+     link:"#kafr", linktext:"Read the Kafr El Sheikh chapter"}
+  ];
+  var BBOX = {lon0:29.55, lon1:32.70, lat0:28.90, lat1:31.90};
+  function projector(W, H, pad){
+    return projectorIn(0, 0, W, H, pad);
+  }
+  function projectorIn(x0, y0, W, H, pad, bb){
+    bb = bb || BBOX;
+    var kx = (bb.lon1 - bb.lon0) * 0.857, ky = (bb.lat1 - bb.lat0);
+    var s = Math.min((W - pad * 2) / kx, (H - pad * 2) / ky);
+    var ox = x0 + (W - kx * s) / 2, oy = y0 + (H - ky * s) / 2;
+    return function(lon, lat){ return [ox + (lon - bb.lon0) * 0.857 * s, oy + (bb.lat1 - lat) * s]; };
+  }
+  var HBBOX = {lon0:29.55, lon1:32.70, lat0:28.70, lat1:31.90};
+  var govData = null;
+  function loadGov(cb){
+    if (govData){ cb(govData); return; }
+    fetch("layers/boundaries_web.geojson").then(function(r){ return r.json(); }).then(function(d){
+      govData = d; cb(d);
+    }).catch(function(){ cb(null); });
+  }
+  function eachRing(feat, fn){
+    var g = feat.geometry; if (!g) return;
+    var polys = g.type === "Polygon" ? [g.coordinates] : (g.type === "MultiPolygon" ? g.coordinates : []);
+    polys.forEach(function(poly){ poly.forEach(function(ring){ fn(ring); }); });
+  }
+
+  /* HERO: the Delta comes alive on load */
+  (function(){
+    var cv = document.getElementById("herocanvas");
+    if (!cv) return;
+    var ctx = cv.getContext("2d");
+    var W = 0, H = 0, proj = null, start = null, running = true;
+    function size(){
+      var r = cv.parentElement.getBoundingClientRect();
+      W = cv.width = Math.max(320, r.width); H = cv.height = Math.max(320, r.height);
+      if (W >= 820) proj = projectorIn(W * 0.42, H * 0.02, W * 0.57, H * 0.80, 18, HBBOX);
+      else proj = projectorIn(0, 0, W, H, 14, HBBOX);
+    }
+    size(); window.addEventListener("resize", size);
+    function drawPolys(alpha, t){
+      if (!govData) return;
+      govData.features.forEach(function(f, i){
+        var a = alpha * Math.min(1, Math.max(0, (t - i * 0.06) / 0.5));
+        if (a <= 0) return;
+        ctx.beginPath();
+        eachRing(f, function(ring){
+          ring.forEach(function(c, j){
+            var p = proj(c[0], c[1]);
+            if (j === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+          });
+          ctx.closePath();
+        });
+        ctx.fillStyle = "rgba(46,96,150," + (0.34 * a) + ")";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(150,190,230," + (0.8 * a) + ")";
+        ctx.lineWidth = 1.2; ctx.stroke();
+      });
+    }
+    function drawRoute(t){
+      var pts = VISITS.map(function(v){ return proj(v.lon, v.lat); });
+      var total = pts.length - 1;
+      var upto = Math.min(total, Math.max(0, (t - 0.35) / 0.55) * total);
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (var i = 1; i <= Math.floor(upto); i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      var frac = upto - Math.floor(upto);
+      if (frac > 0 && Math.floor(upto) < total){
+        var a = pts[Math.floor(upto)], b = pts[Math.floor(upto) + 1];
+        ctx.lineTo(a[0] + (b[0] - a[0]) * frac, a[1] + (b[1] - a[1]) * frac);
+      }
+      ctx.strokeStyle = "#5b83ff"; ctx.lineWidth = 2.6; ctx.stroke();
+      VISITS.forEach(function(v, i){
+        var mt = (t - 0.35 - i * 0.18) / 0.2;
+        if (mt <= 0) return;
+        var p = pts[i], r = 5 * Math.min(1, mt);
+        var pulse = RM ? 0 : (Math.sin(performance.now() / 600 + i) * 0.5 + 0.5);
+        ctx.beginPath(); ctx.arc(p[0], p[1], r + 5 + pulse * 5, 0, 7);
+        ctx.strokeStyle = "rgba(91,131,255,.45)"; ctx.lineWidth = 1.4; ctx.stroke();
+        ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7);
+        ctx.fillStyle = "#fff"; ctx.fill();
+        ctx.beginPath(); ctx.arc(p[0], p[1], r * 0.55, 0, 7);
+        ctx.fillStyle = "#2251FF"; ctx.fill();
+        if (mt > 0.4){
+          ctx.font = "600 14px Jost, sans-serif"; ctx.fillStyle = "rgba(230,240,250,.92)";
+          if (v.side === "l"){ ctx.textAlign = "right"; ctx.fillText(v.name, p[0] - 13, p[1] + 5); ctx.textAlign = "left"; }
+          else ctx.fillText(v.name, p[0] + 13, p[1] + 5);
+        }
+      });
+    }
+    function frame(now){
+      if (!running){ return; }
+      if (!start) start = now;
+      var t = RM ? 1 : Math.min(1, (now - start) / 4200);
+      ctx.clearRect(0, 0, W, H);
+      var grd = ctx.createLinearGradient(0, 0, 0, H);
+      grd.addColorStop(0, "#0a1e36"); grd.addColorStop(1, "#061222");
+      ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
+      drawPolys(W < 820 ? 0.5 : 1, t);
+      if (t > 0.3) drawRoute(t);
+      if (!RM) requestAnimationFrame(frame);
+    }
+    loadGov(function(){ requestAnimationFrame(frame); });
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if (e.isIntersecting && !running){ running = true; requestAnimationFrame(frame); }
+          else if (!e.isIntersecting){ running = false; }
+        });
+      }).observe(cv);
+    }
+  })();
+
+  /* MAP: the study area with the four journeys */
+  (function(){
+    var svg = document.getElementById("routemap");
+    if (!svg) return;
+    var proj = projector(920, 700, 26);
+    var title = document.getElementById("placetitle");
+    var body = document.getElementById("placebody");
+    var link = document.getElementById("placelink");
+    var routePath = null;
+    function select(v){
+      title.textContent = v.name + " · " + v.date;
+      body.textContent = v.body;
+      link.textContent = v.linktext; link.setAttribute("href", v.link);
+      svg.querySelectorAll(".marker").forEach(function(m){
+        m.querySelector(".core").setAttribute("fill", m.getAttribute("data-id") === v.id ? "#10243e" : "#2251FF");
+      });
+    }
+    loadGov(function(d){
+      if (d){
+        d.features.forEach(function(f){
+          var p = document.createElementNS(NS, "path");
+          var dd = "";
+          eachRing(f, function(ring){
+            ring.forEach(function(c, j){
+              var q = proj(c[0], c[1]);
+              dd += (j === 0 ? "M" : "L") + q[0].toFixed(1) + "," + q[1].toFixed(1);
+            });
+            dd += "Z";
+          });
+          p.setAttribute("d", dd); p.setAttribute("class", "gov");
+          svg.appendChild(p);
+          var c = proj(f.properties.center_lon, f.properties.center_lat);
+          var t = document.createElementNS(NS, "text");
+          t.setAttribute("x", c[0]); t.setAttribute("y", c[1]);
+          t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "glabel");
+          t.textContent = f.properties.governorate;
+          svg.appendChild(t);
+        });
+      }
+      routePath = document.createElementNS(NS, "path");
+      var rd = VISITS.map(function(v, i){
+        var q = proj(v.lon, v.lat);
+        return (i === 0 ? "M" : "L") + q[0].toFixed(1) + "," + q[1].toFixed(1);
+      }).join(" ");
+      routePath.setAttribute("d", rd); routePath.setAttribute("class", "route");
+      routePath.style.strokeDasharray = "6 7";
+      svg.appendChild(routePath);
+      VISITS.forEach(function(v){
+        var q = proj(v.lon, v.lat);
+        var g = document.createElementNS(NS, "g");
+        g.setAttribute("class", "marker"); g.setAttribute("data-id", v.id);
+        g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
+        g.setAttribute("aria-label", v.name + ": " + v.date + ". Activate to read about this visit.");
+        var pulse = document.createElementNS(NS, "circle");
+        pulse.setAttribute("cx", q[0]); pulse.setAttribute("cy", q[1]); pulse.setAttribute("r", "13");
+        pulse.setAttribute("class", "pulse");
+        if (!RM){
+          var an = document.createElementNS(NS, "animate");
+          an.setAttribute("attributeName", "r"); an.setAttribute("values", "9;17;9");
+          an.setAttribute("dur", "2.6s"); an.setAttribute("repeatCount", "indefinite");
+          pulse.appendChild(an);
+        }
+        var core = document.createElementNS(NS, "circle");
+        core.setAttribute("cx", q[0]); core.setAttribute("cy", q[1]); core.setAttribute("r", "8");
+        core.setAttribute("class", "core");
+        var tx = document.createElementNS(NS, "text");
+        if (v.side === "l"){ tx.setAttribute("x", q[0] - 15); tx.setAttribute("text-anchor", "end"); }
+        else tx.setAttribute("x", q[0] + 15);
+        tx.setAttribute("y", q[1] + 5);
+        tx.textContent = v.name;
+        g.appendChild(pulse); g.appendChild(core); g.appendChild(tx);
+        g.addEventListener("click", function(){ select(v); });
+        g.addEventListener("keydown", function(ev){
+          if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); select(v); }
+        });
+        svg.appendChild(g);
+      });
+    });
+  })();
+
+  /* THE WATER DOOR: a pinned scene the scroll itself plays */
+  (function(){
+    var track = document.getElementById("doortrack");
+    if (!track) return;
+    var gate = document.getElementById("doorgate");
+    var basin = document.getElementById("doorbasin");
+    var stream = document.getElementById("doorstream");
+    var shout = document.getElementById("doorshout");
+    var step = document.getElementById("doorstep");
+    var flow = document.getElementById("doorflow");
+    var STEPS = [
+      "Keep scrolling. A farmer some distance away needs this door opened.",
+      "He does not walk over, and he does not telephone. He shouts a name across the fields.",
+      "The man beside me opens the door at once, without a question and without a price.",
+      "The water travels to his land. If the turn were reversed, the other man would do the same for him."
+    ];
+    var cur = -1;
+    function update(){
+      var r = track.getBoundingClientRect();
+      var total = track.offsetHeight - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      if (RM) p = 1;
+      var lift = Math.min(1, p / 0.55) * 148;
+      gate.setAttribute("transform", "translate(0," + (-lift) + ")");
+      var hint = document.getElementById("doorhint");
+      if (hint) hint.textContent = p > 0.92 ? "The door is open" : "Scroll to open the door";
+      var bh = Math.max(0, (p - 0.45) / 0.55) * 190;
+      basin.setAttribute("y", String(270 - bh)); basin.setAttribute("height", String(bh));
+      stream.setAttribute("opacity", String(Math.min(1, Math.max(0, (p - 0.3) / 0.3))));
+      shout.setAttribute("opacity", String(p > 0.12 && p < 0.6 ? 1 : 0));
+      flow.setAttribute("stroke-dasharray", "14 10");
+      flow.setAttribute("stroke-dashoffset", String(RM ? 0 : -p * 300));
+      var idx = Math.min(3, Math.floor(p * 4));
+      if (idx !== cur){ cur = idx; step.textContent = STEPS[idx]; }
+    }
+    document.addEventListener("scroll", update, {passive:true});
+    window.addEventListener("resize", update);
+    update();
+  })();
+
+  /* THE GUARANTEE LADDER: a working instrument */
+  (function(){
+    var DATA = {
+      pub: {base:"280.4", costs:{"15":6.6, "20":13.5, "25":22.4}},
+      cor: {base:"264.8", costs:{"15":3.4, "20":9.3, "25":17.6}}
+    };
+    var rung = "15", basis = "pub", shown = 6.6, anim = null;
+    var num = document.getElementById("costnum");
+    var bar = document.getElementById("costbar");
+    var baselab = document.getElementById("baselab");
+    var gmark = document.getElementById("gmark");
+    var gmarklab = document.getElementById("gmarklab");
+    var robust = document.getElementById("robustnote");
+    if (!num) return;
+    function render(){
+      var target = DATA[basis].costs[rung];
+      baselab.textContent = "against a baseline of " + DATA[basis].base + " billion pounds with no guarantee";
+      bar.style.width = (target / 25 * 100) + "%";
+      var pct = (parseFloat(rung) / 30 * 100);
+      gmark.style.left = pct + "%"; gmarklab.style.left = pct + "%";
+      gmarklab.textContent = rung + " percent cover";
+      robust.style.display = rung === "15" ? "block" : "none";
+      if (anim) cancelAnimationFrame(anim);
+      if (RM){ shown = target; num.textContent = target.toFixed(1); return; }
+      var from = shown, t0 = performance.now();
+      (function tick(now){
+        var k = Math.min(1, (now - t0) / 650);
+        var e = 1 - Math.pow(1 - k, 3);
+        shown = from + (target - from) * e;
+        num.textContent = shown.toFixed(1);
+        if (k < 1) anim = requestAnimationFrame(tick);
+      })(t0);
+    }
+    document.querySelectorAll(".rungbtn").forEach(function(b){
+      b.addEventListener("click", function(){
+        rung = b.getAttribute("data-rung");
+        document.querySelectorAll(".rungbtn").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        render();
+      });
+    });
+    document.querySelectorAll(".basisbtn").forEach(function(b){
+      b.addEventListener("click", function(){
+        basis = b.getAttribute("data-basis");
+        document.querySelectorAll(".basisbtn").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        render();
+      });
+    });
+    render();
+  })();
+
+  /* THE GREENHOUSE IN 3D: Three.js, with a hand built fallback */
+  (function(){
+    var canvas = document.getElementById("gh3d");
+    var wrap = document.getElementById("ghwrap");
+    if (!canvas) return;
+    var yaw = 0, pitch = 0, dragging = false, lx = 0, ly = 0, lastTouch = 0, visible = false;
+    function addDrag(el, apply){
+      el.addEventListener("pointerdown", function(e){ dragging = true; lx = e.clientX; ly = e.clientY; el.setPointerCapture(e.pointerId); });
+      el.addEventListener("pointermove", function(e){
+        if (!dragging) return;
+        yaw += (e.clientX - lx) * 0.004; pitch += (e.clientY - ly) * 0.003;
+        yaw = Math.max(-0.8, Math.min(0.8, yaw));
+        pitch = Math.max(-0.32, Math.min(0.32, pitch));
+        lx = e.clientX; ly = e.clientY; lastTouch = performance.now();
+        apply();
+      });
+      ["pointerup","pointercancel"].forEach(function(ev){ el.addEventListener(ev, function(){ dragging = false; }); });
+    }
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ visible = e.isIntersecting; }); }, {threshold: 0.05}).observe(wrap);
+    } else visible = true;
+
+    function startFallback(){
+      var ctx = canvas.getContext("2d");
+      if (!ctx){ document.getElementById("ghfallback").style.display = "block"; return; }
+      var W, H;
+      function size(){ var r = canvas.getBoundingClientRect(); W = canvas.width = r.width; H = canvas.height = r.height; }
+      size(); window.addEventListener("resize", size);
+      var plants = [];
+      [-1.7, 1.7].forEach(function(x){ for (var z = -1; z >= -13; z -= 1.5) plants.push({x:x + (Math.sin(z * 7) * 0.08), z:z, h:1 + ((z * 13) % 5) * 0.09}); });
+      function proj(p){
+        var cx = 0, cy = 1.7, cz = 6.5;
+        var x = p[0] - cx, y = p[1] - cy, z = p[2] - cz;
+        var cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+        var x1 = x * cyaw - z * syaw, z1 = x * syaw + z * cyaw;
+        var cp = Math.cos(pitch), sp = Math.sin(pitch);
+        var y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+        var f = H * 1.05, d = Math.max(0.6, -z2);
+        return [W / 2 + x1 * f / d, H / 2 - y2 * f / d, d];
+      }
+      function line(a, b, style, w){
+        var pa = proj(a), pb = proj(b);
+        ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]);
+        ctx.strokeStyle = style; ctx.lineWidth = w || 1; ctx.stroke();
+      }
+      function draw(){
+        ctx.fillStyle = "#0e1a26"; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#241d16";
+        var fl = [proj([-4.5, 0, 2]), proj([4.5, 0, 2]), proj([4.5, 0, -14]), proj([-4.5, 0, -14])];
+        ctx.beginPath(); ctx.moveTo(fl[0][0], fl[0][1]); fl.forEach(function(p){ ctx.lineTo(p[0], p[1]); }); ctx.closePath(); ctx.fill();
+        for (var gx = -4; gx <= 4; gx += 2) line([gx, 3, 2], [gx, 3, -14], "rgba(190,205,220,.5)");
+        for (var gz = 2; gz >= -14; gz -= 2) line([-4.5, 3, gz], [4.5, 3, gz], "rgba(190,205,220,.5)");
+        [-4.5, 4.5].forEach(function(x){ line([x, 0, 2], [x, 3, 2], "rgba(190,205,220,.7)", 2); line([x, 0, -14], [x, 3, -14], "rgba(190,205,220,.7)", 2); });
+        [-1.7, 1.7].forEach(function(x){
+          var q1 = proj([x - 0.62, 0, 1.5]), q2 = proj([x + 0.62, 0, 1.5]), q3 = proj([x + 0.62, 0, -13.8]), q4 = proj([x - 0.62, 0, -13.8]);
+          ctx.beginPath(); ctx.moveTo(q1[0], q1[1]); ctx.lineTo(q2[0], q2[1]); ctx.lineTo(q3[0], q3[1]); ctx.lineTo(q4[0], q4[1]);
+          ctx.closePath(); ctx.fillStyle = "#171008"; ctx.fill();
+        });
+        var sorted = plants.slice().sort(function(a, b){ return a.z - b.z; });
+        sorted.forEach(function(pl){
+          line([pl.x, 3, pl.z], [pl.x, pl.h, pl.z], "rgba(235,240,245,.85)");
+          var base = proj([pl.x, 0, pl.z]), top = proj([pl.x, pl.h, pl.z]);
+          var mid = proj([pl.x, pl.h * 0.55, pl.z]);
+          var wdt = Math.max(3, 105 / base[2]);
+          ctx.beginPath();
+          ctx.moveTo(base[0] - wdt, base[1]); ctx.lineTo(mid[0] - wdt * 0.72, mid[1]);
+          ctx.lineTo(mid[0] + wdt * 0.72, mid[1]); ctx.lineTo(base[0] + wdt, base[1]);
+          ctx.closePath(); ctx.fillStyle = "#33592c"; ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(mid[0] - wdt * 0.72, mid[1]); ctx.lineTo(top[0] - wdt * 0.3, top[1]);
+          ctx.lineTo(top[0] + wdt * 0.3, top[1]); ctx.lineTo(mid[0] + wdt * 0.72, mid[1]);
+          ctx.closePath(); ctx.fillStyle = "#47763b"; ctx.fill();
+        });
+        [-1.7, 1.7].forEach(function(x){ line([x - 0.55, 0.95, 1], [x - 0.55, 0.95, -13.5], "rgba(235,240,245,.5)"); line([x + 0.55, 0.95, 1], [x + 0.55, 0.95, -13.5], "rgba(235,240,245,.5)"); });
+      }
+      addDrag(canvas, draw);
+      (function loop(){
+        if (visible && !RM && !dragging && performance.now() - lastTouch > 3000){
+          yaw = Math.sin(performance.now() / 6000) * 0.22; draw();
+        }
+        requestAnimationFrame(loop);
+      })();
+      draw();
+    }
+
+    function startThree(){
+      var renderer;
+      try { renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true}); }
+      catch (e){ startFallback(); return; }
+      var scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0e1a26);
+      scene.fog = new THREE.Fog(0x0e1a26, 12, 26);
+      var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+      camera.position.set(0, 1.7, 6.5);
+      scene.add(new THREE.HemisphereLight(0xdfeaf5, 0x2a2118, 0.95));
+      var sun = new THREE.DirectionalLight(0xfff2dd, 0.75); sun.position.set(4, 8, 3); scene.add(sun);
+      var floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 18), new THREE.MeshLambertMaterial({color: 0x2a211a}));
+      floor.rotation.x = -Math.PI / 2; floor.position.z = -6; scene.add(floor);
+      var wireMat = new THREE.LineBasicMaterial({color: 0xb9c9d8});
+      var gridPts = [];
+      for (var gx = -4; gx <= 4; gx += 2){ gridPts.push(new THREE.Vector3(gx, 3, 2), new THREE.Vector3(gx, 3, -14)); }
+      for (var gz = 2; gz >= -14; gz -= 2){ gridPts.push(new THREE.Vector3(-4.5, 3, gz), new THREE.Vector3(4.5, 3, gz)); }
+      scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gridPts), wireMat));
+      var postMat = new THREE.MeshLambertMaterial({color: 0x8b98a5});
+      [[-4.5, 2], [4.5, 2], [-4.5, -14], [4.5, -14]].forEach(function(c){
+        var post = new THREE.Mesh(new THREE.BoxGeometry(0.09, 3, 0.09), postMat);
+        post.position.set(c[0], 1.5, c[1]); scene.add(post);
+      });
+      var strPts = [], sidePts = [];
+      var leafMat = new THREE.MeshLambertMaterial({color: 0x3d6a34});
+      var leafMat2 = new THREE.MeshLambertMaterial({color: 0x4a7a3c});
+      [-1.7, 1.7].forEach(function(x, ri){
+        for (var z = -1; z >= -13; z -= 1.5){
+          var px = x + Math.sin(z * 7 + ri) * 0.08;
+          var h = 1 + (((z * 13) % 5 + 5) % 5) * 0.09;
+          var plant = new THREE.Mesh(new THREE.BoxGeometry(0.78, h * 0.62, 0.78), (z % 3 === 0) ? leafMat2 : leafMat);
+          plant.position.set(px, h * 0.31, z); scene.add(plant);
+          var crown = new THREE.Mesh(new THREE.BoxGeometry(0.56, h * 0.45, 0.56), (z % 3 === 0) ? leafMat : leafMat2);
+          crown.position.set(px, h * 0.62 + h * 0.2, z); scene.add(crown);
+          strPts.push(new THREE.Vector3(px, 3, z), new THREE.Vector3(px, h, z));
+        }
+        sidePts.push(new THREE.Vector3(x - 0.55, 0.95, 1), new THREE.Vector3(x - 0.55, 0.95, -13.5));
+        sidePts.push(new THREE.Vector3(x + 0.55, 0.95, 1), new THREE.Vector3(x + 0.55, 0.95, -13.5));
+      });
+      scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(strPts), new THREE.LineBasicMaterial({color: 0xeef3f7})));
+      scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(sidePts), new THREE.LineBasicMaterial({color: 0xd8e2ea})));
+      function size(){
+        var r = canvas.getBoundingClientRect();
+        renderer.setSize(r.width, r.height, false);
+        camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+      }
+      size(); window.addEventListener("resize", size);
+      addDrag(canvas, function(){});
+      (function loop(){
+        requestAnimationFrame(loop);
+        if (!visible) return;
+        if (!RM && !dragging && performance.now() - lastTouch > 3000) yaw = Math.sin(performance.now() / 6000) * 0.22;
+        var tx = Math.sin(yaw) * 8, tz = 6.5 - (1 - Math.cos(yaw)) * 8 - 8 * Math.cos(yaw) + 8;
+        camera.position.set(Math.sin(yaw) * 1.4, 1.7 + pitch * 2.2, 6.5);
+        camera.lookAt(Math.sin(yaw) * 9, 1.35 + pitch * 3.4, 6.5 - Math.cos(yaw) * 9);
+        renderer.render(scene, camera);
+      })();
+    }
+    if (window.THREE){ startThree(); }
+    else {
+      var waited = 0;
+      var iv = setInterval(function(){
+        waited += 200;
+        if (window.THREE){ clearInterval(iv); startThree(); }
+        else if (waited > 6000){ clearInterval(iv); startFallback(); }
+      }, 200);
+    }
+  })();
+
+  /* KAFR EL SHEIKH AT NIGHT: the cages in the river, drawn */
+  (function(){
+    var cv = document.getElementById("night");
+    var quote = document.getElementById("nightquote");
+    if (!cv) return;
+    var ctx = cv.getContext("2d");
+    var W, H, visible = false;
+    function size(){ var r = cv.getBoundingClientRect(); W = cv.width = r.width; H = cv.height = r.height; }
+    size(); window.addEventListener("resize", size);
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          visible = e.isIntersecting;
+          if (e.intersectionRatio > 0.45) quote.classList.add("on");
+        });
+      }, {threshold: [0, 0.45]}).observe(cv);
+    } else { visible = true; quote.classList.add("on"); }
+    var cages = [
+      {x: 0.16, y: 0.52, w: 0.20, h: 0.17, ph: 0},
+      {x: 0.44, y: 0.60, w: 0.24, h: 0.20, ph: 1.7},
+      {x: 0.74, y: 0.50, w: 0.18, h: 0.15, ph: 3.4}
+    ];
+    function draw(now){
+      var t = RM ? 0 : now / 1000;
+      var grd = ctx.createLinearGradient(0, 0, 0, H);
+      grd.addColorStop(0, "#0a1a2c"); grd.addColorStop(0.55, "#08131f"); grd.addColorStop(1, "#050d16");
+      ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
+      var mx = W * 0.82, my = H * 0.16;
+      ctx.beginPath(); ctx.arc(mx, my, 24, 0, 7); ctx.fillStyle = "#e8eef4"; ctx.fill();
+      ctx.beginPath(); ctx.arc(mx - 9, my - 5, 21, 0, 7); ctx.fillStyle = "#0a1a2c"; ctx.fill();
+      ctx.strokeStyle = "rgba(210,228,244,.16)"; ctx.lineWidth = 1.4;
+      for (var i = 0; i < 46; i++){
+        var y = H * 0.34 + i * H * 0.014 + Math.sin(t * 0.7 + i) * 1.6;
+        var x0 = ((i * 137) % Math.floor(W * 0.9)) + Math.sin(t * 0.4 + i * 2.1) * 9;
+        ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + 26 + (i % 5) * 9, y); ctx.stroke();
+      }
+      ctx.fillStyle = "rgba(232,238,244,.20)";
+      for (var s = 0; s < 26; s++){
+        var sx = mx - 30 + ((s * 53) % 60), sy = my + 44 + s * ((H - my - 60) / 26);
+        ctx.fillRect(sx, sy, 12 + (s % 4) * 5, 1.6);
+      }
+      cages.forEach(function(c){
+        var bob = Math.sin(t * 0.8 + c.ph) * 3.5;
+        var x = c.x * W, y = c.y * H + bob, w = c.w * W, h = c.h * H;
+        ctx.strokeStyle = "rgba(160,124,82,.95)"; ctx.lineWidth = 5;
+        ctx.strokeRect(x, y, w, h);
+        ctx.strokeStyle = "rgba(190,205,215,.34)"; ctx.lineWidth = 1;
+        for (var nx = 1; nx < 6; nx++){ ctx.beginPath(); ctx.moveTo(x + w * nx / 6, y); ctx.lineTo(x + w * nx / 6, y + h); ctx.stroke(); }
+        for (var ny = 1; ny < 4; ny++){ ctx.beginPath(); ctx.moveTo(x, y + h * ny / 4); ctx.lineTo(x + w, y + h * ny / 4); ctx.stroke(); }
+        ctx.beginPath();
+        ctx.moveTo(x + w * 0.1, y + h); ctx.lineTo(x + w * 0.16, y + h + 14);
+        ctx.moveTo(x + w * 0.9, y + h); ctx.lineTo(x + w * 0.84, y + h + 14);
+        ctx.strokeStyle = "rgba(160,124,82,.6)"; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = "rgba(120,170,220,.10)";
+        ctx.fillRect(x - 6, y + h + 16, w + 12, 5);
+      });
+      ctx.fillStyle = "rgba(230,240,250,.85)";
+      ctx.font = "500 14px Jost, sans-serif";
+      ctx.fillText("The Nile, at night. The cages stand in the current.", 18, 26);
+    }
+    (function loop(now){
+      var r = cv.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.62 && r.bottom > window.innerHeight * 0.35) quote.classList.add("on");
+      if (visible || RM) draw(now || 0);
+      if (!RM) requestAnimationFrame(loop);
+    })(0);
+    if (RM) draw(0);
+  })();
+})();
+</script>
+</body>
+</html>

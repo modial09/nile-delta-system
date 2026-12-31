@@ -1,6 +1,6 @@
 # Nile Delta wheat study
 
-**[Enter the interactive study: the story, the map and the dashboard](https://modial09.github.io/nile-delta-system/web/)**
+**[Enter the interactive study: the story, the map and the dashboard](https://modial09.github.io/nile-delta-system/web/immersive.html)**
 
 The page above walks the whole study in eight short chapters, with the interactive map and the price and guarantee ladders you can move yourself. Everything behind it, the code, the data and the papers, is in the folders below.
 
